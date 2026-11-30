@@ -902,4 +902,644 @@
         document.getElementById('wsDressCode').value = ws.dressCode;
         document.getElementById('wsMaterials').value = ws.materials;
         document.getElementById('wsDescription').value = ws.description;
-        document
+        document.getElementById('wsSurprise').checked = !!ws.surprise;
+      } else {
+        document.getElementById('workshopModalTitle').textContent = '✨ YENİ WORKSHOP PLANLA';
+        const nextDate = new Date(Date.now() + 86400000);
+        nextDate.setHours(19, 30, 0, 0);
+        document.getElementById('wsDateTime').value = new Date(nextDate.getTime() - nextDate.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    document.getElementById('workshopForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editWorkshopId').value;
+      const wsObj = {
+        id: editId || 'ws_' + Date.now(),
+        title: document.getElementById('wsTitle').value.trim(),
+        category: document.getElementById('wsCategory').value,
+        dateTime: document.getElementById('wsDateTime').value,
+        duration: document.getElementById('wsDuration').value.trim() || '2 Saat',
+        quota: parseInt(document.getElementById('wsQuota').value, 10) || 2,
+        location: document.getElementById('wsLocation').value.trim() || 'Ev Atölyesi',
+        dressCode: document.getElementById('wsDressCode').value.trim() || 'Serbest',
+        materials: document.getElementById('wsMaterials').value.trim() || 'Tüm malzemeler hazır',
+        description: document.getElementById('wsDescription').value.trim(),
+        surprise: document.getElementById('wsSurprise').checked,
+        createdBy: editId
+          ? (roomState.workshops.find(w => w.id === editId)?.createdBy || currentUser.name)
+          : currentUser.name
+      };
+
+      if (editId) {
+        const idx = roomState.workshops.findIndex(w => w.id === editId);
+        if (idx !== -1) roomState.workshops[idx] = wsObj;
+      } else {
+        roomState.workshops.unshift(wsObj);
+      }
+
+      closeModal('workshopModal');
+      await saveRoomData();
+    });
+
+    async function deleteWorkshop(wsId) {
+      if (!confirm('Bu atölyeyi silmek istediğinize emin misiniz?')) return;
+      roomState.workshops = roomState.workshops.filter(w => w.id !== wsId);
+      await saveRoomData();
+    }
+
+    function renderWorkshops() {
+      const grid = document.getElementById('workshopsGrid');
+      if (!roomState.workshops.length) {
+        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz planlanmış workshop yok. Yukarıdan yeni bir etkinlik oluşturun! 🌸</div>`;
+        return;
+      }
+
+      grid.innerHTML = roomState.workshops.map(ws => {
+        const bookedSeats = roomState.tickets
+          .filter(t => t.workshopId === ws.id)
+          .reduce((sum, t) => sum + (parseInt(t.seats, 10) || 1), 0);
+        const remaining = Math.max(0, ws.quota - bookedSeats);
+        const hasTicket = roomState.tickets.some(t => t.workshopId === ws.id);
+        const isHiddenSurprise = ws.surprise && !hasTicket && ws.createdBy !== currentUser.name;
+        const formattedDate = formatDateTR(ws.dateTime);
+
+        return `
+          <div class="bg-cream-light pixel-box p-5 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-sakura-light border-2 border-ink px-2 py-0.5 font-silk text-[10px] font-bold">
+                  ${isHiddenSurprise ? '🎁 SÜRPRİZ KUTU' : escapeHtml(ws.category)}
+                </span>
+                <div class="flex items-center gap-1">
+                  <button onclick="openWorkshopModal('${ws.id}')" class="bg-white border-2 border-ink px-2 py-0.5 text-xs font-bold hover:bg-sakura-light" title="Düzenle">✏️</button>
+                  <button onclick="deleteWorkshop('${ws.id}')" class="bg-white border-2 border-ink px-2 py-0.5 text-xs font-bold hover:bg-rose-200" title="Sil">🗑️</button>
+                </div>
+              </div>
+
+              <h3 class="font-bold text-base text-ink mb-2">
+                ${isHiddenSurprise ? '❓❓❓ GİZLİ SÜRPRİZ WORKSHOP ❓❓❓' : escapeHtml(ws.title)}
+              </h3>
+
+              <div class="space-y-1.5 text-xs font-semibold text-ink/85 bg-white/80 border-2 border-ink p-3 mb-3">
+                <div>📅 <strong>Tarih:</strong> ${formattedDate}</div>
+                <div>⏱️ <strong>Süre:</strong> ${escapeHtml(ws.duration)} | 👥 <strong>Kalan Kontenjan:</strong> ${remaining}/${ws.quota}</div>
+                <div>📍 <strong>Konum:</strong> ${isHiddenSurprise ? 'Bilet kesince açıklanacak 🔒' : escapeHtml(ws.location)}</div>
+                <div>👗 <strong>Dress Code:</strong> ${isHiddenSurprise ? 'Gizli ✨' : escapeHtml(ws.dressCode)}</div>
+                <div>🧰 <strong>Malzemeler:</strong> ${isHiddenSurprise ? 'Sürpriz hazırlık 🎁' : escapeHtml(ws.materials)}</div>
+              </div>
+
+              ${ws.description ? `<p class="text-xs font-medium text-ink/80 mb-3">${isHiddenSurprise ? 'Bu etkinliğin içeriği biletinizi kestiğiniz an sürpriz olarak açılacaktır!' : escapeHtml(ws.description)}</p>` : ''}
+            </div>
+
+            <div class="pt-2 border-t-2 border-dashed border-ink flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-ink/60">Planlayan: ${escapeHtml(ws.createdBy)}</span>
+              <button onclick="openBookModal('${ws.id}')" ${remaining === 0 ? 'disabled' : ''}
+                class="pixel-btn ${remaining === 0 ? 'bg-gray-200 opacity-60 cursor-not-allowed' : 'bg-mint hover:bg-mint-dark hover:text-white'} px-3.5 py-2 font-silk text-[11px] font-bold">
+                ${remaining === 0 ? 'KONTENJAN DOLU' : '🎟️ BİLET KES'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== BİLET KESME & VIP BİLET YÖNETİMİ ====================
+    function openBookModal(wsId) {
+      const ws = roomState.workshops.find(w => w.id === wsId);
+      if (!ws) return;
+      document.getElementById('bookWorkshopId').value = ws.id;
+      document.getElementById('bookWsName').textContent = ws.surprise ? '🎁 Sürpriz Workshop Rezervasyonu' : ws.title;
+      document.getElementById('bookWsDate').textContent = `📅 ${formatDateTR(ws.dateTime)} • 📍 ${ws.location}`;
+      document.getElementById('bookSeats').value = Math.min(2, ws.quota);
+      document.getElementById('bookModal').classList.remove('hidden');
+      document.getElementById('bookModal').classList.add('flex');
+    }
+
+    document.getElementById('bookForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wsId = document.getElementById('bookWorkshopId').value;
+      const ws = roomState.workshops.find(w => w.id === wsId);
+      if (!ws) return;
+
+      const serial = `VIP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+      const ticket = {
+        id: 'tkt_' + Date.now(),
+        serial,
+        workshopId: ws.id,
+        workshopTitle: ws.title,
+        category: ws.category,
+        dateTime: ws.dateTime,
+        location: ws.location,
+        dressCode: ws.dressCode,
+        holderName: currentUser.name,
+        seats: parseInt(document.getElementById('bookSeats').value, 10) || 2,
+        note: document.getElementById('bookNote').value.trim() || 'Özel not eklenmedi',
+        secretMsg: document.getElementById('bookSecretMsg').value.trim() || 'Seninle her an çok özel! 🌸',
+        stubTorn: false,
+        checkedIn: false,
+        createdAt: Date.now()
+      };
+
+      roomState.tickets.unshift(ticket);
+      closeModal('bookModal');
+      triggerPixelConfetti();
+      await saveRoomData();
+      document.getElementById('ticketsSection').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    async function tearTicketStub(ticketId) {
+      const tkt = roomState.tickets.find(t => t.id === ticketId);
+      if (!tkt || tkt.stubTorn) return;
+      tkt.stubTorn = true;
+      triggerPixelConfetti();
+      await saveRoomData();
+    }
+
+    async function checkInTicket(ticketId) {
+      const tkt = roomState.tickets.find(t => t.id === ticketId);
+      if (!tkt) return;
+      tkt.checkedIn = true;
+      tkt.stubTorn = true;
+      triggerPixelConfetti();
+      await saveRoomData();
+    }
+
+    async function deleteTicket(ticketId) {
+      if (!confirm('Bu bileti iptal etmek istediğinize emin misiniz?')) return;
+      roomState.tickets = roomState.tickets.filter(t => t.id !== ticketId);
+      await saveRoomData();
+    }
+
+    function toAsciiSafe(str) {
+      const map = { 'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U' };
+      return String(str || '')
+        .replace(/[çÇğĞıİöÖşŞüÜ]/g, m => map[m] || m)
+        .replace(/[^\x20-\x7E]/g, '');
+    }
+
+    function buildCompactQrPayload(ticket) {
+      const raw = `${ticket.serial}|${toAsciiSafe(ticket.workshopTitle)}|${ticket.dateTime}`;
+      return raw.slice(0, 62);
+    }
+
+    function renderSafeQRCode(containerEl, ticket) {
+      if (!containerEl || typeof QRCode === 'undefined') return;
+      containerEl.innerHTML = '';
+      try {
+        new QRCode(containerEl, {
+          text: buildCompactQrPayload(ticket),
+          width: 78,
+          height: 78,
+          colorDark: '#3D2C35',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.L
+        });
+      } catch (e) {
+        try {
+          new QRCode(containerEl, {
+            text: ticket.serial || 'VIP-SAKURA',
+            width: 78,
+            height: 78,
+            colorDark: '#3D2C35',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.L
+          });
+        } catch (err) {
+          containerEl.innerHTML = `<div class="text-[10px] font-silk p-2 border border-ink">${ticket.serial}</div>`;
+        }
+      }
+    }
+
+    function openQrModal(ticketId) {
+      const tkt = roomState.tickets.find(t => t.id === ticketId);
+      if (!tkt) return;
+      document.getElementById('qrModalTitle').textContent = tkt.workshopTitle;
+      document.getElementById('qrModalCode').textContent = `SERİ NO: ${tkt.serial}`;
+      document.getElementById('qrModalMeta').textContent = `📅 ${formatDateTR(tkt.dateTime)} • 📍 ${tkt.location} (${tkt.seats} Kişi)`;
+      document.getElementById('qrModalSecret').textContent = `"${tkt.secretMsg}"`;
+      document.getElementById('qrDetailModal').classList.remove('hidden');
+      document.getElementById('qrDetailModal').classList.add('flex');
+    }
+
+    async function downloadTicketPDF(ticketId) {
+      const el = document.getElementById(`ticket_card_${ticketId}`);
+      const tkt = roomState.tickets.find(t => t.id === ticketId);
+      if (!el || !tkt || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
+
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDF9' });
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const imgHeight = (canvas.height * (pageWidth - 20)) / canvas.width;
+      pdf.addImage(imgData, 'PNG', 10, 12, pageWidth - 20, imgHeight);
+      pdf.save(`${tkt.serial}_VIP_Bilet.pdf`);
+    }
+
+    function renderTickets() {
+      const grid = document.getElementById('ticketsGrid');
+      if (!roomState.tickets.length) {
+        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz kesilmiş bir bilet bulunmuyor. Yukarıdaki atölyelerden birini seçip ücretsiz VIP biletinizi oluşturun! 🎟️</div>`;
+        return;
+      }
+
+      grid.innerHTML = roomState.tickets.map(tkt => {
+        return `
+          <div id="ticket_card_${tkt.id}" class="bg-cream-light pixel-box overflow-hidden flex flex-col justify-between relative">
+            <div class="bg-sakura px-4 py-2.5 border-b-3 border-ink flex items-center justify-between">
+              <span class="font-silk text-xs font-bold">🌸 SAKURA VIP PASS</span>
+              <span class="font-vt text-xl font-bold tracking-wider">${escapeHtml(tkt.serial)}</span>
+            </div>
+
+            <div class="p-5 flex gap-4 items-start justify-between relative">
+              <div class="space-y-2 flex-1">
+                <span class="inline-block bg-lavender-light border border-ink px-2 py-0.5 font-silk text-[10px] font-bold">
+                  ${escapeHtml(tkt.category)}
+                </span>
+                <h3 class="font-bold text-base sm:text-lg text-ink leading-snug">
+                  ${escapeHtml(tkt.workshopTitle)}
+                </h3>
+                <div class="text-xs font-semibold space-y-1 text-ink/85">
+                  <div>👤 <strong>Misafir:</strong> ${escapeHtml(tkt.holderName)} (${tkt.seats} Kişilik)</div>
+                  <div>📅 <strong>Tarih:</strong> ${formatDateTR(tkt.dateTime)}</div>
+                  <div>📍 <strong>Konum:</strong> ${escapeHtml(tkt.location)}</div>
+                  <div>📝 <strong>Özel İstek:</strong> ${escapeHtml(tkt.note)}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center shrink-0">
+                <div onclick="openQrModal('${tkt.id}')" id="qr_box_${tkt.id}"
+                  class="bg-white p-1.5 border-2 border-ink cursor-pointer hover:scale-105 transition" title="QR Mesajını Gör">
+                </div>
+                <span class="font-silk text-[9px] mt-1 font-bold text-sakura-rose">QR OKUT</span>
+              </div>
+
+              ${tkt.stubTorn ? `
+                <div class="stamp-badge pointer-events-none absolute right-24 top-8 border-4 border-emerald-700 text-emerald-700 px-3 py-1 font-pixel text-[10px] bg-white/90">
+                  ${tkt.checkedIn ? 'COMPLETED ✔' : 'APPROVED ✔'}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="ticket-perforation bg-cream px-5 py-3.5">
+              ${!tkt.stubTorn ? `
+                <button onclick="tearTicketStub('${tkt.id}')"
+                  class="w-full py-2 border-2 border-dashed border-sakura-rose bg-sakura-light hover:bg-sakura font-silk text-xs font-bold text-ink transition">
+                  ✂️ KOÇANI YIRT &amp; BİLETİ ONAYLA
+                </button>
+              ` : `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-silk text-[11px] font-bold text-emerald-800">
+                    ${tkt.checkedIn ? '🏅 Etkinlik Tamamlandı & Pasaporta İşlendi' : '✅ Koçan Yırtıldı - Katılıma Hazır'}
+                  </span>
+                  <div class="flex items-center gap-1.5">
+                    ${!tkt.checkedIn ? `
+                      <button onclick="checkInTicket('${tkt.id}')" class="pixel-btn bg-mint px-2.5 py-1 font-silk text-[10px] font-bold">
+                        CHECK-IN ✔
+                      </button>
+                    ` : ''}
+                    <button onclick="downloadTicketPDF('${tkt.id}')" class="pixel-btn bg-lavender px-2.5 py-1 font-silk text-[10px] font-bold">
+                      📄 PDF İNDİR
+                    </button>
+                    <button onclick="deleteTicket('${tkt.id}')" class="pixel-btn bg-rose-100 px-2 py-1 font-silk text-[10px] font-bold" title="İptal Et">
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      roomState.tickets.forEach(tkt => {
+        renderSafeQRCode(document.getElementById(`qr_box_${tkt.id}`), tkt);
+      });
+    }
+
+    // ==================== DİJİTAL PASAPORT ====================
+    function renderPassport() {
+      const completedTickets = roomState.tickets.filter(t => t.checkedIn);
+      document.getElementById('stampCountBadge').textContent = `${completedTickets.length} DAMGA TOPLANDI`;
+
+      const slots = Math.max(6, completedTickets.length);
+      let html = '';
+      for (let i = 0; i < slots; i++) {
+        const tkt = completedTickets[i];
+        if (tkt) {
+          const icon = (tkt.category || '🌸').split(' ')[0];
+          html += `
+            <div class="bg-sakura-light pixel-box-sm p-3 text-center flex flex-col items-center justify-center aspect-square relative">
+              <div class="w-12 h-12 rounded-full border-3 border-dashed border-sakura-rose flex items-center justify-center text-2xl mb-1.5 bg-white">
+                ${icon}
+              </div>
+              <div class="font-silk text-[10px] font-bold line-clamp-1">${escapeHtml(tkt.workshopTitle)}</div>
+              <div class="font-vt text-xs text-emerald-800 font-bold mt-0.5">STAMPED ✔</div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="bg-white/60 border-2 border-dashed border-ink/40 p-3 text-center flex flex-col items-center justify-center aspect-square">
+              <div class="text-xl opacity-30 mb-1">💮</div>
+              <div class="font-silk text-[10px] text-ink/40">BOŞ DAMGA</div>
+            </div>
+          `;
+        }
+      }
+      document.getElementById('passportGrid').innerHTML = html;
+    }
+
+    // ==================== ANI DEFTERİ ====================
+    function openMemoryModal() {
+      document.getElementById('memoryForm').reset();
+      document.getElementById('memoryModal').classList.remove('hidden');
+      document.getElementById('memoryModal').classList.add('flex');
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 640;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.68));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('memoryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('memTitle').value.trim();
+      const note = document.getElementById('memNote').value.trim();
+      const file = document.getElementById('memPhotoInput').files[0];
+      const photoData = await compressImageFile(file);
+
+      roomState.memories.unshift({
+        id: 'mem_' + Date.now(),
+        title,
+        note,
+        photo: photoData,
+        date: new Date().toLocaleDateString('tr-TR'),
+        author: currentUser.name
+      });
+
+      closeModal('memoryModal');
+      await saveRoomData();
+    });
+
+    async function deleteMemory(memId) {
+      if (!confirm('Bu anıyı silmek istiyor musunuz?')) return;
+      roomState.memories = roomState.memories.filter(m => m.id !== memId);
+      await saveRoomData();
+    }
+
+    async function exportMemoryPDF(memId) {
+      const el = document.getElementById(`memory_card_${memId}`);
+      const mem = roomState.memories.find(m => m.id === memId);
+      if (!el || !mem || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
+
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDF9' });
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const imgHeight = (canvas.height * (pageWidth - 24)) / canvas.width;
+      pdf.addImage(imgData, 'PNG', 12, 15, pageWidth - 24, imgHeight);
+      pdf.save(`Sakura_Ani_${mem.id}.pdf`);
+    }
+
+    function renderMemories() {
+      const grid = document.getElementById('memoriesGrid');
+      if (!roomState.memories.length) {
+        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz kaydedilmiş bir anı yok. İlk etkinliğinizden sonra fotoğraf ve not ekleyerek PDF albüm oluşturabilirsiniz! 📸</div>`;
+        return;
+      }
+
+      grid.innerHTML = roomState.memories.map(mem => `
+        <div id="memory_card_${mem.id}" class="bg-cream-light pixel-box p-4 flex flex-col justify-between">
+          <div>
+            ${mem.photo ? `
+              <div class="border-2 border-ink mb-3 overflow-hidden bg-white">
+                <img src="${mem.photo}" alt="Anı Fotoğrafı" class="w-full h-48 object-cover" />
+              </div>
+            ` : `
+              <div class="border-2 border-dashed border-ink mb-3 h-32 bg-sakura-light flex items-center justify-center text-3xl">
+                🌸📸
+              </div>
+            `}
+            <div class="flex items-center justify-between text-[11px] font-silk text-ink/60 mb-1">
+              <span>📅 ${escapeHtml(mem.date)}</span>
+              <span>✍️ ${escapeHtml(mem.author)}</span>
+            </div>
+            <h3 class="font-bold text-base text-ink mb-1.5">${escapeHtml(mem.title)}</h3>
+            <p class="text-xs font-medium text-ink/85 mb-3">${escapeHtml(mem.note)}</p>
+          </div>
+          <div class="pt-2 border-t-2 border-dashed border-ink flex justify-between items-center">
+            <button onclick="exportMemoryPDF('${mem.id}')" class="pixel-btn bg-mint px-3 py-1.5 font-silk text-[10px] font-bold">
+              📄 ANI PDF İNDİR
+            </button>
+            <button onclick="deleteMemory('${mem.id}')" class="pixel-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== GERİ SAYIM SAYACI ====================
+    function startCountdownLoop() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const upcoming = roomState.tickets
+        .filter(t => !t.checkedIn && new Date(t.dateTime).getTime() > now)
+        .sort((a, b) => new Date(a.dateTime) - new Date(b.dateTime))[0];
+
+      if (!upcoming) {
+        document.getElementById('countdownEventTitle').textContent = 'Yaklaşan aktif bilet yok';
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMinutes').textContent = '00';
+        document.getElementById('cdSeconds').textContent = '00';
+        return;
+      }
+
+      document.getElementById('countdownEventTitle').textContent = upcoming.workshopTitle;
+      const diff = Math.max(0, new Date(upcoming.dateTime).getTime() - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+    }
+
+    // ==================== MÜZİK KUTUSU ====================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+
+    function toggleMusicBox() {
+      const btn = document.getElementById('musicToggleBtn');
+      if (musicPlaying) {
+        musicPlaying = false;
+        clearInterval(musicTimer);
+        btn.textContent = '▶ ÇAL';
+        btn.classList.replace('bg-sakura', 'bg-mint');
+        return;
+      }
+
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      musicPlaying = true;
+      btn.textContent = '⏸ DURDUR';
+      btn.classList.replace('bg-mint', 'bg-sakura');
+
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 880.00, 659.25];
+      let step = 0;
+
+      const playNote = () => {
+        if (!musicPlaying || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.15);
+        step++;
+      };
+
+      playNote();
+      musicTimer = setInterval(playNote, 750);
+    }
+
+    // ==================== SAKURA YAPRAK & KONFETİ ====================
+    function initSakuraAnimation() {
+      const canvas = document.getElementById('sakuraCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const petals = Array.from({ length: 28 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 6 + Math.random() * 6,
+        speedY: 0.6 + Math.random() * 1.1,
+        speedX: -0.4 + Math.random() * 0.8,
+        color: ['#FFB3C6', '#FFD6E0', '#FF8FAB'][Math.floor(Math.random() * 3)]
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        petals.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size * 0.75);
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.02) * 0.3;
+          if (p.y > height) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width) p.x = 0;
+          if (p.x < 0) p.x = width;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function triggerPixelConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.7) * 14,
+        size: 7 + Math.random() * 6,
+        color: ['#FF8FAB', '#B8EBD0', '#D8CCFF', '#FFD166', '#FB6F92'][Math.floor(Math.random() * 5)],
+        life: 90
+      }));
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.life--;
+          }
+        });
+        if (alive) requestAnimationFrame(animateConfetti);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animateConfetti();
+    }
+
+    // ==================== YARDIMCI FONKSİYONLAR ====================
+    function formatDateTR(dtStr) {
+      if (!dtStr) return 'Belirtilmedi';
+      const d = new Date(dtStr);
+      if (isNaN(d.getTime())) return dtStr;
+      return d.toLocaleString('tr-TR', {
+        day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
