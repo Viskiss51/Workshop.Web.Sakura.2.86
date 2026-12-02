@@ -24,28 +24,29 @@
         extend: {
           colors: {
             sakura: {
-              light: '#FFF5F7',
+              light: '#FFF3F6',
               DEFAULT: '#FFD6E0',
               medium: '#FFB3C6',
               dark: '#FF8FAB',
-              rose: '#FB6F92',
+              rose: '#E85D84',
             },
             cream: {
-              light: '#FFFDF9',
-              DEFAULT: '#FFF8EE',
-              dark: '#F5E6D3',
+              light: '#FFFDFB',
+              DEFAULT: '#FFF7F0',
+              dark: '#F5E6DA',
             },
             mint: {
-              light: '#E8F8F2',
-              DEFAULT: '#B8EBD0',
-              dark: '#52B788',
+              light: '#E6F7F0',
+              DEFAULT: '#BCEAD5',
+              dark: '#48A87E',
             },
             lavender: {
-              light: '#F3EFFF',
-              DEFAULT: '#D8CCFF',
-              dark: '#8E7DBE',
+              light: '#F2EEFF',
+              DEFAULT: '#DCD2FF',
+              dark: '#8675B8',
             },
             ink: '#3D2C35',
+            line: '#6E5361',
           },
           fontFamily: {
             pixel: ['"Press Start 2P"', 'monospace'],
@@ -60,133 +61,255 @@
 
   <style>
     body {
-      background-color: #FFF5F7;
+      background: linear-gradient(180deg, #FCEEF2 0%, #FFF6F8 52%, #FDECEF 100%);
       color: #3D2C35;
       font-family: 'Quicksand', sans-serif;
-      background-image: radial-gradient(#FFB3C6 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-attachment: fixed;
       overflow-x: hidden;
     }
 
-    .pixel-box {
-      border: 3px solid #3D2C35;
-      box-shadow: 5px 5px 0px #3D2C35;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    /* Arka Plan Mikro Piksel Izgara Dokusu */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(232, 93, 132, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .pixel-box-sm {
-      border: 2px solid #3D2C35;
-      box-shadow: 3px 3px 0px #3D2C35;
+    /* Orta Düzey Oval Kartlar - Arka Plandan Net Ayrılan İnce Çerçeve & Katmanlı Gölge */
+    .soft-card {
+      background-color: rgba(255, 253, 251, 0.96);
+      border: 1.5px solid rgba(110, 83, 97, 0.42);
+      border-radius: 16px;
+      box-shadow:
+        0 4px 0 rgba(110, 83, 97, 0.18),
+        0 14px 28px -8px rgba(232, 93, 132, 0.16);
+      backdrop-filter: blur(6px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .pixel-btn {
-      border: 3px solid #3D2C35;
-      box-shadow: 4px 4px 0px #3D2C35;
-      transition: all 0.1s ease;
+    .soft-card-sm {
+      border: 1.5px solid rgba(110, 83, 97, 0.36);
+      border-radius: 12px;
+      box-shadow: 0 2.5px 0 rgba(110, 83, 97, 0.14);
+    }
+
+    /* Fiziksel Yaylı Basma Hissiyatlı Butonlar */
+    .tactile-btn {
+      border: 1.5px solid #5D4351;
+      border-radius: 12px;
+      box-shadow:
+        0 4px 0 #5D4351,
+        0 7px 14px -3px rgba(61, 44, 53, 0.16);
+      transform: translateY(0) scale(1);
+      transition:
+        transform 0.09s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.09s ease,
+        background-color 0.14s ease,
+        filter 0.14s ease;
       cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .pixel-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #3D2C35;
+    .tactile-btn:hover:not(:disabled) {
+      transform: translateY(-1.5px) scale(1.01);
+      box-shadow:
+        0 5.5px 0 #5D4351,
+        0 10px 18px -3px rgba(232, 93, 132, 0.24);
+      filter: brightness(1.02);
     }
-    .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #3D2C35;
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(3.5px) scale(0.975);
+      box-shadow:
+        0 0.5px 0 #5D4351,
+        0 2px 4px rgba(61, 44, 53, 0.12);
+    }
+    .tactile-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 rgba(93, 67, 81, 0.4);
     }
 
-    .pixel-input {
-      border: 2px solid #3D2C35;
-      background-color: #FFFDF9;
+    /* Yumuşak Oval Input Alanları */
+    .soft-input {
+      border: 1.5px solid rgba(110, 83, 97, 0.45);
+      border-radius: 12px;
+      background-color: #FFFFFF;
       outline: none;
-      transition: background-color 0.15s;
+      box-shadow: inset 0 1.5px 3px rgba(61, 44, 53, 0.06);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .pixel-input:focus {
-      background-color: #FFF0F3;
-      box-shadow: 3px 3px 0px #FF8FAB;
+    .soft-input:focus {
+      border-color: #E85D84;
+      background-color: #FFF9FB;
+      box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.25);
     }
 
+    /* Bilet Kesik Çizgisi ve Oval Çentikleri */
     .ticket-perforation {
       position: relative;
-      border-top: 3px dashed #3D2C35;
+      border-top: 2px dashed rgba(110, 83, 97, 0.45);
     }
     .ticket-perforation::before,
     .ticket-perforation::after {
       content: '';
       position: absolute;
-      top: -12px;
-      width: 22px;
-      height: 22px;
-      background-color: #FFF5F7;
-      border: 3px solid #3D2C35;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      background-color: #FDF2F5;
+      border: 1.5px solid rgba(110, 83, 97, 0.42);
       border-radius: 9999px;
       z-index: 10;
     }
     .ticket-perforation::before {
-      left: -14px;
+      left: -11px;
     }
     .ticket-perforation::after {
-      right: -14px;
+      right: -11px;
     }
 
+    /* Damga Animasyonu */
     @keyframes stampPop {
-      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
-      70% { transform: scale(0.95) rotate(-8deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+      0% { transform: scale(1.6) rotate(-8deg); opacity: 0; }
+      70% { transform: scale(0.96) rotate(-2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-2deg); opacity: 1; }
     }
     .stamp-badge {
       animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Yüksek Piksel Sakura Ağacı Salınımı */
     @keyframes treeSway {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.8deg); }
+      50% { transform: rotate(1.1deg); }
     }
     .sakura-tree-sway {
       transform-origin: bottom center;
-      animation: treeSway 5s ease-in-out infinite;
+      animation: treeSway 6.5s ease-in-out infinite;
     }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-sakura-medium selection:text-ink">
 
+  <!-- 3 Katmanlı Derinlikli Sakura Yaprak Canvas -->
   <canvas id="sakuraCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <!-- Konfeti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- Sağ Alt Köşe Pixel Sakura Ağacı -->
-  <div class="fixed bottom-0 right-2 pointer-events-none z-0 opacity-85 hidden sm:block">
-    <svg class="sakura-tree-sway w-48 h-56" viewBox="0 0 64 72" shape-rendering="crispEdges">
-      <rect x="29" y="42" width="6" height="30" fill="#7F5539" />
-      <rect x="26" y="52" width="3" height="12" fill="#7F5539" />
-      <rect x="35" y="48" width="4" height="10" fill="#7F5539" />
-      <rect x="22" y="38" width="8" height="4" fill="#9C6644" />
-      <rect x="34" y="36" width="9" height="4" fill="#9C6644" />
-      <rect x="14" y="16" width="36" height="22" fill="#FFB3C6" />
-      <rect x="10" y="22" width="44" height="14" fill="#FFD6E0" />
-      <rect x="18" y="10" width="28" height="10" fill="#FF8FAB" />
-      <rect x="22" y="6" width="20" height="6" fill="#FFB3C6" />
-      <rect x="16" y="20" width="8" height="6" fill="#FFF0F3" />
-      <rect x="38" y="16" width="10" height="6" fill="#FFF0F3" />
-      <rect x="28" y="28" width="10" height="6" fill="#FF8FAB" />
+  <!-- Uzak Ufuk Pastel Piksel Bulut & Tepe Silüeti (Derinlik Katmanı) -->
+  <div class="fixed bottom-0 inset-x-0 pointer-events-none z-0 overflow-hidden opacity-65">
+    <svg class="w-full h-24 sm:h-32" viewBox="0 0 320 40" preserveAspectRatio="none" shape-rendering="crispEdges">
+      <path d="M0,40 L0,28 L24,28 L24,24 L56,24 L56,20 L92,20 L92,25 L136,25 L136,22 L178,22 L178,18 L224,18 L224,24 L268,24 L268,21 L320,21 L320,40 Z" fill="#FADCE4" />
+      <path d="M0,40 L0,33 L42,33 L42,30 L88,30 L88,34 L148,34 L148,29 L204,29 L204,33 L260,33 L260,31 L320,31 L320,40 Z" fill="#F7CCD8" />
+    </svg>
+  </div>
+
+  <!-- Sağ Alt Köşe Yüksek Piksel Yoğunluklu Detaylı Sakura Ağacı -->
+  <div class="fixed bottom-0 right-1 sm:right-4 pointer-events-none z-0 opacity-95">
+    <svg class="sakura-tree-sway w-48 h-56 sm:w-72 sm:h-80" viewBox="0 0 128 144" shape-rendering="crispEdges">
+      <!-- Zemin Gölgesi & Dökülmüş Yaprak Halısı -->
+      <rect x="28" y="138" width="76" height="4" fill="#F2B8C8" />
+      <rect x="36" y="140" width="60" height="4" fill="#E89EB4" />
+      <rect x="22" y="139" width="4" height="2" fill="#FF8FAB" />
+      <rect x="32" y="137" width="6" height="2" fill="#FFB3C6" />
+      <rect x="46" y="136" width="8" height="2" fill="#FFD6E0" />
+      <rect x="74" y="136" width="10" height="2" fill="#FFB3C6" />
+      <rect x="92" y="138" width="6" height="2" fill="#FF8FAB" />
+      <rect x="104" y="139" width="4" height="2" fill="#FFD6E0" />
+
+      <!-- Ana Gövde ve Kökler (Çok Tonlu Ahşap Dokusu) -->
+      <rect x="52" y="134" width="26" height="5" fill="#5C3A21" />
+      <rect x="48" y="136" width="6" height="3" fill="#6F472B" />
+      <rect x="76" y="136" width="7" height="3" fill="#5C3A21" />
+      <rect x="56" y="124" width="18" height="10" fill="#6F472B" />
+      <rect x="58" y="110" width="15" height="14" fill="#7F5539" />
+      <rect x="59" y="94" width="13" height="16" fill="#7F5539" />
+      <rect x="60" y="78" width="11" height="16" fill="#6F472B" />
+      <!-- Gövde Işık & Kabuk Detayları -->
+      <rect x="61" y="96" width="3" height="28" fill="#9C6644" />
+      <rect x="63" y="102" width="2" height="18" fill="#B07D56" />
+      <rect x="68" y="88" width="2" height="36" fill="#5C3A21" />
+      <rect x="65" y="116" width="2" height="14" fill="#5C3A21" />
+
+      <!-- Ana Dallar ve İnce Dal Uzantıları -->
+      <rect x="44" y="84" width="16" height="6" fill="#6F472B" />
+      <rect x="34" y="78" width="14" height="5" fill="#7F5539" />
+      <rect x="24" y="72" width="12" height="4" fill="#9C6644" />
+      <rect x="46" y="85" width="12" height="2" fill="#9C6644" />
+
+      <rect x="70" y="82" width="18" height="6" fill="#6F472B" />
+      <rect x="84" y="75" width="14" height="5" fill="#7F5539" />
+      <rect x="94" y="69" width="12" height="4" fill="#9C6644" />
+      <rect x="72" y="83" width="14" height="2" fill="#9C6644" />
+
+      <rect x="52" y="68" width="9" height="12" fill="#6F472B" />
+      <rect x="67" y="66" width="9" height="12" fill="#6F472B" />
+      <rect x="61" y="58" width="7" height="20" fill="#7F5539" />
+
+      <!-- Arka Plan Koyu Pembe Çiçek Kümeleri (Gölge Katmanı) -->
+      <rect x="26" y="34" width="76" height="42" fill="#FF7597" />
+      <rect x="16" y="44" width="96" height="28" fill="#FF7597" />
+      <rect x="36" y="22" width="56" height="16" fill="#FF7597" />
+      <rect x="46" y="14" width="36" height="10" fill="#FF8FAB" />
+
+      <!-- Orta Katman Sakura Yaprak Kümeleri -->
+      <rect x="22" y="38" width="84" height="34" fill="#FF8FAB" />
+      <rect x="12" y="48" width="104" height="22" fill="#FF8FAB" />
+      <rect x="32" y="26" width="64" height="16" fill="#FFB3C6" />
+      <rect x="42" y="16" width="44" height="12" fill="#FFB3C6" />
+      <rect x="52" y="10" width="24" height="8" fill="#FFD6E0" />
+
+      <!-- Ön Katman Pastelsi Çiçek Bulutları -->
+      <rect x="18" y="46" width="32" height="18" fill="#FFB3C6" />
+      <rect x="48" y="34" width="36" height="22" fill="#FFB3C6" />
+      <rect x="78" y="44" width="32" height="18" fill="#FFB3C6" />
+      <rect x="28" y="56" width="28" height="16" fill="#FFD6E0" />
+      <rect x="68" y="54" width="30" height="16" fill="#FFD6E0" />
+      <rect x="44" y="24" width="40" height="14" fill="#FFD6E0" />
+
+      <!-- En Üst Aydınlık Çiçek Vurguları (Highlights) -->
+      <rect x="22" y="48" width="16" height="8" fill="#FFE5EC" />
+      <rect x="52" y="20" width="24" height="8" fill="#FFF0F3" />
+      <rect x="38" y="36" width="18" height="8" fill="#FFE5EC" />
+      <rect x="74" y="36" width="20" height="8" fill="#FFE5EC" />
+      <rect x="86" y="50" width="16" height="8" fill="#FFF0F3" />
+      <rect x="56" y="48" width="16" height="8" fill="#FFF0F3" />
+      <rect x="32" y="60" width="14" height="6" fill="#FFF0F3" />
+      <rect x="76" y="58" width="14" height="6" fill="#FFF0F3" />
+
+      <!-- Sarkık Çiçek Uçları & Süzülen Tekil Piksel Yapraklar -->
+      <rect x="14" y="70" width="6" height="6" fill="#FFB3C6" />
+      <rect x="108" y="68" width="6" height="6" fill="#FFB3C6" />
+      <rect x="24" y="74" width="4" height="4" fill="#FFD6E0" />
+      <rect x="98" y="72" width="4" height="4" fill="#FFD6E0" />
+      <rect x="18" y="86" width="3" height="3" fill="#FF8FAB" />
+      <rect x="104" y="84" width="3" height="3" fill="#FFB3C6" />
+      <rect x="36" y="96" width="3" height="2" fill="#FFD6E0" />
+      <rect x="88" y="98" width="3" height="2" fill="#FF8FAB" />
     </svg>
   </div>
 
   <!-- ==================== 1. GİRİŞ EKRANI ==================== -->
-  <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-cream-light pixel-box max-w-md w-full p-6 sm:p-8 rounded-none">
-      <div class="flex items-center justify-between gap-2 mb-6 pb-3 border-b-2 border-dashed border-ink">
-        <span class="bg-sakura-light border-2 border-ink px-2.5 py-1 font-silk text-[11px] font-bold">
-          VIP PORTAL V3.1
+  <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="soft-card max-w-md w-full p-7 sm:p-9">
+      <div class="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-dashed border-line/40">
+        <span class="bg-sakura-light border border-line/40 rounded-lg px-3 py-1 font-silk text-[11px] font-bold">
+          VIP PORTAL V4.0
         </span>
         <button type="button" onclick="checkCloudHealth()" id="loginStatusBadge"
-          class="bg-amber-100 border-2 border-ink px-2.5 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 cursor-pointer"
+          class="bg-amber-100 border border-line/40 rounded-lg px-3 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 cursor-pointer"
           title="Bağlantıyı Yeniden Kontrol Et">
           <span id="loginStatusDot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
           <span id="loginStatusText">KONTROL EDİLİYOR...</span>
         </button>
       </div>
 
-      <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto mb-4 bg-sakura-light pixel-box-sm flex items-center justify-center text-3xl">
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto mb-4 bg-sakura-light soft-card-sm flex items-center justify-center text-3xl">
           🌸
         </div>
         <h1 class="font-pixel text-base sm:text-lg leading-relaxed text-ink mb-2">
@@ -197,18 +320,18 @@
         </p>
       </div>
 
-      <form id="loginForm" class="space-y-4">
+      <form id="loginForm" class="space-y-5">
         <div>
           <label class="block font-silk text-xs font-bold mb-2">1. KİM GİRİŞ YAPIYOR?</label>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-3.5">
             <button type="button" id="roleOrganizerBtn" onclick="selectRole('organizer')"
-              class="pixel-box-sm bg-sakura p-3 text-center transition">
+              class="tactile-btn bg-sakura p-3.5 text-center">
               <div class="text-xl mb-1">🧑‍🍳</div>
               <div class="font-silk text-[11px] font-bold">ORGANİZATÖR</div>
               <div class="text-[11px] font-semibold opacity-75">(Ben)</div>
             </button>
             <button type="button" id="roleGuestBtn" onclick="selectRole('guest')"
-              class="pixel-box-sm bg-cream-light p-3 text-center transition">
+              class="tactile-btn bg-cream-light p-3.5 text-center">
               <div class="text-xl mb-1">👑</div>
               <div class="font-silk text-[11px] font-bold">ÖZEL MİSAFİR</div>
               <div class="text-[11px] font-semibold opacity-75">(O)</div>
@@ -219,7 +342,7 @@
         <div>
           <label class="block font-silk text-xs font-bold mb-1.5">2. GÖRÜNEN İSMİNİZ</label>
           <input type="text" id="userNameInput" required placeholder="Örn: Emircan"
-            class="pixel-input w-full px-3 py-2.5 text-sm font-bold" />
+            class="soft-input w-full px-3.5 py-3 text-sm font-bold" />
         </div>
 
         <div>
@@ -231,14 +354,14 @@
             </button>
           </div>
           <input type="text" id="roomCodeInput" required value="SAKURA2026"
-            class="pixel-input w-full px-3 py-2.5 font-vt text-2xl tracking-widest uppercase" />
+            class="soft-input w-full px-3.5 py-2.5 font-vt text-2xl tracking-widest uppercase" />
           <p class="text-[11px] text-ink/70 mt-1.5 font-medium">
-            * İki cihazdan aynı oda kodunu girerek tüm atölyeleri ve biletleri canlı senkronize edebilirsiniz.
+            * Mevcut oda kodunuzu girerek sunucudaki tüm kayıtlarınıza kesintisiz devam edebilirsiniz.
           </p>
         </div>
 
         <button type="submit"
-          class="pixel-btn w-full bg-mint hover:bg-mint-dark hover:text-white py-3.5 font-silk text-xs sm:text-sm font-bold tracking-wider mt-2">
+          class="tactile-btn w-full bg-mint hover:bg-mint-dark hover:text-white py-3.5 font-silk text-xs sm:text-sm font-bold tracking-wider mt-2">
           ATÖLYEYE GİRİŞ YAP →
         </button>
       </form>
@@ -246,14 +369,16 @@
   </div>
 
   <!-- ==================== 2. ANA UYGULAMA EKRANI ==================== -->
-  <div id="mainApp" class="hidden relative z-10 pb-20">
-    <header class="sticky top-0 z-30 bg-cream-light/95 backdrop-blur border-b-4 border-ink px-4 py-3">
+  <div id="mainApp" class="hidden relative z-10 pb-24">
+    <header class="sticky top-0 z-30 bg-cream-light/90 backdrop-blur-md border-b border-line/35 px-4 py-3.5 shadow-sm">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <span class="text-2xl">🌸</span>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sakura-light border border-line/40 flex items-center justify-center text-xl shadow-xs">
+            🌸
+          </div>
           <div>
             <div class="font-pixel text-xs sm:text-sm text-ink">SAKURA STUDIO</div>
-            <div class="text-[11px] font-bold text-ink/70 flex items-center gap-2">
+            <div class="text-[11px] font-bold text-ink/70 flex items-center gap-2 mt-0.5">
               <span id="headerUserBadge">👤 Misafir</span>
               <span>•</span>
               <span id="headerRoomBadge" class="font-silk text-sakura-rose">ODA: SAKURA2026</span>
@@ -261,78 +386,83 @@
           </div>
         </div>
 
-        <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <a href="#workshopsSection" class="pixel-btn bg-sakura-light px-2.5 py-1.5 font-silk text-[11px] font-bold">🎨 Atölyeler</a>
-          <a href="#ticketsSection" class="pixel-btn bg-lavender-light px-2.5 py-1.5 font-silk text-[11px] font-bold">🎟️ Biletlerim</a>
-          <a href="#passportSection" class="pixel-btn bg-mint-light px-2.5 py-1.5 font-silk text-[11px] font-bold">🛂 Pasaport</a>
-          <a href="#memoriesSection" class="pixel-btn bg-cream px-2.5 py-1.5 font-silk text-[11px] font-bold">📸 Anılar</a>
+        <nav class="flex items-center gap-2 flex-wrap">
+          <a href="#workshopsSection" class="tactile-btn bg-sakura-light px-3 py-1.5 font-silk text-[11px] font-bold">🎨 Atölyeler</a>
+          <a href="#ticketsSection" class="tactile-btn bg-lavender-light px-3 py-1.5 font-silk text-[11px] font-bold">🎟️ Biletlerim</a>
+          <a href="#passportSection" class="tactile-btn bg-mint-light px-3 py-1.5 font-silk text-[11px] font-bold">🛂 Pasaport</a>
+          <a href="#memoriesSection" class="tactile-btn bg-cream px-3 py-1.5 font-silk text-[11px] font-bold">📸 Anılar</a>
         </nav>
 
         <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleSoundFx()" id="soundToggleBtn"
+            class="tactile-btn bg-cream-light px-2.5 py-1.5 font-silk text-[10px] font-bold"
+            title="Buton Ses Efektlerini Aç/Kapat">
+            🔊 SES
+          </button>
           <button type="button" onclick="loadRoomData()" id="appStatusBadge"
-            class="bg-amber-100 border-2 border-ink px-2 py-1 font-silk text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+            class="tactile-btn bg-amber-100 px-2.5 py-1.5 font-silk text-[10px] font-bold flex items-center gap-1.5"
             title="Senkronizasyonu Yenile">
             <span id="appStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
             <span id="appStatusText">KONTROL...</span>
           </button>
-          <button onclick="logout()" class="pixel-btn bg-rose-100 px-2.5 py-1 font-silk text-[10px] font-bold" title="Çıkış Yap">
+          <button onclick="logout()" class="tactile-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold" title="Çıkış Yap">
             ÇIKIŞ
           </button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 pt-6 space-y-12">
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-14">
 
       <!-- Geri Sayım & Müzik Kutusu -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-sakura-light pixel-box p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="bg-white border-2 border-ink px-2.5 py-0.5 font-silk text-[11px] font-bold">⏳ SIRADAKİ ETKİNLİK GERİ SAYIMI</span>
-            <span id="countdownEventTitle" class="font-bold text-xs text-sakura-rose truncate max-w-[200px]">Henüz bilet kesilmedi</span>
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 soft-card bg-sakura-light/90 p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="bg-white border border-line/35 rounded-lg px-3 py-1 font-silk text-[11px] font-bold">⏳ SIRADAKİ ETKİNLİK GERİ SAYIMI</span>
+            <span id="countdownEventTitle" class="font-bold text-xs text-sakura-rose truncate max-w-[220px]">Henüz bilet kesilmedi</span>
           </div>
-          <div id="countdownDisplay" class="grid grid-cols-4 gap-2 sm:gap-3 text-center my-2">
-            <div class="bg-cream-light pixel-box-sm p-2.5">
+          <div id="countdownDisplay" class="grid grid-cols-4 gap-3 text-center my-2">
+            <div class="bg-white soft-card-sm p-3">
               <div id="cdDays" class="font-pixel text-base sm:text-xl text-ink">00</div>
-              <div class="font-silk text-[10px] mt-1">GÜN</div>
+              <div class="font-silk text-[10px] mt-1.5 text-ink/70">GÜN</div>
             </div>
-            <div class="bg-cream-light pixel-box-sm p-2.5">
+            <div class="bg-white soft-card-sm p-3">
               <div id="cdHours" class="font-pixel text-base sm:text-xl text-ink">00</div>
-              <div class="font-silk text-[10px] mt-1">SAAT</div>
+              <div class="font-silk text-[10px] mt-1.5 text-ink/70">SAAT</div>
             </div>
-            <div class="bg-cream-light pixel-box-sm p-2.5">
+            <div class="bg-white soft-card-sm p-3">
               <div id="cdMinutes" class="font-pixel text-base sm:text-xl text-ink">00</div>
-              <div class="font-silk text-[10px] mt-1">DAKİKA</div>
+              <div class="font-silk text-[10px] mt-1.5 text-ink/70">DAKİKA</div>
             </div>
-            <div class="bg-cream-light pixel-box-sm p-2.5">
+            <div class="bg-white soft-card-sm p-3">
               <div id="cdSeconds" class="font-pixel text-base sm:text-xl text-sakura-rose">00</div>
-              <div class="font-silk text-[10px] mt-1">SANİYE</div>
+              <div class="font-silk text-[10px] mt-1.5 text-ink/70">SANİYE</div>
             </div>
           </div>
-          <p id="countdownSubtext" class="text-xs font-semibold text-ink/75 mt-2">
+          <p id="countdownSubtext" class="text-xs font-semibold text-ink/75 mt-3">
             Aktif bir VIP bilet kestiğinizde etkinlik saatine kalan süre otomatik burada başlar.
           </p>
         </div>
 
-        <div class="lg:col-span-5 bg-lavender-light pixel-box p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <span class="bg-white border-2 border-ink px-2.5 py-0.5 font-silk text-[11px] font-bold">🎵 ATÖLYE MÜZİK KUTUSU</span>
-            <button onclick="toggleMusicBox()" id="musicToggleBtn" class="pixel-btn bg-mint px-3 py-1 font-silk text-xs font-bold">
+        <div class="lg:col-span-5 soft-card bg-lavender-light/90 p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="bg-white border border-line/35 rounded-lg px-3 py-1 font-silk text-[11px] font-bold">🎵 ATÖLYE MÜZİK KUTUSU</span>
+            <button onclick="toggleMusicBox()" id="musicToggleBtn" class="tactile-btn bg-mint px-3.5 py-1.5 font-silk text-xs font-bold">
               ▶ ÇAL
             </button>
           </div>
-          <p id="currentSongLabel" class="text-xs font-bold text-ink truncate my-1">
+          <p id="currentSongLabel" class="text-xs sm:text-sm font-bold text-ink truncate my-1.5">
             Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)
           </p>
-          <div class="flex gap-2 mt-2">
+          <div class="flex gap-2.5 mt-2">
             <input type="text" id="customSongInput" placeholder="Şarkı adı veya Spotify/YouTube linki..."
-              class="pixel-input flex-1 px-2.5 py-1.5 text-xs font-semibold" />
-            <button onclick="saveCustomSong()" class="pixel-btn bg-sakura px-3 py-1.5 font-silk text-[11px] font-bold">
+              class="soft-input flex-1 px-3 py-2 text-xs font-semibold" />
+            <button onclick="saveCustomSong()" class="tactile-btn bg-sakura px-3.5 py-2 font-silk text-[11px] font-bold">
               KAYDET
             </button>
           </div>
-          <div id="customSongLinkArea" class="mt-2 hidden">
-            <a id="customSongAnchor" href="#" target="_blank" class="text-[11px] font-bold text-sakura-rose underline">
+          <div id="customSongLinkArea" class="mt-2.5 hidden">
+            <a id="customSongAnchor" href="#" target="_blank" class="text-xs font-bold text-sakura-rose underline">
               🔗 Kayıtlı Şarkı Bağlantısını Aç →
             </a>
           </div>
@@ -340,46 +470,46 @@
       </section>
 
       <!-- BÖLÜM 1: WORKSHOP KATALOĞU -->
-      <section id="workshopsSection" class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-ink pb-3">
+      <section id="workshopsSection" class="space-y-6">
+        <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-pixel text-sm sm:text-base text-ink">🎨 WORKSHOP &amp; ETKİNLİK KATALOĞU</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1.5">
               İkiniz de yeni atölye planlayabilir, düzenleyebilir ve VIP bilet kesebilirsiniz.
             </p>
           </div>
-          <button onclick="openWorkshopModal()" class="pixel-btn bg-sakura hover:bg-sakura-dark hover:text-white px-4 py-2.5 font-silk text-xs font-bold">
+          <button onclick="openWorkshopModal()" class="tactile-btn bg-sakura hover:bg-sakura-dark hover:text-white px-4 py-3 font-silk text-xs font-bold">
             + YENİ WORKSHOP OLUŞTUR
           </button>
         </div>
 
-        <div id="workshopsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="workshopsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </section>
 
       <!-- BÖLÜM 2: VIP BİLETLERİM -->
-      <section id="ticketsSection" class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-ink pb-3">
+      <section id="ticketsSection" class="space-y-6">
+        <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-pixel text-sm sm:text-base text-ink">🎟️ VIP BİLETLERİM &amp; REZERVASYONLAR</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1.5">
               Koçana tıklayarak biletinizi onaylayın, QR kodu okutun veya PDF olarak indirin.
             </p>
           </div>
         </div>
 
-        <div id="ticketsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+        <div id="ticketsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
       </section>
 
       <!-- BÖLÜM 3: DİJİTAL PASAPORT -->
-      <section id="passportSection" class="bg-cream-light pixel-box p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-ink pb-3">
+      <section id="passportSection" class="soft-card p-6 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-line/40 pb-4">
           <div>
             <h2 class="font-pixel text-sm sm:text-base text-ink">🛂 DİJİTAL ATÖLYE PASAPORTU</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1.5">
               Check-In yapılan her workshop sonrasında pasaportunuza özel bir rozet damgalanır.
             </p>
           </div>
-          <span id="stampCountBadge" class="bg-mint border-2 border-ink px-3 py-1 font-silk text-xs font-bold">
+          <span id="stampCountBadge" class="bg-mint-light border border-line/45 rounded-xl px-3.5 py-1.5 font-silk text-xs font-bold">
             0 DAMGA TOPLANDI
           </span>
         </div>
@@ -388,45 +518,45 @@
       </section>
 
       <!-- BÖLÜM 4: ANI DEFTERİ -->
-      <section id="memoriesSection" class="space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-ink pb-3">
+      <section id="memoriesSection" class="space-y-6">
+        <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-pixel text-sm sm:text-base text-ink">📸 ETKİNLİK ANI DEFTERİ</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1.5">
               Workshop sonrası fotoğraflarınızı ve notlarınızı yükleyip PDF anı kartı oluşturun.
             </p>
           </div>
-          <button onclick="openMemoryModal()" class="pixel-btn bg-lavender px-4 py-2.5 font-silk text-xs font-bold">
+          <button onclick="openMemoryModal()" class="tactile-btn bg-lavender px-4 py-3 font-silk text-xs font-bold">
             + YENİ ANI EKLE
           </button>
         </div>
 
-        <div id="memoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="memoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </section>
 
     </main>
   </div>
 
   <!-- MODAL 1: WORKSHOP OLUŞTUR / DÜZENLE -->
-  <div id="workshopModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cream-light pixel-box max-w-xl w-full p-6 my-8 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-4">
+  <div id="workshopModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="soft-card max-w-xl w-full p-6 sm:p-7 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 id="workshopModalTitle" class="font-pixel text-xs sm:text-sm">✨ YENİ WORKSHOP PLANLA</h3>
-        <button onclick="closeModal('workshopModal')" class="pixel-btn bg-rose-200 px-2.5 py-1 font-silk text-xs font-bold">✕</button>
+        <button onclick="closeModal('workshopModal')" class="tactile-btn bg-rose-100 px-3 py-1 font-silk text-xs font-bold">✕</button>
       </div>
 
-      <form id="workshopForm" class="space-y-3.5">
+      <form id="workshopForm" class="space-y-4">
         <input type="hidden" id="editWorkshopId" />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">ETKİNLİK ADI *</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">ETKİNLİK ADI *</label>
             <input type="text" id="wsTitle" required placeholder="Örn: Ev Yapımı Makarna & Tiramisu"
-              class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">KATEGORİ &amp; ROZET</label>
-            <select id="wsCategory" class="pixel-input w-full px-3 py-2 text-xs font-bold">
+            <label class="block font-silk text-[11px] font-bold mb-1.5">KATEGORİ &amp; ROZET</label>
+            <select id="wsCategory" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold">
               <option value="🎨 Sanat & Resim">🎨 Sanat &amp; Resim</option>
               <option value="🏺 Seramik & Kil">🏺 Seramik &amp; Kil</option>
               <option value="🍝 Mutfak & Tatlı">🍝 Mutfak &amp; Tatlı</option>
@@ -438,64 +568,64 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">TARİH &amp; SAAT *</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">TARİH &amp; SAAT *</label>
             <input type="datetime-local" id="wsDateTime" required
-              class="pixel-input w-full px-2.5 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3 py-2.5 text-xs font-bold" />
           </div>
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">SÜRE</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">SÜRE</label>
             <input type="text" id="wsDuration" value="2 Saat" placeholder="Örn: 2.5 Saat"
-              class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">KONTENJAN (KİŞİ)</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">KONTENJAN (KİŞİ)</label>
             <input type="number" id="wsQuota" min="1" max="20" value="2"
-              class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">MEKAN / KONUM</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">MEKAN / KONUM</label>
             <input type="text" id="wsLocation" value="Bizim Ev Atölyesi 🏠"
-              class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
-            <label class="block font-silk text-[11px] font-bold mb-1">KIYAFET KODU (DRESS CODE)</label>
+            <label class="block font-silk text-[11px] font-bold mb-1.5">KIYAFET KODU (DRESS CODE)</label>
             <input type="text" id="wsDressCode" value="Rahat & Şık ✨"
-              class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
         </div>
 
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">MALZEMELER &amp; HAZIRLIK LİSTESİ</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">MALZEMELER &amp; HAZIRLIK LİSTESİ</label>
           <input type="text" id="wsMaterials" placeholder="Örn: Tuval, akrilik boya, önlük, sıcak çikolata..."
-            class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
 
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">ATÖLYE DETAYI &amp; AÇIKLAMA</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">ATÖLYE DETAYI &amp; AÇIKLAMA</label>
           <textarea id="wsDescription" rows="2" placeholder="Atölyede neler yapacağımıza dair tatlı bir not..."
-            class="pixel-input w-full px-3 py-2 text-xs font-bold"></textarea>
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
 
-        <div class="bg-lavender-light pixel-box-sm p-3 flex items-center justify-between">
+        <div class="bg-lavender-light/80 soft-card-sm p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-silk text-xs font-bold">🎁 SÜRPRİZ ETKİNLİK MODU</div>
-            <div class="text-[11px] font-semibold text-ink/75">
+            <div class="text-[11px] font-semibold text-ink/75 mt-0.5">
               Aktif edilirse içerik bilet kesilene kadar gizli kutu olarak görünür.
             </div>
           </div>
           <input type="checkbox" id="wsSurprise" class="w-5 h-5 accent-sakura-rose cursor-pointer" />
         </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('workshopModal')" class="pixel-btn bg-gray-100 px-4 py-2 font-silk text-xs font-bold">
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('workshopModal')" class="tactile-btn bg-gray-100 px-4 py-2.5 font-silk text-xs font-bold">
             İPTAL
           </button>
-          <button type="submit" class="pixel-btn bg-mint px-5 py-2 font-silk text-xs font-bold">
+          <button type="submit" class="tactile-btn bg-mint px-5 py-2.5 font-silk text-xs font-bold">
             KAYDET &amp; YAYINLA ✔
           </button>
         </div>
@@ -504,39 +634,39 @@
   </div>
 
   <!-- MODAL 2: BİLET KES -->
-  <div id="bookModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-    <div class="bg-cream-light pixel-box max-w-md w-full p-6">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-4">
+  <div id="bookModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full p-6 sm:p-7">
+      <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 class="font-pixel text-xs sm:text-sm">🎟️ VIP BİLET KES</h3>
-        <button onclick="closeModal('bookModal')" class="pixel-btn bg-rose-200 px-2.5 py-1 font-silk text-xs font-bold">✕</button>
+        <button onclick="closeModal('bookModal')" class="tactile-btn bg-rose-100 px-3 py-1 font-silk text-xs font-bold">✕</button>
       </div>
 
       <form id="bookForm" class="space-y-4">
         <input type="hidden" id="bookWorkshopId" />
-        <div class="bg-sakura-light pixel-box-sm p-3">
+        <div class="bg-sakura-light soft-card-sm p-3.5">
           <div id="bookWsName" class="font-bold text-sm text-ink">Workshop Adı</div>
           <div id="bookWsDate" class="text-xs font-semibold text-ink/75 mt-1">Tarih</div>
         </div>
 
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">KATILIMCI SAYISI (KİŞİ)</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">KATILIMCI SAYISI (KİŞİ)</label>
           <input type="number" id="bookSeats" min="1" max="10" value="2" required
-            class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
 
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">ÖZEL İSTEK / YİYECEK-İÇECEK / NOTUNUZ</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">ÖZEL İSTEK / YİYECEK-İÇECEK / NOTUNUZ</label>
           <textarea id="bookNote" rows="3" placeholder="Örn: Yanında çilekli milkshake olsun, lo-fi müzik çalsın..."
-            class="pixel-input w-full px-3 py-2 text-xs font-bold"></textarea>
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
 
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">QR KOD OKUTULUNCA GÖRÜNECEK GİZLİ MESAJ</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">QR KOD OKUTULUNCA GÖRÜNECEK GİZLİ MESAJ</label>
           <input type="text" id="bookSecretMsg" value="Seninle her anım en güzel sanat eseri! 🌸"
-            class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
 
-        <button type="submit" class="pixel-btn w-full bg-sakura hover:bg-sakura-dark hover:text-white py-3 font-silk text-xs font-bold">
+        <button type="submit" class="tactile-btn w-full bg-sakura hover:bg-sakura-dark hover:text-white py-3.5 font-silk text-xs font-bold">
           ÜCRETSİZ VIP BİLETİ OLUŞTUR 🎉
         </button>
       </form>
@@ -544,49 +674,49 @@
   </div>
 
   <!-- MODAL 3: QR DOĞRULAMA -->
-  <div id="qrDetailModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-cream-light pixel-box max-w-sm w-full p-6 text-center space-y-4">
-      <div class="inline-block bg-mint border-2 border-ink px-3 py-1 font-silk text-xs font-bold">
+  <div id="qrDetailModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-sm w-full p-6 sm:p-7 text-center space-y-4">
+      <div class="inline-block bg-mint-light border border-line/40 rounded-xl px-3.5 py-1 font-silk text-xs font-bold">
         ✅ QR BİLET DOĞRULANDI
       </div>
       <h3 id="qrModalTitle" class="font-pixel text-xs leading-relaxed text-ink">ETKİNLİK</h3>
-      <div class="bg-sakura-light pixel-box-sm p-4 space-y-2 text-xs">
+      <div class="bg-sakura-light soft-card-sm p-4 space-y-2.5 text-xs">
         <div id="qrModalCode" class="font-vt text-xl font-bold tracking-widest text-sakura-rose">VIP-XXXX</div>
         <div id="qrModalMeta" class="font-semibold text-ink/80">Tarih &amp; Mekan</div>
-        <hr class="border-dashed border-ink" />
+        <hr class="border-dashed border-line/40" />
         <p id="qrModalSecret" class="font-bold text-sm text-ink italic">"Özel Mesaj"</p>
       </div>
-      <button onclick="closeModal('qrDetailModal')" class="pixel-btn w-full bg-lavender py-2.5 font-silk text-xs font-bold">
+      <button onclick="closeModal('qrDetailModal')" class="tactile-btn w-full bg-lavender py-3 font-silk text-xs font-bold">
         KAPAT
       </button>
     </div>
   </div>
 
   <!-- MODAL 4: ANI EKLEME -->
-  <div id="memoryModal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
-    <div class="bg-cream-light pixel-box max-w-md w-full p-6">
-      <div class="flex items-center justify-between border-b-2 border-ink pb-3 mb-4">
+  <div id="memoryModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+    <div class="soft-card max-w-md w-full p-6 sm:p-7">
+      <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 class="font-pixel text-xs sm:text-sm">📸 ANI DEFTERİNE EKLE</h3>
-        <button onclick="closeModal('memoryModal')" class="pixel-btn bg-rose-200 px-2.5 py-1 font-silk text-xs font-bold">✕</button>
+        <button onclick="closeModal('memoryModal')" class="tactile-btn bg-rose-100 px-3 py-1 font-silk text-xs font-bold">✕</button>
       </div>
 
-      <form id="memoryForm" class="space-y-3.5">
+      <form id="memoryForm" class="space-y-4">
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">ANI BAŞLIĞI *</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">ANI BAŞLIĞI *</label>
           <input type="text" id="memTitle" required placeholder="Örn: İlk Seramik Denememiz"
-            class="pixel-input w-full px-3 py-2 text-xs font-bold" />
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">FOTOĞRAF SEÇ (CİHAZDAN)</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">FOTOĞRAF SEÇ (CİHAZDAN)</label>
           <input type="file" id="memPhotoInput" accept="image/*"
-            class="pixel-input w-full px-2.5 py-2 text-xs font-bold" />
+            class="soft-input w-full px-3 py-2 text-xs font-bold" />
         </div>
         <div>
-          <label class="block font-silk text-[11px] font-bold mb-1">GÜNÜN NOTU *</label>
+          <label class="block font-silk text-[11px] font-bold mb-1.5">GÜNÜN NOTU *</label>
           <textarea id="memNote" rows="3" required placeholder="Bugün birlikte çok eğlendik..."
-            class="pixel-input w-full px-3 py-2 text-xs font-bold"></textarea>
+            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
-        <button type="submit" class="pixel-btn w-full bg-mint py-2.5 font-silk text-xs font-bold">
+        <button type="submit" class="tactile-btn w-full bg-mint py-3 font-silk text-xs font-bold">
           ANIYI KAYDET 🌸
         </button>
       </form>
@@ -615,6 +745,62 @@
 
     let syncInterval = null;
     let countdownInterval = null;
+    let soundFxEnabled = localStorage.getItem('sakura_sfx_enabled') !== 'false';
+    let sfxCtx = null;
+
+    // ==================== FİZİKSEL BUTON TIKLAMA SES EFEKTİ ====================
+    function playTactileClick(pitchType = 'normal') {
+      if (!soundFxEnabled) return;
+      try {
+        if (!sfxCtx) {
+          sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+
+        const now = sfxCtx.currentTime;
+        const osc = sfxCtx.createOscillator();
+        const gain = sfxCtx.createGain();
+
+        osc.type = 'sine';
+        if (pitchType === 'confirm') {
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.065);
+        } else {
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.045);
+        }
+
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+
+        osc.connect(gain);
+        gain.connect(sfxCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } catch (e) {}
+    }
+
+    function toggleSoundFx() {
+      soundFxEnabled = !soundFxEnabled;
+      localStorage.setItem('sakura_sfx_enabled', soundFxEnabled ? 'true' : 'false');
+      updateSoundButtonUI();
+      if (soundFxEnabled) playTactileClick('confirm');
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (!btn) return;
+      btn.textContent = soundFxEnabled ? '🔊 SES' : '🔇 SESSİZ';
+    }
+
+    // Tüm butonlara otomatik dokunsal ses bağlama
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('button, a.tactile-btn');
+      if (btn && !btn.disabled) {
+        const isPrimary = btn.classList.contains('bg-mint') || btn.classList.contains('bg-sakura');
+        playTactileClick(isPrimary ? 'confirm' : 'normal');
+      }
+    });
 
     // ==================== ZAMAN AŞIMLI FETCH YARDIMCISI ====================
     async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
@@ -629,6 +815,7 @@
 
     // ==================== BAŞLANGIÇ & BAĞLANTI TESTİ ====================
     window.addEventListener('DOMContentLoaded', () => {
+      updateSoundButtonUI();
       initSakuraAnimation();
       checkCloudHealth();
 
@@ -673,19 +860,19 @@
         if (!boxEl) return;
 
         if (state === 'online') {
-          boxEl.className = 'bg-mint-light border-2 border-ink px-2.5 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 text-emerald-950 cursor-pointer';
+          boxEl.className = 'tactile-btn bg-mint-light px-2.5 py-1.5 font-silk text-[10px] font-bold flex items-center gap-1.5 text-emerald-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-emerald-600 inline-block animate-pulse';
           textEl.textContent = 'CANLI BULUT MODU';
         } else if (state === 'denied') {
-          boxEl.className = 'bg-rose-100 border-2 border-ink px-2.5 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 text-rose-950 cursor-pointer';
+          boxEl.className = 'tactile-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold flex items-center gap-1.5 text-rose-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-rose-600 inline-block';
           textEl.textContent = 'İZİN HATASI (RULES)';
         } else if (state === 'connecting') {
-          boxEl.className = 'bg-amber-100 border-2 border-ink px-2.5 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 text-amber-950 cursor-pointer';
+          boxEl.className = 'tactile-btn bg-amber-100 px-2.5 py-1.5 font-silk text-[10px] font-bold flex items-center gap-1.5 text-amber-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-amber-500 inline-block animate-ping';
           textEl.textContent = 'BAĞLANIYOR...';
         } else {
-          boxEl.className = 'bg-rose-100 border-2 border-ink px-2.5 py-1 font-silk text-[10px] font-bold flex items-center gap-1.5 text-rose-950 cursor-pointer';
+          boxEl.className = 'tactile-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold flex items-center gap-1.5 text-rose-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-rose-600 inline-block';
           textEl.textContent = 'YEREL MOD (YENİLE)';
         }
@@ -727,13 +914,11 @@
       document.getElementById('headerUserBadge').textContent = `${roleLabel}: ${currentUser.name}`;
       document.getElementById('headerRoomBadge').textContent = `ODA: ${currentUser.room}`;
 
-      // Önce yerel önbelleği anında çiz, bekleme yapma
       const localKey = `sakura_room_${currentUser.room}`;
       const fallback = localStorage.getItem(localKey);
       roomState = fallback ? JSON.parse(fallback) : getDefaultState();
       renderAll();
 
-      // Arka planda bulut senkronizasyonunu başlat
       loadRoomData();
       startRealtimePolling();
       startCountdownLoop();
@@ -959,7 +1144,7 @@
     function renderWorkshops() {
       const grid = document.getElementById('workshopsGrid');
       if (!roomState.workshops.length) {
-        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz planlanmış workshop yok. Yukarıdan yeni bir etkinlik oluşturun! 🌸</div>`;
+        grid.innerHTML = `<div class="col-span-full soft-card p-10 text-center font-bold text-sm">Henüz planlanmış workshop yok. Yukarıdan yeni bir etkinlik oluşturun! 🌸</div>`;
         return;
       }
 
@@ -973,37 +1158,37 @@
         const formattedDate = formatDateTR(ws.dateTime);
 
         return `
-          <div class="bg-cream-light pixel-box p-5 flex flex-col justify-between relative">
+          <div class="soft-card p-6 flex flex-col justify-between relative">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="bg-sakura-light border-2 border-ink px-2 py-0.5 font-silk text-[10px] font-bold">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-sakura-light border border-line/40 rounded-lg px-2.5 py-1 font-silk text-[10px] font-bold">
                   ${isHiddenSurprise ? '🎁 SÜRPRİZ KUTU' : escapeHtml(ws.category)}
                 </span>
-                <div class="flex items-center gap-1">
-                  <button onclick="openWorkshopModal('${ws.id}')" class="bg-white border-2 border-ink px-2 py-0.5 text-xs font-bold hover:bg-sakura-light" title="Düzenle">✏️</button>
-                  <button onclick="deleteWorkshop('${ws.id}')" class="bg-white border-2 border-ink px-2 py-0.5 text-xs font-bold hover:bg-rose-200" title="Sil">🗑️</button>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openWorkshopModal('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-sakura-light" title="Düzenle">✏️</button>
+                  <button onclick="deleteWorkshop('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-rose-100" title="Sil">🗑️</button>
                 </div>
               </div>
 
-              <h3 class="font-bold text-base text-ink mb-2">
+              <h3 class="font-bold text-base sm:text-lg text-ink mb-3 leading-snug">
                 ${isHiddenSurprise ? '❓❓❓ GİZLİ SÜRPRİZ WORKSHOP ❓❓❓' : escapeHtml(ws.title)}
               </h3>
 
-              <div class="space-y-1.5 text-xs font-semibold text-ink/85 bg-white/80 border-2 border-ink p-3 mb-3">
+              <div class="space-y-2 text-xs font-semibold text-ink/85 bg-cream/85 border border-line/30 rounded-xl p-4 mb-4">
                 <div>📅 <strong>Tarih:</strong> ${formattedDate}</div>
-                <div>⏱️ <strong>Süre:</strong> ${escapeHtml(ws.duration)} | 👥 <strong>Kalan Kontenjan:</strong> ${remaining}/${ws.quota}</div>
+                <div>⏱️ <strong>Süre:</strong> ${escapeHtml(ws.duration)} &nbsp;|&nbsp; 👥 <strong>Kontenjan:</strong> ${remaining}/${ws.quota}</div>
                 <div>📍 <strong>Konum:</strong> ${isHiddenSurprise ? 'Bilet kesince açıklanacak 🔒' : escapeHtml(ws.location)}</div>
                 <div>👗 <strong>Dress Code:</strong> ${isHiddenSurprise ? 'Gizli ✨' : escapeHtml(ws.dressCode)}</div>
                 <div>🧰 <strong>Malzemeler:</strong> ${isHiddenSurprise ? 'Sürpriz hazırlık 🎁' : escapeHtml(ws.materials)}</div>
               </div>
 
-              ${ws.description ? `<p class="text-xs font-medium text-ink/80 mb-3">${isHiddenSurprise ? 'Bu etkinliğin içeriği biletinizi kestiğiniz an sürpriz olarak açılacaktır!' : escapeHtml(ws.description)}</p>` : ''}
+              ${ws.description ? `<p class="text-xs font-medium text-ink/80 leading-relaxed mb-4">${isHiddenSurprise ? 'Bu etkinliğin içeriği biletinizi kestiğiniz an sürpriz olarak açılacaktır!' : escapeHtml(ws.description)}</p>` : ''}
             </div>
 
-            <div class="pt-2 border-t-2 border-dashed border-ink flex items-center justify-between gap-2">
+            <div class="pt-3.5 border-t border-dashed border-line/35 flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold text-ink/60">Planlayan: ${escapeHtml(ws.createdBy)}</span>
               <button onclick="openBookModal('${ws.id}')" ${remaining === 0 ? 'disabled' : ''}
-                class="pixel-btn ${remaining === 0 ? 'bg-gray-200 opacity-60 cursor-not-allowed' : 'bg-mint hover:bg-mint-dark hover:text-white'} px-3.5 py-2 font-silk text-[11px] font-bold">
+                class="tactile-btn ${remaining === 0 ? 'bg-gray-200' : 'bg-mint hover:bg-mint-dark hover:text-white'} px-4 py-2 font-silk text-[11px] font-bold">
                 ${remaining === 0 ? 'KONTENJAN DOLU' : '🎟️ BİLET KES'}
               </button>
             </div>
@@ -1012,7 +1197,7 @@
       }).join('');
     }
 
-    // ==================== BİLET KESME & VIP BİLET YÖNETİMİ ====================
+    // ==================== BİLET KESME & FERAH VIP BİLET YÖNETİMİ ====================
     function openBookModal(wsId) {
       const ws = roomState.workshops.find(w => w.id === wsId);
       if (!ws) return;
@@ -1114,7 +1299,7 @@
             correctLevel: QRCode.CorrectLevel.L
           });
         } catch (err) {
-          containerEl.innerHTML = `<div class="text-[10px] font-silk p-2 border border-ink">${ticket.serial}</div>`;
+          containerEl.innerHTML = `<div class="text-[10px] font-silk p-2 border border-line/40 rounded-lg">${ticket.serial}</div>`;
         }
       }
     }
@@ -1135,7 +1320,7 @@
       const tkt = roomState.tickets.find(t => t.id === ticketId);
       if (!el || !tkt || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
 
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDF9' });
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDFB' });
       const imgData = canvas.toDataURL('image/png');
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
@@ -1148,27 +1333,38 @@
     function renderTickets() {
       const grid = document.getElementById('ticketsGrid');
       if (!roomState.tickets.length) {
-        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz kesilmiş bir bilet bulunmuyor. Yukarıdaki atölyelerden birini seçip ücretsiz VIP biletinizi oluşturun! 🎟️</div>`;
+        grid.innerHTML = `<div class="col-span-full soft-card p-10 text-center font-bold text-sm">Henüz kesilmiş bir bilet bulunmuyor. Yukarıdaki atölyelerden birini seçip ücretsiz VIP biletinizi oluşturun! 🎟️</div>`;
         return;
       }
 
       grid.innerHTML = roomState.tickets.map(tkt => {
         return `
-          <div id="ticket_card_${tkt.id}" class="bg-cream-light pixel-box overflow-hidden flex flex-col justify-between relative">
-            <div class="bg-sakura px-4 py-2.5 border-b-3 border-ink flex items-center justify-between">
+          <div id="ticket_card_${tkt.id}" class="soft-card overflow-hidden flex flex-col justify-between relative">
+            <!-- Üst Bilet Şeridi -->
+            <div class="bg-sakura/90 px-5 py-3 border-b border-line/35 flex items-center justify-between gap-2">
               <span class="font-silk text-xs font-bold">🌸 SAKURA VIP PASS</span>
-              <span class="font-vt text-xl font-bold tracking-wider">${escapeHtml(tkt.serial)}</span>
+              <span class="font-vt text-xl font-bold tracking-wider bg-white/75 px-2.5 py-0.5 rounded-lg border border-line/30">${escapeHtml(tkt.serial)}</span>
             </div>
 
-            <div class="p-5 flex gap-4 items-start justify-between relative">
-              <div class="space-y-2 flex-1">
-                <span class="inline-block bg-lavender-light border border-ink px-2 py-0.5 font-silk text-[10px] font-bold">
-                  ${escapeHtml(tkt.category)}
-                </span>
+            <!-- Ferah Bilet Gövdesi (Çakışmasız Yerleşim) -->
+            <div class="p-6 flex flex-col sm:flex-row gap-5 items-start justify-between">
+              <div class="space-y-2.5 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-block bg-lavender-light border border-line/35 rounded-lg px-2.5 py-0.5 font-silk text-[10px] font-bold">
+                    ${escapeHtml(tkt.category)}
+                  </span>
+                  ${tkt.stubTorn ? `
+                    <span class="stamp-badge inline-block border-2 ${tkt.checkedIn ? 'border-emerald-700 text-emerald-800 bg-mint-light' : 'border-sakura-rose text-sakura-rose bg-sakura-light'} rounded-lg px-2.5 py-0.5 font-silk text-[10px] font-bold">
+                      ${tkt.checkedIn ? '🏅 COMPLETED' : '✔ APPROVED'}
+                    </span>
+                  ` : ''}
+                </div>
+
                 <h3 class="font-bold text-base sm:text-lg text-ink leading-snug">
                   ${escapeHtml(tkt.workshopTitle)}
                 </h3>
-                <div class="text-xs font-semibold space-y-1 text-ink/85">
+
+                <div class="text-xs font-semibold space-y-1.5 text-ink/85 bg-cream/80 border border-line/25 rounded-xl p-3.5">
                   <div>👤 <strong>Misafir:</strong> ${escapeHtml(tkt.holderName)} (${tkt.seats} Kişilik)</div>
                   <div>📅 <strong>Tarih:</strong> ${formatDateTR(tkt.dateTime)}</div>
                   <div>📍 <strong>Konum:</strong> ${escapeHtml(tkt.location)}</div>
@@ -1176,41 +1372,37 @@
                 </div>
               </div>
 
-              <div class="flex flex-col items-center shrink-0">
+              <!-- Sağ QR Sütunu -->
+              <div class="flex sm:flex-col items-center justify-center shrink-0 self-center sm:self-start bg-white border border-line/35 rounded-xl p-2.5 shadow-xs gap-2 sm:gap-1.5">
                 <div onclick="openQrModal('${tkt.id}')" id="qr_box_${tkt.id}"
-                  class="bg-white p-1.5 border-2 border-ink cursor-pointer hover:scale-105 transition" title="QR Mesajını Gör">
+                  class="cursor-pointer hover:scale-105 transition" title="QR Mesajını Gör">
                 </div>
-                <span class="font-silk text-[9px] mt-1 font-bold text-sakura-rose">QR OKUT</span>
+                <span class="font-silk text-[9px] font-bold text-sakura-rose">QR OKUT</span>
               </div>
-
-              ${tkt.stubTorn ? `
-                <div class="stamp-badge pointer-events-none absolute right-24 top-8 border-4 border-emerald-700 text-emerald-700 px-3 py-1 font-pixel text-[10px] bg-white/90">
-                  ${tkt.checkedIn ? 'COMPLETED ✔' : 'APPROVED ✔'}
-                </div>
-              ` : ''}
             </div>
 
-            <div class="ticket-perforation bg-cream px-5 py-3.5">
+            <!-- Yırtılabilir Koçan Alanı -->
+            <div class="ticket-perforation bg-cream/90 px-6 py-4">
               ${!tkt.stubTorn ? `
                 <button onclick="tearTicketStub('${tkt.id}')"
-                  class="w-full py-2 border-2 border-dashed border-sakura-rose bg-sakura-light hover:bg-sakura font-silk text-xs font-bold text-ink transition">
+                  class="tactile-btn w-full py-2.5 bg-sakura-light hover:bg-sakura font-silk text-xs font-bold text-ink">
                   ✂️ KOÇANI YIRT &amp; BİLETİ ONAYLA
                 </button>
               ` : `
-                <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
                   <span class="font-silk text-[11px] font-bold text-emerald-800">
-                    ${tkt.checkedIn ? '🏅 Etkinlik Tamamlandı & Pasaporta İşlendi' : '✅ Koçan Yırtıldı - Katılıma Hazır'}
+                    ${tkt.checkedIn ? '🏅 Pasaporta İşlendi' : '✅ Katılıma Hazır'}
                   </span>
-                  <div class="flex items-center gap-1.5">
+                  <div class="flex items-center gap-2">
                     ${!tkt.checkedIn ? `
-                      <button onclick="checkInTicket('${tkt.id}')" class="pixel-btn bg-mint px-2.5 py-1 font-silk text-[10px] font-bold">
+                      <button onclick="checkInTicket('${tkt.id}')" class="tactile-btn bg-mint px-3 py-1.5 font-silk text-[10px] font-bold">
                         CHECK-IN ✔
                       </button>
                     ` : ''}
-                    <button onclick="downloadTicketPDF('${tkt.id}')" class="pixel-btn bg-lavender px-2.5 py-1 font-silk text-[10px] font-bold">
+                    <button onclick="downloadTicketPDF('${tkt.id}')" class="tactile-btn bg-lavender px-3 py-1.5 font-silk text-[10px] font-bold">
                       📄 PDF İNDİR
                     </button>
-                    <button onclick="deleteTicket('${tkt.id}')" class="pixel-btn bg-rose-100 px-2 py-1 font-silk text-[10px] font-bold" title="İptal Et">
+                    <button onclick="deleteTicket('${tkt.id}')" class="tactile-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold" title="İptal Et">
                       ✕
                     </button>
                   </div>
@@ -1238,8 +1430,8 @@
         if (tkt) {
           const icon = (tkt.category || '🌸').split(' ')[0];
           html += `
-            <div class="bg-sakura-light pixel-box-sm p-3 text-center flex flex-col items-center justify-center aspect-square relative">
-              <div class="w-12 h-12 rounded-full border-3 border-dashed border-sakura-rose flex items-center justify-center text-2xl mb-1.5 bg-white">
+            <div class="bg-sakura-light soft-card-sm p-3.5 text-center flex flex-col items-center justify-center aspect-square relative">
+              <div class="w-12 h-12 rounded-full border-2 border-dashed border-sakura-rose flex items-center justify-center text-2xl mb-1.5 bg-white shadow-xs">
                 ${icon}
               </div>
               <div class="font-silk text-[10px] font-bold line-clamp-1">${escapeHtml(tkt.workshopTitle)}</div>
@@ -1248,9 +1440,9 @@
           `;
         } else {
           html += `
-            <div class="bg-white/60 border-2 border-dashed border-ink/40 p-3 text-center flex flex-col items-center justify-center aspect-square">
-              <div class="text-xl opacity-30 mb-1">💮</div>
-              <div class="font-silk text-[10px] text-ink/40">BOŞ DAMGA</div>
+            <div class="bg-white/75 border border-dashed border-line/40 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center aspect-square">
+              <div class="text-xl opacity-35 mb-1">💮</div>
+              <div class="font-silk text-[10px] text-ink/45">BOŞ DAMGA</div>
             </div>
           `;
         }
@@ -1318,7 +1510,7 @@
       const mem = roomState.memories.find(m => m.id === memId);
       if (!el || !mem || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
 
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDF9' });
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDFB' });
       const imgData = canvas.toDataURL('image/png');
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
@@ -1331,34 +1523,34 @@
     function renderMemories() {
       const grid = document.getElementById('memoriesGrid');
       if (!roomState.memories.length) {
-        grid.innerHTML = `<div class="col-span-full bg-cream-light pixel-box p-8 text-center font-bold text-sm">Henüz kaydedilmiş bir anı yok. İlk etkinliğinizden sonra fotoğraf ve not ekleyerek PDF albüm oluşturabilirsiniz! 📸</div>`;
+        grid.innerHTML = `<div class="col-span-full soft-card p-10 text-center font-bold text-sm">Henüz kaydedilmiş bir anı yok. İlk etkinliğinizden sonra fotoğraf ve not ekleyerek PDF albüm oluşturabilirsiniz! 📸</div>`;
         return;
       }
 
       grid.innerHTML = roomState.memories.map(mem => `
-        <div id="memory_card_${mem.id}" class="bg-cream-light pixel-box p-4 flex flex-col justify-between">
+        <div id="memory_card_${mem.id}" class="soft-card p-5 flex flex-col justify-between">
           <div>
             ${mem.photo ? `
-              <div class="border-2 border-ink mb-3 overflow-hidden bg-white">
+              <div class="border border-line/35 rounded-xl mb-3.5 overflow-hidden bg-white">
                 <img src="${mem.photo}" alt="Anı Fotoğrafı" class="w-full h-48 object-cover" />
               </div>
             ` : `
-              <div class="border-2 border-dashed border-ink mb-3 h-32 bg-sakura-light flex items-center justify-center text-3xl">
+              <div class="border border-dashed border-line/40 rounded-xl mb-3.5 h-32 bg-sakura-light flex items-center justify-center text-3xl">
                 🌸📸
               </div>
             `}
-            <div class="flex items-center justify-between text-[11px] font-silk text-ink/60 mb-1">
+            <div class="flex items-center justify-between text-[11px] font-silk text-ink/60 mb-1.5">
               <span>📅 ${escapeHtml(mem.date)}</span>
               <span>✍️ ${escapeHtml(mem.author)}</span>
             </div>
-            <h3 class="font-bold text-base text-ink mb-1.5">${escapeHtml(mem.title)}</h3>
-            <p class="text-xs font-medium text-ink/85 mb-3">${escapeHtml(mem.note)}</p>
+            <h3 class="font-bold text-base text-ink mb-2">${escapeHtml(mem.title)}</h3>
+            <p class="text-xs font-medium text-ink/85 leading-relaxed mb-4">${escapeHtml(mem.note)}</p>
           </div>
-          <div class="pt-2 border-t-2 border-dashed border-ink flex justify-between items-center">
-            <button onclick="exportMemoryPDF('${mem.id}')" class="pixel-btn bg-mint px-3 py-1.5 font-silk text-[10px] font-bold">
+          <div class="pt-3 border-t border-dashed border-line/35 flex justify-between items-center">
+            <button onclick="exportMemoryPDF('${mem.id}')" class="tactile-btn bg-mint px-3.5 py-1.5 font-silk text-[10px] font-bold">
               📄 ANI PDF İNDİR
             </button>
-            <button onclick="deleteMemory('${mem.id}')" class="pixel-btn bg-rose-100 px-2.5 py-1.5 font-silk text-[10px] font-bold">
+            <button onclick="deleteMemory('${mem.id}')" class="tactile-btn bg-rose-100 px-3 py-1.5 font-silk text-[10px] font-bold">
               🗑️
             </button>
           </div>
@@ -1434,7 +1626,7 @@
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -1447,7 +1639,7 @@
       musicTimer = setInterval(playNote, 750);
     }
 
-    // ==================== SAKURA YAPRAK & KONFETİ ====================
+    // ==================== 3 KATMANLI DERİNLİKLİ SAKURA YAPRAK & KONFETİ ====================
     function initSakuraAnimation() {
       const canvas = document.getElementById('sakuraCanvas');
       const ctx = canvas.getContext('2d');
@@ -1459,29 +1651,56 @@
         height = canvas.height = window.innerHeight;
       });
 
-      const petals = Array.from({ length: 28 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: 6 + Math.random() * 6,
-        speedY: 0.6 + Math.random() * 1.1,
-        speedX: -0.4 + Math.random() * 0.8,
-        color: ['#FFB3C6', '#FFD6E0', '#FF8FAB'][Math.floor(Math.random() * 3)]
-      }));
+      // 3 Derinlik Katmanı: 0 (Uzak/Küçük/Yavaş), 1 (Orta), 2 (Yakın/Büyük/Hızlı)
+      const layers = [
+        { count: 24, sizeMin: 3, sizeMax: 4.5, speedYMin: 0.3, speedYMax: 0.55, alpha: 0.45, colors: ['#FFD6E0', '#FFE5EC'] },
+        { count: 22, sizeMin: 5.5, sizeMax: 7.5, speedYMin: 0.65, speedYMax: 1.05, alpha: 0.78, colors: ['#FFB3C6', '#FFD6E0'] },
+        { count: 14, sizeMin: 8.5, sizeMax: 11, speedYMin: 1.1, speedYMax: 1.65, alpha: 0.95, colors: ['#FF8FAB', '#FFB3C6'] }
+      ];
+
+      const petals = [];
+      layers.forEach((layer, layerIdx) => {
+        for (let i = 0; i < layer.count; i++) {
+          petals.push({
+            layer: layerIdx,
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: layer.sizeMin + Math.random() * (layer.sizeMax - layer.sizeMin),
+            speedY: layer.speedYMin + Math.random() * (layer.speedYMax - layer.speedYMin),
+            speedX: -0.35 + Math.random() * 0.7,
+            phase: Math.random() * Math.PI * 2,
+            alpha: layer.alpha,
+            color: layer.colors[Math.floor(Math.random() * layer.colors.length)]
+          });
+        }
+      });
 
       function draw() {
         ctx.clearRect(0, 0, width, height);
         petals.forEach(p => {
+          ctx.globalAlpha = p.alpha;
           ctx.fillStyle = p.color;
-          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size * 0.75);
+          const px = Math.round(p.x);
+          const py = Math.round(p.y);
+          const s = Math.round(p.size);
+
+          // Piksel Sanat Çift Katmanlı Sakura Yaprak Formu
+          ctx.fillRect(px, py, s, Math.max(2, Math.round(s * 0.75)));
+          if (s >= 6) {
+            ctx.fillRect(px + 2, py - 1, Math.max(2, s - 3), 2);
+          }
+
           p.y += p.speedY;
-          p.x += p.speedX + Math.sin(p.y * 0.02) * 0.3;
-          if (p.y > height) {
-            p.y = -10;
+          p.x += p.speedX + Math.sin(p.y * 0.018 + p.phase) * (0.25 + p.layer * 0.15);
+
+          if (p.y > height + 12) {
+            p.y = -12;
             p.x = Math.random() * width;
           }
-          if (p.x > width) p.x = 0;
-          if (p.x < 0) p.x = width;
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
         });
+        ctx.globalAlpha = 1;
         requestAnimationFrame(draw);
       }
       draw();
@@ -1493,14 +1712,14 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
 
-      const pieces = Array.from({ length: 70 }, () => ({
+      const pieces = Array.from({ length: 75 }, () => ({
         x: canvas.width / 2,
         y: canvas.height / 2,
         vx: (Math.random() - 0.5) * 14,
         vy: (Math.random() - 0.7) * 14,
         size: 7 + Math.random() * 6,
-        color: ['#FF8FAB', '#B8EBD0', '#D8CCFF', '#FFD166', '#FB6F92'][Math.floor(Math.random() * 5)],
-        life: 90
+        color: ['#FF8FAB', '#BCEAD5', '#DCD2FF', '#FFD166', '#E85D84'][Math.floor(Math.random() * 5)],
+        life: 95
       }));
 
       function animateConfetti() {
