@@ -59,35 +59,12 @@
 
   <style>
     :root {
-      --sky-top: #E6F3FF;
-      --sky-mid: #FCEEF3;
-      --sky-bot: #FFF6F8;
-      --hill-back: #F5DCE4;
-      --hill-front: #E7F3E8;
-    }
-
-    body[data-sky="day"] {
       --sky-top: #E3F2FD;
       --sky-mid: #FCEEF3;
       --sky-bot: #FFF7F9;
-      --hill-back: #F5DCE4;
-      --hill-front: #E4F2E7;
-    }
-
-    body[data-sky="sunset"] {
-      --sky-top: #FFD6BA;
-      --sky-mid: #FFC8DD;
-      --sky-bot: #E8D7F1;
-      --hill-back: #E5C1D6;
-      --hill-front: #DFD3E8;
-    }
-
-    body[data-sky="night"] {
-      --sky-top: #1E243B;
-      --sky-mid: #312B4B;
-      --sky-bot: #473654;
-      --hill-back: #2B2640;
-      --hill-front: #22293A;
+      --hill-far: #EED5E0;
+      --hill-back: #E6DFEC;
+      --hill-front: #DFEFE2;
     }
 
     body {
@@ -96,7 +73,7 @@
       font-family: 'Quicksand', sans-serif;
       background-attachment: fixed;
       overflow-x: hidden;
-      transition: background 1.2s ease;
+      transition: background 1.5s ease;
     }
 
     h1, h2, h3, .font-heading {
@@ -207,22 +184,21 @@
     }
 
     /* ==================== YAŞAYAN ARKA PLAN ANİMASYONLARI ==================== */
-    @keyframes sunRaySpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes sunGlowBreathe {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.05) rotate(2deg); opacity: 1; }
     }
-    @keyframes sunPulse {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.06); opacity: 1; }
+    @keyframes beamShimmer {
+      0%, 100% { opacity: 0.45; transform: skewX(0deg); }
+      50% { opacity: 0.85; transform: skewX(1.8deg); }
     }
-    .sun-rays-spin {
-      transform-origin: 95px 95px;
-      animation: sunRaySpin 55s linear infinite;
+    .sun-glow-breathe {
+      transform-origin: 30px 30px;
+      animation: sunGlowBreathe 8s ease-in-out infinite;
     }
-    .sun-core-pulse {
-      transform-origin: 95px 95px;
-      animation: sunPulse 5s ease-in-out infinite;
-    }
+    .sun-beam-1 { animation: beamShimmer 7s ease-in-out infinite; }
+    .sun-beam-2 { animation: beamShimmer 9s ease-in-out infinite 1.8s; }
+    .sun-beam-3 { animation: beamShimmer 11s ease-in-out infinite 3.2s; }
 
     @keyframes cloudDriftSlow {
       0% { transform: translateX(-18vw); }
@@ -247,15 +223,15 @@
 
     @keyframes treeSwayGentle {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.3deg); }
+      50% { transform: rotate(1.1deg); }
     }
     .sakura-sway-right {
       transform-origin: bottom center;
-      animation: treeSwayGentle 7s ease-in-out infinite;
+      animation: treeSwayGentle 7.5s ease-in-out infinite;
     }
     .sakura-sway-left {
       transform-origin: bottom center;
-      animation: treeSwayGentle 8.5s ease-in-out infinite reverse;
+      animation: treeSwayGentle 9s ease-in-out infinite reverse;
     }
 
     @keyframes butterflyFlutter {
@@ -266,6 +242,25 @@
     }
     .butterfly-fly-1 { animation: butterflyFlutter 6.5s ease-in-out infinite; }
     .butterfly-fly-2 { animation: butterflyFlutter 8s ease-in-out infinite reverse; }
+
+    /* Tilki Kuyruk & Nefes Animasyonu */
+    @keyframes foxTailSwish {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+    @keyframes foxEarTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-7deg); }
+      96% { transform: rotate(3deg); }
+    }
+    .fox-tail {
+      transform-origin: 48px 58px;
+      animation: foxTailSwish 4.5s ease-in-out infinite;
+    }
+    .fox-ear {
+      transform-origin: 56px 26px;
+      animation: foxEarTwitch 6s ease-in-out infinite;
+    }
 
     /* Zeminde Zıplayan Minik Tavşanlar */
     @keyframes bunnyHopRight {
@@ -297,93 +292,158 @@
     .star-twinkle { animation: twinkleStar 3.2s ease-in-out infinite; }
   </style>
 </head>
-<body data-sky="day" class="min-h-screen relative selection:bg-sakura-medium selection:text-ink">
+<body class="min-h-screen relative selection:bg-sakura-medium selection:text-ink">
 
   <!-- ==================== YAŞAYAN ARKA PLAN SAHNESİ ==================== -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
 
-    <!-- 1. SOL ÜST KÖŞE GÜNEŞ & SÜZÜLEN IŞIK HÜZMELERİ (Gündüz & Gün Batımı) -->
-    <div id="daySunLayer" class="absolute -top-4 -left-4 w-[380px] h-[380px] sm:w-[500px] sm:h-[500px] transition-opacity duration-1000">
-      <svg viewBox="0 0 320 320" class="w-full h-full">
+    <!-- 1. SOL ÜST KÖŞE PARLAYAN GÜNEŞ SÜZÜNTÜSÜ (Keskin Daire Yerine Yumuşak Işık Süzüntüsü) -->
+    <div id="daySunLayer" class="absolute -top-6 -left-6 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] transition-all duration-1000">
+      <svg viewBox="0 0 500 500" class="w-full h-full overflow-visible">
         <defs>
-          <radialGradient id="sunHaloGrad" cx="30%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#FFF7D6" stop-opacity="0.95" />
-            <stop offset="35%" stop-color="#FFE0A3" stop-opacity="0.55" />
-            <stop offset="70%" stop-color="#FFD1DC" stop-opacity="0.2" />
-            <stop offset="100%" stop-color="#FFD1DC" stop-opacity="0" />
+          <!-- Çok Katmanlı Yumuşak Güneş Süzüntüsü Gradyanları -->
+          <radialGradient id="sunOuterMist" cx="12%" cy="12%" r="85%">
+            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
+            <stop offset="22%" stop-color="#FFE8A3" stop-opacity="0.65" />
+            <stop offset="48%" stop-color="#FFD4B8" stop-opacity="0.32" />
+            <stop offset="75%" stop-color="#FFD6E0" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#FFD6E0" stop-opacity="0" />
           </radialGradient>
-          <radialGradient id="sunCoreGrad" cx="40%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#FFFDF5" />
-            <stop offset="65%" stop-color="#FFE082" />
-            <stop offset="100%" stop-color="#FFB74D" />
+
+          <radialGradient id="sunInnerRadiance" cx="10%" cy="10%" r="48%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+            <stop offset="35%" stop-color="#FFF4C2" stop-opacity="0.88" />
+            <stop offset="70%" stop-color="#FFD27D" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#FFD27D" stop-opacity="0" />
           </radialGradient>
-          <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFF5CC" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#FFF5CC" stop-opacity="0" />
+
+          <linearGradient id="sunRayStream1" x1="8%" y1="8%" x2="95%" y2="55%">
+            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.62" />
+            <stop offset="45%" stop-color="#FFE9A8" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#FFE9A8" stop-opacity="0" />
           </linearGradient>
+
+          <linearGradient id="sunRayStream2" x1="8%" y1="8%" x2="72%" y2="88%">
+            <stop offset="0%" stop-color="#FFF9DB" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#FFDAB9" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#FFDAB9" stop-opacity="0" />
+          </linearGradient>
+
+          <linearGradient id="sunRayStream3" x1="8%" y1="8%" x2="38%" y2="96%">
+            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.48" />
+            <stop offset="55%" stop-color="#FFE5EC" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#FFE5EC" stop-opacity="0" />
+          </linearGradient>
+
+          <filter id="softSunBlur" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+          <filter id="rayBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
         </defs>
 
-        <!-- Geniş Işık Halesi -->
-        <circle cx="95" cy="95" r="185" fill="url(#sunHaloGrad)" />
+        <!-- Geniş Atmosferik Işık Yayılımı -->
+        <circle cx="55" cy="55" r="390" fill="url(#sunOuterMist)" />
 
-        <!-- Süzülen Yumuşak Güneş Işınları (Sunbeams) -->
-        <polygon points="95,95 310,45 310,105" fill="url(#beamGrad)" />
-        <polygon points="95,95 300,155 250,215" fill="url(#beamGrad)" />
-        <polygon points="95,95 195,295 130,310" fill="url(#beamGrad)" />
-
-        <!-- Dönen Yumuşak Hüzme Halkası -->
-        <g class="sun-rays-spin" opacity="0.55">
-          <circle cx="95" cy="95" r="68" fill="none" stroke="#FFE082" stroke-width="2.5" stroke-dasharray="10 14" stroke-linecap="round" />
-          <circle cx="95" cy="95" r="82" fill="none" stroke="#FFD6E0" stroke-width="2" stroke-dasharray="6 18" stroke-linecap="round" />
+        <!-- Diyagonal Süzülen Işık Hüzmeleri (Volumetric Light Streams) -->
+        <g filter="url(#rayBlur)">
+          <polygon class="sun-beam-1" points="20,10 490,145 455,245 10,45" fill="url(#sunRayStream1)" />
+          <polygon class="sun-beam-2" points="15,20 425,365 335,445 5,55" fill="url(#sunRayStream2)" />
+          <polygon class="sun-beam-3" points="10,25 235,480 135,495 0,60" fill="url(#sunRayStream3)" />
         </g>
 
-        <!-- Güneş Çekirdeği -->
-        <circle class="sun-core-pulse" cx="95" cy="95" r="46" fill="url(#sunCoreGrad)" />
-        <circle cx="82" cy="82" r="12" fill="#FFFFFF" opacity="0.45" />
+        <!-- Keskin Sınırı Olmayan Parlayan Çekirdek Süzüntüsü -->
+        <g class="sun-glow-breathe" filter="url(#softSunBlur)">
+          <ellipse cx="48" cy="48" rx="145" ry="130" transform="rotate(-25 48 48)" fill="url(#sunInnerRadiance)" />
+          <circle cx="38" cy="38" r="68" fill="#FFFDF5" opacity="0.88" />
+        </g>
+
+        <!-- Işık Süzüntüsü İçinde Uçuşan Altın Parıltı Zerrecikleri -->
+        <circle cx="155" cy="110" r="3.5" fill="#FFFDF2" opacity="0.7" />
+        <circle cx="215" cy="165" r="2.5" fill="#FFE8A3" opacity="0.65" />
+        <circle cx="125" cy="195" r="3" fill="#FFFDF2" opacity="0.6" />
+        <circle cx="275" cy="125" r="2" fill="#FFFDF2" opacity="0.55" />
+        <circle cx="185" cy="245" r="2.8" fill="#FFE0A3" opacity="0.5" />
       </svg>
     </div>
 
-    <!-- 2. GECE MODU HİLAL AY & YILDIZLAR (Sadece Gece Saatlerinde Görünür) -->
-    <div id="nightMoonLayer" class="absolute inset-0 opacity-0 transition-opacity duration-1000">
-      <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMin slice" class="w-full h-72">
+    <!-- 2. GERÇEK ZAMANLI DÜNYA AY EVRESİ & YILDIZLAR (Geçişte Kademeli Belirir, Gece Tam Görünür) -->
+    <div id="nightMoonLayer" class="absolute inset-0 opacity-0 transition-all duration-1000">
+      <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMin slice" class="w-full h-80 overflow-visible">
         <defs>
-          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFF8DC" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#FFF8DC" stop-opacity="0" />
+          <radialGradient id="lunarHaloGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF9E2" stop-opacity="0.48" />
+            <stop offset="45%" stop-color="#E6E1FF" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#E6E1FF" stop-opacity="0" />
           </radialGradient>
+          <radialGradient id="lunarSurfaceGrad" cx="38%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFFDF7" />
+            <stop offset="65%" stop-color="#F7EED3" />
+            <stop offset="100%" stop-color="#DFD2B0" />
+          </radialGradient>
+          <clipPath id="moonDiscClip">
+            <circle cx="115" cy="92" r="38" />
+          </clipPath>
         </defs>
-        <circle cx="95" cy="85" r="95" fill="url(#moonGlow)" />
-        <path d="M108,46 A38,38 0 1,0 132,108 A30,30 0 1,1 108,46 Z" fill="#FFF6CC" />
-        <!-- Yıldızlar -->
-        <circle class="star-twinkle" cx="220" cy="48" r="2.2" fill="#FFF8E7" />
-        <circle class="star-twinkle" style="animation-delay:0.8s" cx="340" cy="75" r="1.8" fill="#FFD6E0" />
-        <circle class="star-twinkle" style="animation-delay:1.5s" cx="465" cy="38" r="2.5" fill="#FFF8E7" />
-        <circle class="star-twinkle" style="animation-delay:2.1s" cx="590" cy="82" r="2" fill="#E0D7FF" />
-        <circle class="star-twinkle" style="animation-delay:0.4s" cx="710" cy="52" r="2.4" fill="#FFF8E7" />
-        <circle class="star-twinkle" style="animation-delay:1.9s" cx="285" cy="115" r="1.6" fill="#FFF8E7" />
-        <circle class="star-twinkle" style="animation-delay:2.6s" cx="645" cy="120" r="1.8" fill="#FFD6E0" />
+
+        <!-- Ay Halesi -->
+        <circle id="moonHaloCircle" cx="115" cy="92" r="115" fill="url(#lunarHaloGrad)" />
+
+        <!-- Ay Diski Grubu (Güncel Dünya Evresine Göre Dinamik Çizilir) -->
+        <g id="realMoonGroup">
+          <!-- Karanlık Yüz (Hafif Dünya Parıltısı / Earthshine) -->
+          <circle cx="115" cy="92" r="38" fill="#2A2B45" opacity="0.72" />
+          <!-- Aydınlık Yüzey ve Krater Dokuları -->
+          <g clip-path="url(#moonDiscClip)">
+            <path id="moonLitPath" d="" fill="url(#lunarSurfaceGrad)" />
+            <!-- Doğal Ay Denizleri (Maria) Dokusu -->
+            <g id="moonCraters" opacity="0.18" fill="#8C8270">
+              <circle cx="102" cy="78" r="9" />
+              <circle cx="118" cy="84" r="6" />
+              <circle cx="96" cy="96" r="7" />
+              <circle cx="126" cy="102" r="8" />
+              <circle cx="110" cy="108" r="5" />
+            </g>
+          </g>
+          <!-- İnce Atmosfer Çerçevesi -->
+          <circle cx="115" cy="92" r="38" fill="none" stroke="#FFF8DC" stroke-width="0.7" opacity="0.35" />
+        </g>
+
+        <!-- Yıldız Katmanı -->
+        <g id="nightStarsGroup">
+          <circle class="star-twinkle" cx="240" cy="48" r="2.2" fill="#FFF8E7" />
+          <circle class="star-twinkle" style="animation-delay:0.8s" cx="365" cy="75" r="1.8" fill="#FFD6E0" />
+          <circle class="star-twinkle" style="animation-delay:1.5s" cx="495" cy="38" r="2.5" fill="#FFF8E7" />
+          <circle class="star-twinkle" style="animation-delay:2.1s" cx="620" cy="82" r="2" fill="#E0D7FF" />
+          <circle class="star-twinkle" style="animation-delay:0.4s" cx="760" cy="52" r="2.4" fill="#FFF8E7" />
+          <circle class="star-twinkle" style="animation-delay:1.9s" cx="305" cy="118" r="1.6" fill="#FFF8E7" />
+          <circle class="star-twinkle" style="animation-delay:2.6s" cx="685" cy="120" r="1.8" fill="#FFD6E0" />
+          <circle class="star-twinkle" style="animation-delay:1.1s" cx="550" cy="105" r="1.5" fill="#FFF8E7" />
+          <circle class="star-twinkle" style="animation-delay:2.9s" cx="825" cy="95" r="2.1" fill="#FFF8E7" />
+        </g>
       </svg>
     </div>
 
     <!-- 3. SÜZÜLEN YUMUŞAK PASTEL BULUTLAR & UZAK KUŞLAR -->
     <div class="absolute top-14 left-0 cloud-drift-1 opacity-75">
-      <svg width="160" height="58" viewBox="0 0 160 58">
-        <path d="M25,46 H132 A18,18 0 0,0 130,12 A26,26 0 0,0 82,8 A22,22 0 0,0 44,18 A16,16 0 0,0 25,46 Z" fill="#FFFFFF" opacity="0.85" />
+      <svg width="165" height="58" viewBox="0 0 165 58">
+        <path d="M25,46 H135 A18,18 0 0,0 133,12 A26,26 0 0,0 84,8 A22,22 0 0,0 44,18 A16,16 0 0,0 25,46 Z" fill="#FFFFFF" opacity="0.82" />
       </svg>
     </div>
     <div class="absolute top-28 left-0 cloud-drift-2 opacity-60">
-      <svg width="130" height="48" viewBox="0 0 130 48">
-        <path d="M20,38 H108 A15,15 0 0,0 106,10 A21,21 0 0,0 66,7 A18,18 0 0,0 35,15 A13,13 0 0,0 20,38 Z" fill="#FFF5F8" opacity="0.85" />
+      <svg width="135" height="48" viewBox="0 0 135 48">
+        <path d="M20,38 H110 A15,15 0 0,0 108,10 A21,21 0 0,0 67,7 A18,18 0 0,0 35,15 A13,13 0 0,0 20,38 Z" fill="#FFF5F8" opacity="0.8" />
       </svg>
     </div>
     <div class="absolute top-20 left-0 cloud-drift-3 opacity-50 hidden sm:block">
-      <svg width="110" height="40" viewBox="0 0 110 40">
-        <path d="M16,32 H92 A12,12 0 0,0 90,9 A18,18 0 0,0 56,6 A15,15 0 0,0 28,13 A11,11 0 0,0 16,32 Z" fill="#FFFFFF" opacity="0.8" />
+      <svg width="115" height="40" viewBox="0 0 115 40">
+        <path d="M16,32 H94 A12,12 0 0,0 92,9 A18,18 0 0,0 57,6 A15,15 0 0,0 28,13 A11,11 0 0,0 16,32 Z" fill="#FFFFFF" opacity="0.75" />
       </svg>
     </div>
 
     <!-- Uzak Kuş Silüetleri -->
-    <div class="absolute top-24 left-0 bird-flock opacity-45">
+    <div id="birdsLayer" class="absolute top-24 left-0 bird-flock opacity-45 transition-opacity duration-1000">
       <svg width="95" height="36" viewBox="0 0 95 36">
         <path d="M4,14 Q11,6 18,14 Q25,6 32,14" fill="none" stroke="#6E5361" stroke-width="1.8" stroke-linecap="round" />
         <path d="M42,8 Q48,2 54,8 Q60,2 66,8" fill="none" stroke="#6E5361" stroke-width="1.5" stroke-linecap="round" />
@@ -391,167 +451,272 @@
       </svg>
     </div>
 
-    <!-- 4. ALT ÇİMEN TEPELERİ, KAVİSLİ SAKURA AĞAÇLARI, KELEBEKLER & ZIPLAR TAVŞANLAR -->
-    <div class="absolute bottom-0 inset-x-0 h-44 sm:h-56">
-      <svg viewBox="0 0 1440 240" preserveAspectRatio="none" class="w-full h-full">
-        <!-- Arka Yumuşak Tepe -->
-        <path d="M0,165 Q260,115 540,160 T1080,145 T1440,160 L1440,240 L0,240 Z" style="fill: var(--hill-back); transition: fill 1.2s ease;" />
+    <!-- 4. DERİNLİKLİ TEPELER, UZAK SAKURA KORUSU & ÖN ÇİMEN ŞERİDİ -->
+    <div class="absolute bottom-0 inset-x-0 h-52 sm:h-64">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none" class="w-full h-full">
+        <!-- En Uzak Sisli Ufuk Tepesi & Silüet Ağaçlar -->
+        <path d="M0,155 Q340,105 680,148 T1440,130 L1440,260 L0,260 Z" style="fill: var(--hill-far); transition: fill 1.5s ease;" opacity="0.75" />
+        <!-- Uzak Tepedeki Sisli Sakura Ağaç Silüetleri -->
+        <g opacity="0.38" fill="#F2AFC1">
+          <ellipse cx="220" cy="128" rx="34" ry="20" />
+          <ellipse cx="245" cy="132" rx="26" ry="16" />
+          <ellipse cx="620" cy="136" rx="38" ry="22" />
+          <ellipse cx="652" cy="140" rx="28" ry="16" />
+          <ellipse cx="1090" cy="126" rx="36" ry="21" />
+          <ellipse cx="1120" cy="131" rx="25" ry="15" />
+        </g>
+
+        <!-- Orta Katman Tepe -->
+        <path d="M0,180 Q280,135 580,175 T1140,160 T1440,175 L1440,260 L0,260 Z" style="fill: var(--hill-back); transition: fill 1.5s ease;" />
+
         <!-- Ön Çimen Şeridi -->
-        <path d="M0,188 Q360,152 720,185 T1440,175 L1440,240 L0,240 Z" style="fill: var(--hill-front); transition: fill 1.2s ease;" />
-        <!-- Çimen Üzerinde Minik Kır Çiçekleri -->
-        <circle cx="290" cy="196" r="3.5" fill="#FFB3C6" />
-        <circle cx="290" cy="196" r="1.4" fill="#FFF3B0" />
-        <circle cx="485" cy="204" r="3" fill="#FFFFFF" />
-        <circle cx="485" cy="204" r="1.2" fill="#FFD166" />
-        <circle cx="840" cy="198" r="3.5" fill="#FFB3C6" />
-        <circle cx="840" cy="198" r="1.4" fill="#FFF3B0" />
-        <circle cx="1050" cy="205" r="3" fill="#DCD2FF" />
+        <path d="M0,202 Q360,168 720,198 T1440,188 L1440,260 L0,260 Z" style="fill: var(--hill-front); transition: fill 1.5s ease;" />
+
+        <!-- Doğal Çimen Tutamları & Kır Çiçekleri -->
+        <g stroke="#7BA682" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7">
+          <path d="M240,214 L237,206 M243,214 L245,205" />
+          <path d="M460,218 L457,210 M463,218 L466,211" />
+          <path d="M790,212 L787,204 M793,212 L796,205" />
+          <path d="M1040,216 L1037,208 M1043,216 L1046,209" />
+        </g>
+        <circle cx="290" cy="212" r="3.2" fill="#FFB3C6" />
+        <circle cx="290" cy="212" r="1.3" fill="#FFF3B0" />
+        <circle cx="515" cy="220" r="2.8" fill="#FFFFFF" />
+        <circle cx="515" cy="220" r="1.1" fill="#FFD166" />
+        <circle cx="840" cy="214" r="3.2" fill="#FFB3C6" />
+        <circle cx="840" cy="214" r="1.3" fill="#FFF3B0" />
+        <circle cx="1080" cy="221" r="2.8" fill="#DCD2FF" />
       </svg>
     </div>
 
-    <!-- SOL ALT KÖŞE İKİNCİL KAVİSLİ SAKURA AĞACI (Derinlik İçin) -->
-    <div class="fixed bottom-1 -left-8 sm:left-1 pointer-events-none z-0 opacity-90 hidden sm:block">
-      <svg class="sakura-sway-left w-48 h-56" viewBox="0 0 220 250">
+    <!-- 5. SOL ALT KÖŞE BOTANİK SAKURA AĞACI (Çok Katmanlı Gerçekçi Yaprak & Dal Yapısı) -->
+    <div class="fixed bottom-0 -left-10 sm:left-0 pointer-events-none z-0 opacity-95 hidden sm:block">
+      <svg class="sakura-sway-left w-60 h-72" viewBox="0 0 280 320">
         <defs>
-          <linearGradient id="woodLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#6F4E37" />
-            <stop offset="55%" stop-color="#8C6246" />
-            <stop offset="100%" stop-color="#5C3D28" />
+          <linearGradient id="barkLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4A3222" />
+            <stop offset="45%" stop-color="#735038" />
+            <stop offset="85%" stop-color="#593C28" />
+            <stop offset="100%" stop-color="#3E291B" />
           </linearGradient>
-        </defs>
-        <!-- Kavisli Gövde ve Dallar -->
-        <path d="M98,245 Q102,190 95,145 Q86,115 62,92 M97,160 Q122,130 148,110 M95,140 Q98,108 106,82"
-              fill="none" stroke="url(#woodLeft)" stroke-width="13" stroke-linecap="round" />
-        <path d="M62,92 Q45,80 34,74 M148,110 Q165,98 178,94"
-              fill="none" stroke="#8C6246" stroke-width="6" stroke-linecap="round" />
-        <!-- Yumuşak Çiçek Bulutları -->
-        <circle cx="65" cy="86" r="38" fill="#FF9EB5" />
-        <circle cx="145" cy="96" r="36" fill="#FF9EB5" />
-        <circle cx="106" cy="68" r="44" fill="#FFB3C6" />
-        <circle cx="52" cy="95" r="28" fill="#FFD6E0" />
-        <circle cx="156" cy="104" r="26" fill="#FFD6E0" />
-        <circle cx="105" cy="62" r="32" fill="#FFE5EC" />
-        <circle cx="88" cy="88" r="26" fill="#FFF0F3" opacity="0.85" />
-      </svg>
-    </div>
-
-    <!-- SAĞ ALT KÖŞE ANA KAVİSLİ YUMUŞAK İLLÜSTRASYON SAKURA AĞACI & KELEBEKLER -->
-    <div class="fixed bottom-1 -right-6 sm:right-2 pointer-events-none z-0 opacity-95">
-      <svg class="sakura-sway-right w-56 h-64 sm:w-80 sm:h-88" viewBox="0 0 300 320">
-        <defs>
-          <linearGradient id="woodMain" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#5E3E29" />
-            <stop offset="45%" stop-color="#8A6043" />
-            <stop offset="100%" stop-color="#523522" />
-          </linearGradient>
-          <radialGradient id="blossomMain" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#FFF0F3" />
-            <stop offset="45%" stop-color="#FFC2D1" />
-            <stop offset="100%" stop-color="#FF8FAB" />
+          <radialGradient id="canopyLeftSoft" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFF2F5" />
+            <stop offset="50%" stop-color="#FFC2D1" />
+            <stop offset="100%" stop-color="#F28AA6" />
           </radialGradient>
         </defs>
 
-        <!-- Zemin Dökülmüş Yaprak Halısı -->
-        <ellipse cx="155" cy="312" rx="95" ry="7" fill="#F4B8C8" opacity="0.7" />
+        <!-- Zemin Gölgesi ve Dökülmüş Yaprak Örtüsü -->
+        <ellipse cx="122" cy="314" rx="76" ry="6" fill="#B99EA8" opacity="0.35" />
+        <ellipse cx="122" cy="313" rx="64" ry="4.5" fill="#F6B8C8" opacity="0.65" />
 
-        <!-- Ana Kavisli Gövde -->
-        <path d="M135,314 Q146,255 142,200 Q138,160 112,126"
-              fill="none" stroke="url(#woodMain)" stroke-width="20" stroke-linecap="round" />
-        <!-- Sağ Ana Dal -->
-        <path d="M142,212 Q178,178 218,150 Q236,138 252,132"
-              fill="none" stroke="url(#woodMain)" stroke-width="13" stroke-linecap="round" />
-        <!-- Sol İnce Dal -->
-        <path d="M138,188 Q98,166 64,146 Q48,136 36,132"
-              fill="none" stroke="#7A5238" stroke-width="10" stroke-linecap="round" />
-        <!-- Orta Üst Dal -->
-        <path d="M142,175 Q154,132 174,98"
-              fill="none" stroke="#8A6043" stroke-width="9" stroke-linecap="round" />
+        <!-- Arka Gölgeli Çiçek Kümeleri (Dalların Arkasında Derinlik) -->
+        <g fill="#E57A98" opacity="0.88">
+          <ellipse cx="85" cy="118" rx="46" ry="34" />
+          <ellipse cx="178" cy="132" rx="44" ry="32" />
+          <ellipse cx="132" cy="86" rx="52" ry="38" />
+          <ellipse cx="52" cy="144" rx="34" ry="26" />
+        </g>
 
-        <!-- Arka Katman Koyu Pastel Çiçek Kümeleri -->
-        <circle cx="72" cy="134" r="46" fill="#FF8FAB" />
-        <circle cx="228" cy="136" r="48" fill="#FF8FAB" />
-        <circle cx="154" cy="96" r="58" fill="#FF8FAB" />
-        <circle cx="112" cy="116" r="46" fill="#FFA3B9" />
-        <circle cx="194" cy="116" r="46" fill="#FFA3B9" />
+        <!-- Budaklı Organik Gövde ve Ana Dallar -->
+        <path d="M108,315 Q116,275 118,235 Q120,195 104,162 Q90,136 62,118 L68,112 Q98,128 116,154 Q134,126 168,108 L173,115 Q142,135 128,168 Q134,208 134,245 Q136,282 146,315 Z"
+              fill="url(#barkLeftGrad)" />
+        <!-- İnce Dal Uzantıları -->
+        <path d="M116,154 Q118,118 130,86 M148,124 Q174,114 198,118 M84,132 Q58,128 38,136"
+              fill="none" stroke="#593C28" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M124,110 Q142,92 156,82 M72,126 Q64,106 54,96"
+              fill="none" stroke="#4A3222" stroke-width="3" stroke-linecap="round" />
+        <!-- Kabuk Dokusu Çizgileri -->
+        <path d="M122,285 Q124,250 120,218 M128,270 Q129,240 125,212"
+              fill="none" stroke="#3E291B" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
 
-        <!-- Orta Katman Kavisli Çiçek Bulutları -->
-        <circle cx="62" cy="142" r="36" fill="url(#blossomMain)" />
-        <circle cx="236" cy="144" r="38" fill="url(#blossomMain)" />
-        <circle cx="152" cy="88" r="48" fill="url(#blossomMain)" />
-        <circle cx="108" cy="124" r="38" fill="#FFD6E0" />
-        <circle cx="196" cy="124" r="38" fill="#FFD6E0" />
+        <!-- Orta Katman Çiçek Bulutları -->
+        <g fill="url(#canopyLeftSoft)">
+          <ellipse cx="78" cy="116" rx="42" ry="30" />
+          <ellipse cx="182" cy="128" rx="40" ry="28" />
+          <ellipse cx="132" cy="82" rx="48" ry="34" />
+          <ellipse cx="105" cy="108" rx="36" ry="26" />
+          <ellipse cx="158" cy="106" rx="36" ry="26" />
+          <ellipse cx="48" cy="142" rx="30" ry="22" />
+        </g>
 
-        <!-- Ön Aydınlık Vurgular -->
-        <circle cx="145" cy="76" r="28" fill="#FFF0F3" opacity="0.9" />
-        <circle cx="96" cy="114" r="22" fill="#FFE5EC" opacity="0.9" />
-        <circle cx="204" cy="114" r="22" fill="#FFE5EC" opacity="0.9" />
-        <circle cx="56" cy="136" r="18" fill="#FFF0F3" opacity="0.85" />
-        <circle cx="242" cy="138" r="18" fill="#FFF0F3" opacity="0.85" />
+        <!-- Güneş Alan Aydınlık Ön Çiçek Kümeleri -->
+        <g fill="#FFE8EE" opacity="0.92">
+          <ellipse cx="124" cy="70" rx="30" ry="20" />
+          <ellipse cx="72" cy="106" rx="25" ry="17" />
+          <ellipse cx="176" cy="118" rx="24" ry="16" />
+          <ellipse cx="102" cy="96" rx="22" ry="15" />
+        </g>
+
+        <!-- Tekil 5 Yapraklı Sakura Çiçekleri -->
+        <g id="leftTreeBlossoms"></g>
+      </svg>
+    </div>
+
+    <!-- 6. SAĞ ALT KÖŞE ANA BOTANİK SAKURA AĞACI & KELEBEKLER -->
+    <div class="fixed bottom-0 -right-8 sm:right-1 pointer-events-none z-0 opacity-95">
+      <svg class="sakura-sway-right w-72 h-80 sm:w-[390px] sm:h-[420px]" viewBox="0 0 400 420">
+        <defs>
+          <linearGradient id="barkMainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#422B1D" />
+            <stop offset="38%" stop-color="#78533A" />
+            <stop offset="75%" stop-color="#5E3F2B" />
+            <stop offset="100%" stop-color="#382417" />
+          </linearGradient>
+          <radialGradient id="canopyMainMid" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFF2F5" />
+            <stop offset="48%" stop-color="#FFC2D1" />
+            <stop offset="100%" stop-color="#F288A4" />
+          </radialGradient>
+          <radialGradient id="canopyMainLight" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="55%" stop-color="#FFE0E8" />
+            <stop offset="100%" stop-color="#FFB3C6" />
+          </radialGradient>
+        </defs>
+
+        <!-- Zemin Gölgesi & Dökülmüş Yaprak Halısı -->
+        <ellipse cx="205" cy="413" rx="135" ry="8" fill="#8C7480" opacity="0.3" />
+        <ellipse cx="205" cy="411" rx="115" ry="6" fill="#F5B2C4" opacity="0.72" />
+
+        <!-- 1. KATMAN: En Arka Koyu Gül Kurusu Çiçek Gölgeleri (Dalların Arkasında) -->
+        <g fill="#DF7290" opacity="0.9">
+          <ellipse cx="98" cy="186" rx="58" ry="40" />
+          <ellipse cx="305" cy="188" rx="60" ry="42" />
+          <ellipse cx="204" cy="128" rx="74" ry="50" />
+          <ellipse cx="145" cy="158" rx="56" ry="40" />
+          <ellipse cx="262" cy="156" rx="58" ry="40" />
+          <ellipse cx="64" cy="212" rx="40" ry="28" />
+          <ellipse cx="342" cy="210" rx="40" ry="28" />
+        </g>
+
+        <!-- 2. KATMAN: Budaklı, Kök Yapılı Gerçekçi Gövde ve Ana Dallar -->
+        <path d="M168,414 Q186,382 190,335 Q194,282 184,238 Q165,208 118,184 Q88,170 64,166 L68,158 Q96,162 128,176 Q168,194 188,216 Q192,175 182,136 L192,134 Q202,172 204,210 Q236,184 282,166 Q312,154 338,154 L340,162 Q314,164 286,176 Q240,196 212,228 Q210,278 214,335 Q218,382 238,414 Z"
+              fill="url(#barkMainGrad)" />
+
+        <!-- İkincil Dallar ve İnce Budaklı Uçlar -->
+        <path d="M196,182 Q216,144 242,114 M152,188 Q128,158 108,142 M254,182 Q278,152 302,138 M124,178 Q94,186 72,198 M282,174 Q312,182 334,194"
+              fill="none" stroke="#5E3F2B" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M242,114 Q256,96 268,86 M186,142 Q174,114 168,94 M108,142 Q94,126 84,118 M302,138 Q318,124 330,118"
+              fill="none" stroke="#422B1D" stroke-width="3.8" stroke-linecap="round" />
+
+        <!-- Gövde Kabuk Dokusu -->
+        <path d="M198,390 Q200,340 196,290 M205,375 Q207,325 203,275 M191,360 Q192,320 189,285"
+              fill="none" stroke="#382417" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+
+        <!-- 3. KATMAN: Dalların Üzerine Oturan Orta Sakura Bulutları -->
+        <g fill="url(#canopyMainMid)">
+          <ellipse cx="92" cy="184" rx="52" ry="36" />
+          <ellipse cx="310" cy="186" rx="54" ry="37" />
+          <ellipse cx="202" cy="120" rx="68" ry="46" />
+          <ellipse cx="142" cy="152" rx="52" ry="36" />
+          <ellipse cx="264" cy="150" rx="54" ry="36" />
+          <ellipse cx="58" cy="208" rx="35" ry="24" />
+          <ellipse cx="346" cy="206" rx="35" ry="24" />
+          <ellipse cx="202" cy="166" rx="48" ry="32" />
+        </g>
+
+        <!-- 4. KATMAN: Güneş Işığı Alan Ön Aydınlık Çiçek Kümeleri -->
+        <g fill="url(#canopyMainLight)" opacity="0.95">
+          <ellipse cx="192" cy="102" rx="46" ry="30" />
+          <ellipse cx="132" cy="138" rx="36" ry="24" />
+          <ellipse cx="256" cy="136" rx="38" ry="25" />
+          <ellipse cx="84" cy="172" rx="34" ry="23" />
+          <ellipse cx="304" cy="174" rx="34" ry="23" />
+          <ellipse cx="174" cy="146" rx="32" ry="21" />
+          <ellipse cx="228" cy="144" rx="32" ry="21" />
+        </g>
+
+        <!-- 5. KATMAN: Tekil 5 Yapraklı Sakura Çiçekleri & Tomurcuklar -->
+        <g id="rightTreeBlossoms"></g>
 
         <!-- Uçuşan Minik Kelebekler -->
-        <g class="butterfly-fly-1" transform="translate(55, 85)">
-          <ellipse cx="-4" cy="0" rx="5" ry="3.5" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(-25 -4 0)" />
-          <ellipse cx="4" cy="0" rx="5" ry="3.5" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(25 4 0)" />
-          <line x1="0" y1="-3" x2="0" y2="4" stroke="#3D2C35" stroke-width="1.2" stroke-linecap="round" />
+        <g class="butterfly-fly-1" transform="translate(68, 115)">
+          <ellipse cx="-4.5" cy="0" rx="5.5" ry="3.8" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(-25 -4.5 0)" />
+          <ellipse cx="4.5" cy="0" rx="5.5" ry="3.8" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(25 4.5 0)" />
+          <line x1="0" y1="-3" x2="0" y2="4.5" stroke="#3D2C35" stroke-width="1.2" stroke-linecap="round" />
         </g>
-        <g class="butterfly-fly-2" transform="translate(215, 72)">
-          <ellipse cx="-3.5" cy="0" rx="4.5" ry="3" fill="#DCD2FF" stroke="#6E5361" stroke-width="0.8" transform="rotate(-25 -3.5 0)" />
-          <ellipse cx="3.5" cy="0" rx="4.5" ry="3" fill="#DCD2FF" stroke="#6E5361" stroke-width="0.8" transform="rotate(25 3.5 0)" />
-          <line x1="0" y1="-2.5" x2="0" y2="3.5" stroke="#3D2C35" stroke-width="1.1" stroke-linecap="round" />
+        <g class="butterfly-fly-2" transform="translate(290, 92)">
+          <ellipse cx="-4" cy="0" rx="5" ry="3.4" fill="#DCD2FF" stroke="#6E5361" stroke-width="0.8" transform="rotate(-25 -4 0)" />
+          <ellipse cx="4" cy="0" rx="5" ry="3.4" fill="#DCD2FF" stroke="#6E5361" stroke-width="0.8" transform="rotate(25 4 0)" />
+          <line x1="0" y1="-2.5" x2="0" y2="4" stroke="#3D2C35" stroke-width="1.1" stroke-linecap="round" />
         </g>
       </svg>
     </div>
 
-    <!-- 5. ALT ZEMİNDE ZIPLAR TAVŞANLAR & MİNİK HAYVANLAR -->
-    <div class="fixed bottom-1 inset-x-0 pointer-events-none z-0 flex justify-around items-end px-8 sm:px-24">
-      <!-- Zıplayan Tavşan 1 (Sol-Orta) -->
+    <!-- 7. ALT ZEMİNDE TİLKİ & ZIPLAR TAVŞANLAR -->
+    <div class="fixed bottom-1 inset-x-0 pointer-events-none z-0 flex justify-around items-end px-6 sm:px-20">
+      <!-- Zıplayan Tavşan 1 -->
       <div class="bunny-hop-1 mb-1">
-        <svg width="46" height="48" viewBox="0 0 46 48">
-          <!-- Kulaklar -->
+        <svg width="44" height="46" viewBox="0 0 46 48">
           <ellipse cx="24" cy="12" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(-8 24 12)" />
           <ellipse cx="24" cy="12" rx="1.6" ry="6.5" fill="#FFB3C6" transform="rotate(-8 24 12)" />
           <ellipse cx="30" cy="13" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(10 30 13)" />
           <ellipse cx="30" cy="13" rx="1.6" ry="6.5" fill="#FFB3C6" transform="rotate(10 30 13)" />
-          <!-- Kuyruk -->
           <circle cx="11" cy="36" r="4.5" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
-          <!-- Gövde & Kafa -->
           <ellipse cx="21" cy="35" rx="10" ry="8.5" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" />
           <circle cx="28" cy="25" r="8" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" />
-          <!-- Göz, Yanak & Burun -->
           <circle cx="31" cy="24" r="1.4" fill="#3D2C35" />
           <circle cx="29" cy="27" r="2.2" fill="#FFB3C6" opacity="0.7" />
           <circle cx="35" cy="25.5" r="1.2" fill="#E85D84" />
-          <!-- Patiler -->
           <ellipse cx="27" cy="43" rx="4" ry="2.2" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
           <ellipse cx="17" cy="43" rx="4.5" ry="2.2" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
         </svg>
       </div>
 
-      <!-- Uyuklayan Minik Kedi & Kirpi (Orta-Sağ) -->
-      <div class="hidden md:flex items-end gap-6 mb-1.5 opacity-90">
-        <!-- Uyuyan Minik Kedi -->
-        <svg width="48" height="34" viewBox="0 0 48 34">
-          <path d="M34,26 Q43,24 44,18" fill="none" stroke="#8C6246" stroke-width="3" stroke-linecap="round" />
-          <ellipse cx="24" cy="24" rx="13" ry="8" fill="#F7D6BF" stroke="#6E5361" stroke-width="1.3" />
-          <circle cx="14" cy="21" r="7.5" fill="#F7D6BF" stroke="#6E5361" stroke-width="1.3" />
-          <polygon points="8,16 10,9 14,14" fill="#F7D6BF" stroke="#6E5361" stroke-width="1.2" />
-          <polygon points="15,14 19,9 20,16" fill="#F7D6BF" stroke="#6E5361" stroke-width="1.2" />
-          <path d="M10,21 Q12,23 14,21" fill="none" stroke="#3D2C35" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="11" cy="23.5" r="1.8" fill="#FFB3C6" opacity="0.7" />
-        </svg>
+      <!-- ZEMİNDE OTURAN KIZIL TİLKİ İLLÜSTRASYONU -->
+      <div class="mb-0.5 opacity-95">
+        <svg width="86" height="72" viewBox="0 0 92 76">
+          <!-- Zemin Gölgesi -->
+          <ellipse cx="46" cy="70" rx="28" ry="4" fill="#5D4351" opacity="0.22" />
 
-        <!-- Minik Kirpi -->
-        <svg width="36" height="26" viewBox="0 0 36 26">
-          <path d="M6,20 A12,11 0 0,1 28,20 Z" fill="#A47E66" stroke="#6E5361" stroke-width="1.2" />
-          <path d="M24,20 Q32,20 33,17 Q30,13 24,14 Z" fill="#F5E6DA" stroke="#6E5361" stroke-width="1.2" />
-          <circle cx="33" cy="17" r="1.3" fill="#3D2C35" />
-          <circle cx="28" cy="16.5" r="1.1" fill="#3D2C35" />
+          <!-- Kabarık Beyaz Uçlu Kuyruk -->
+          <g class="fox-tail">
+            <path d="M44,60 Q16,64 12,46 Q10,32 26,34 Q38,36 46,52 Z"
+                  fill="#E0732D" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+            <!-- Kuyruk Beyaz Ucu -->
+            <path d="M12,46 Q10,33 23,34 Q21,43 16,49 Z"
+                  fill="#FFF9F2" />
+          </g>
+
+          <!-- Gövde -->
+          <path d="M40,68 L44,38 Q54,34 62,40 L65,68 Z"
+                fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+          <!-- Göğüs Beyaz Kürkü -->
+          <path d="M51,38 Q56,48 55,62 Q61,52 61,39 Z" fill="#FFF9F2" />
+
+          <!-- Ön Bacaklar & Koyu Patiler -->
+          <path d="M51,48 L50,68 M58,48 L59,68" stroke="#5D4351" stroke-width="1.3" stroke-linecap="round" />
+          <rect x="47.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
+          <rect x="56.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
+
+          <!-- Kulaklar -->
+          <g class="fox-ear">
+            <polygon points="46,24 44,9 54,18" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+            <polygon points="45,14 44.5,10 49,13" fill="#3D2C35" />
+          </g>
+          <polygon points="57,18 66,9 65,24" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+          <polygon points="62,13 65.5,10 65,14" fill="#3D2C35" />
+
+          <!-- Tilki Kafası -->
+          <path d="M43,26 Q43,16 55,16 Q67,16 68,26 Q68,35 56,37 Q43,35 43,26 Z"
+                fill="#E87D35" stroke="#5D4351" stroke-width="1.3" />
+          <!-- Yanak & Ağız Beyazlığı -->
+          <path d="M44,28 Q50,27 56,31 Q62,27 67,28 Q66,36 56,37 Q45,36 44,28 Z"
+                fill="#FFF9F2" />
+
+          <!-- Gözler, Yanak Allığı & Burun -->
+          <path d="M49,25 Q51,23.5 53,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M59,25 Q61,23.5 63,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="48.5" cy="28" r="2" fill="#FFB3C6" opacity="0.65" />
+          <circle cx="63.5" cy="28" r="2" fill="#FFB3C6" opacity="0.65" />
+          <circle cx="56" cy="31.5" r="1.8" fill="#3D2C35" />
         </svg>
       </div>
 
-      <!-- Zıplayan Tavşan 2 (Sağ-Orta) -->
-      <div class="bunny-hop-2 mb-1">
-        <svg width="44" height="46" viewBox="0 0 44 46">
+      <!-- Zıplayan Tavşan 2 -->
+      <div class="bunny-hop-2 mb-1 hidden sm:block">
+        <svg width="42" height="44" viewBox="0 0 44 46">
           <ellipse cx="14" cy="12" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(-10 14 12)" />
           <ellipse cx="14" cy="12" rx="1.5" ry="6" fill="#FFB3C6" transform="rotate(-10 14 12)" />
           <ellipse cx="20" cy="11" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(8 20 11)" />
@@ -569,7 +734,7 @@
     </div>
   </div>
 
-  <!-- Kavisli Organik Sakura Yaprak Canvas -->
+  <!-- Kavisli Organik Sakura Yaprak & Işık Tozu Canvas -->
   <canvas id="sakuraCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
   <!-- Yumuşak Konfeti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
@@ -578,8 +743,8 @@
   <div id="loginScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="soft-card max-w-md w-full p-7 sm:p-9">
       <div class="flex items-center justify-between gap-2 mb-6 pb-4 border-b border-dashed border-line/35">
-        <span class="bg-sakura-light border border-line/35 rounded-xl px-3 py-1 font-heading text-xs font-extrabold text-ink">
-          VIP Portal v5.0
+        <span id="loginMoonBadge" class="bg-sakura-light border border-line/35 rounded-xl px-2.5 py-1 font-heading text-[11px] font-extrabold text-ink" title="Dünyadaki Güncel Ay Evresi">
+          🌗 Ay Evresi
         </span>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="cycleSkyMode()" id="loginSkyBtn"
@@ -682,9 +847,12 @@
         </nav>
 
         <div class="flex items-center gap-2 flex-wrap">
+          <span id="appMoonBadge" class="hidden xl:inline-flex items-center bg-lavender-light/90 border border-line/35 rounded-xl px-2.5 py-1.5 font-heading text-[11px] font-extrabold text-ink" title="Dünyadaki Güncel Ay Evresi">
+            🌗 Ay Evresi
+          </span>
           <button type="button" onclick="cycleSkyMode()" id="appSkyBtn"
             class="tactile-btn bg-cream-light px-2.5 py-1.5 text-[11px] font-extrabold"
-            title="Gökyüzü Temasını Değiştir (Otomatik / Gündüz / Gün Batımı / Gece)">
+            title="Gökyüzü Temasını Değiştir (Otomatik / Gündüz / Geçiş / Gece)">
             🌤️ Oto
           </button>
           <button type="button" onclick="toggleSoundFx()" id="soundToggleBtn"
@@ -865,7 +1033,7 @@
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Tarih &amp; Saat *</label>
             <input type="datetime-local" id="wsDateTime" required
-              class="soft-input w-full px-3 py-2.5 text-xs font-bold" />
+              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Süre</label>
@@ -1041,38 +1209,210 @@
     let soundFxEnabled = localStorage.getItem('sakura_sfx_enabled') !== 'false';
     let sfxCtx = null;
 
-    // ==================== GÖKYÜZÜ TEMASI (OTOMATİK SAAT + MANUEL ÖNİZLEME) ====================
-    const SKY_MODES = ['auto', 'day', 'sunset', 'night'];
-    let selectedSkyMode = localStorage.getItem('sakura_sky_mode') || 'auto';
+    // ==================== GERÇEK ZAMANLI AY EVRESİ HESABI (ASTRONOMİK SİNODİK DÖNGÜ) ====================
+    function getAstronomicalMoonData(date = new Date()) {
+      // Referans Yeni Ay: 6 Ocak 2000 18:14 UTC
+      const knownNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
+      const synodicMonthDays = 29.530588853;
+      const synodicMonthMs = synodicMonthDays * 86400000;
 
-    function resolveEffectiveSky() {
-      if (selectedSkyMode !== 'auto') return selectedSkyMode;
-      const hour = new Date().getHours();
-      if (hour >= 6 && hour < 17) return 'day';
-      if (hour >= 17 && hour < 20) return 'sunset';
-      return 'night';
+      const elapsedMs = date.getTime() - knownNewMoonMs;
+      let phase = (elapsedMs % synodicMonthMs) / synodicMonthMs;
+      if (phase < 0) phase += 1;
+
+      const ageDays = phase * synodicMonthDays;
+      const illumination = Math.round(((1 - Math.cos(2 * Math.PI * phase)) / 2) * 100);
+
+      let name = 'Hilal';
+      let icon = '🌒';
+      if (phase < 0.03 || phase >= 0.97) {
+        name = 'Yeni Ay';
+        icon = '🌑';
+      } else if (phase < 0.22) {
+        name = 'Hilal (Büyüyen)';
+        icon = '🌒';
+      } else if (phase < 0.28) {
+        name = 'İlk Dördün';
+        icon = '🌓';
+      } else if (phase < 0.47) {
+        name = 'Şişkin Ay';
+        icon = '🌔';
+      } else if (phase < 0.53) {
+        name = 'Dolunay';
+        icon = '🌕';
+      } else if (phase < 0.72) {
+        name = 'Şişkin Ay';
+        icon = '🌖';
+      } else if (phase < 0.78) {
+        name = 'Son Dördün';
+        icon = '🌗';
+      } else {
+        name = 'Hilal (Küçülen)';
+        icon = '🌘';
+      }
+
+      return { phase, ageDays, illumination, name, icon };
+    }
+
+    function renderRealtimeMoonShape() {
+      const moon = getAstronomicalMoonData(new Date());
+      const cx = 115;
+      const cy = 92;
+      const r = 38;
+      const p = moon.phase;
+
+      const litPathEl = document.getElementById('moonLitPath');
+      if (litPathEl) {
+        if (p < 0.015 || p > 0.985) {
+          litPathEl.setAttribute('d', '');
+        } else if (p > 0.485 && p < 0.515) {
+          litPathEl.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 1,1 ${cx},${cy + r} A ${r},${r} 0 1,1 ${cx},${cy - r} Z`);
+        } else {
+          const rx = Math.max(0.1, r * Math.abs(Math.cos(2 * Math.PI * p)));
+          let d = '';
+          if (p < 0.5) {
+            // Büyüyen evre (Sağ kenar aydınlık)
+            const termSweep = p < 0.25 ? 0 : 1;
+            d = `M ${cx},${cy - r} A ${r},${r} 0 0,1 ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`;
+          } else {
+            // Küçülen evre (Sol kenar aydınlık)
+            const termSweep = p < 0.75 ? 0 : 1;
+            d = `M ${cx},${cy - r} A ${r},${r} 0 0,0 ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`;
+          }
+          litPathEl.setAttribute('d', d);
+        }
+      }
+
+      // Ay Halesini Aydınlık Oranına Göre Ölçekle
+      const haloEl = document.getElementById('moonHaloCircle');
+      if (haloEl) {
+        haloEl.setAttribute('r', String(75 + moon.illumination * 0.55));
+      }
+
+      // Üst Menüdeki Ay Evresi Göstergesini Güncelle
+      const badgeText = `${moon.icon} ${moon.name} (%${moon.illumination})`;
+      ['loginMoonBadge', 'appMoonBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = badgeText;
+      });
+    }
+
+    // ==================== KADEMELİ GÜNEŞ-AY GEÇİŞİ & GÖKYÜZÜ ATMOSFERİ ====================
+    const SKY_MODES = ['auto', 'day', 'twilight', 'night'];
+    let selectedSkyMode = localStorage.getItem('sakura_sky_mode') || 'auto';
+    let currentNightFactor = 0; // 0 = Tam Gündüz, 0.5 = Alacakaranlık Geçişi, 1 = Tam Gece
+
+    function lerpHexColor(hexA, hexB, t) {
+      const a = parseInt(hexA.slice(1), 16);
+      const b = parseInt(hexB.slice(1), 16);
+      const rA = (a >> 16) & 255, gA = (a >> 8) & 255, bA = a & 255;
+      const rB = (b >> 16) & 255, gB = (b >> 8) & 255, bB = b & 255;
+      const r = Math.round(rA + (rB - rA) * t);
+      const g = Math.round(gA + (gB - gA) * t);
+      const bl = Math.round(bA + (bB - bA) * t);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
+    }
+
+    function computeSkyBlendFactor() {
+      if (selectedSkyMode === 'day') return 0;
+      if (selectedSkyMode === 'twilight') return 0.52;
+      if (selectedSkyMode === 'night') return 1;
+
+      // Otomatik Cihaz Saati Hesabı
+      const now = new Date();
+      const hourFloat = now.getHours() + now.getMinutes() / 60;
+
+      // Gün Batımı Geçişi: 16:30 (16.5) -> 19:30 (19.5) arasında güneş yavaşça kaybolur, ay belirir
+      if (hourFloat >= 16.5 && hourFloat < 19.5) {
+        return (hourFloat - 16.5) / 3.0;
+      }
+      // Tam Gece: 19:30 -> 05:00
+      if (hourFloat >= 19.5 || hourFloat < 5.0) {
+        return 1;
+      }
+      // Gün Doğumu Geçişi: 05:00 -> 07:30 arasında ay yavaşça kaybolur, güneş süzüntüsü doğar
+      if (hourFloat >= 5.0 && hourFloat < 7.5) {
+        return 1 - (hourFloat - 5.0) / 2.5;
+      }
+      // Tam Gündüz: 07:30 -> 16:30
+      return 0;
     }
 
     function applySkyTheme() {
-      const effective = resolveEffectiveSky();
-      document.body.setAttribute('data-sky', effective);
+      renderRealtimeMoonShape();
+      const factor = computeSkyBlendFactor();
+      currentNightFactor = factor;
+
+      // Gökyüzü renk paletini factor değerine göre pürüzsüz enterpole et
+      const dayPalette = {
+        top: '#E3F2FD', mid: '#FCEEF3', bot: '#FFF7F9',
+        far: '#EED5E0', back: '#E6DFEC', front: '#DFEFE2'
+      };
+      const duskPalette = {
+        top: '#FFBE98', mid: '#F7A8C4', bot: '#C5B4E3',
+        far: '#C79EC0', back: '#A68DB8', front: '#7E8D8E'
+      };
+      const nightPalette = {
+        top: '#1B2138', mid: '#2D2746', bot: '#423250',
+        far: '#2B243E', back: '#242038', front: '#1E2636'
+      };
+
+      let skyTop, skyMid, skyBot, hillFar, hillBack, hillFront;
+      if (factor <= 0.5) {
+        const t = factor * 2;
+        skyTop = lerpHexColor(dayPalette.top, duskPalette.top, t);
+        skyMid = lerpHexColor(dayPalette.mid, duskPalette.mid, t);
+        skyBot = lerpHexColor(dayPalette.bot, duskPalette.bot, t);
+        hillFar = lerpHexColor(dayPalette.far, duskPalette.far, t);
+        hillBack = lerpHexColor(dayPalette.back, duskPalette.back, t);
+        hillFront = lerpHexColor(dayPalette.front, duskPalette.front, t);
+      } else {
+        const t = (factor - 0.5) * 2;
+        skyTop = lerpHexColor(duskPalette.top, nightPalette.top, t);
+        skyMid = lerpHexColor(duskPalette.mid, nightPalette.mid, t);
+        skyBot = lerpHexColor(duskPalette.bot, nightPalette.bot, t);
+        hillFar = lerpHexColor(duskPalette.far, nightPalette.far, t);
+        hillBack = lerpHexColor(duskPalette.back, nightPalette.back, t);
+        hillFront = lerpHexColor(duskPalette.front, nightPalette.front, t);
+      }
+
+      const root = document.documentElement;
+      root.style.setProperty('--sky-top', skyTop);
+      root.style.setProperty('--sky-mid', skyMid);
+      root.style.setProperty('--sky-bot', skyBot);
+      root.style.setProperty('--hill-far', hillFar);
+      root.style.setProperty('--hill-back', hillBack);
+      root.style.setProperty('--hill-front', hillFront);
+
+      // Güneş yavaşça kaybolurken Ay eşzamanlı belirir
+      const sunOpacity = Math.max(0, 1 - factor * 1.15);
+      const moonOpacity = Math.min(1, Math.max(0, (factor - 0.12) / 0.88));
+      const starOpacity = Math.min(1, Math.max(0, (factor - 0.45) / 0.55));
 
       const sunLayer = document.getElementById('daySunLayer');
       const moonLayer = document.getElementById('nightMoonLayer');
-      if (sunLayer && moonLayer) {
-        if (effective === 'night') {
-          sunLayer.style.opacity = '0';
-          moonLayer.style.opacity = '1';
-        } else {
-          sunLayer.style.opacity = effective === 'sunset' ? '0.95' : '1';
-          moonLayer.style.opacity = '0';
-        }
+      const starsGroup = document.getElementById('nightStarsGroup');
+      const birdsLayer = document.getElementById('birdsLayer');
+
+      if (sunLayer) {
+        sunLayer.style.opacity = sunOpacity.toFixed(2);
+        sunLayer.style.transform = `translateY(${Math.round(factor * 45)}px)`;
+      }
+      if (moonLayer) {
+        moonLayer.style.opacity = moonOpacity.toFixed(2);
+        moonLayer.style.transform = `translateY(${Math.round((1 - moonOpacity) * 28)}px)`;
+      }
+      if (starsGroup) {
+        starsGroup.style.opacity = starOpacity.toFixed(2);
+      }
+      if (birdsLayer) {
+        birdsLayer.style.opacity = (0.45 * sunOpacity).toFixed(2);
       }
 
       const labels = {
         auto: '🌤️ Oto',
         day: '☀️ Gündüz',
-        sunset: '🌅 Gün Batımı',
+        twilight: '🌅 Geçiş',
         night: '🌙 Gece'
       };
       ['loginSkyBtn', 'appSkyBtn'].forEach(id => {
@@ -1086,6 +1426,53 @@
       selectedSkyMode = SKY_MODES[nextIdx];
       localStorage.setItem('sakura_sky_mode', selectedSkyMode);
       applySkyTheme();
+    }
+
+    // ==================== TEKİL 5 YAPRAKLI SAKURA ÇİÇEKLERİNİ AĞAÇLARA YERLEŞTİRME ====================
+    function populateTreeBlossoms() {
+      const createFlowerSVG = (x, y, scale, rot, palette) => {
+        const petalColors = [
+          { fill: '#FFF5F8', center: '#E85D84' },
+          { fill: '#FFD6E0', center: '#D6456B' },
+          { fill: '#FFE5EC', center: '#F06C91' }
+        ];
+        const c = petalColors[palette % petalColors.length];
+        let petals = '';
+        for (let i = 0; i < 5; i++) {
+          const deg = i * 72;
+          petals += `<path d="M0,0 C-3,-4 -4,-10 0,-12 C4,-10 3,-4 0,0 Z" fill="${c.fill}" transform="rotate(${deg})" />`;
+        }
+        return `
+          <g transform="translate(${x}, ${y}) scale(${scale}) rotate(${rot})">
+            ${petals}
+            <circle cx="0" cy="0" r="2" fill="${c.center}" />
+          </g>
+        `;
+      };
+
+      const leftContainer = document.getElementById('leftTreeBlossoms');
+      if (leftContainer) {
+        const leftCoords = [
+          [125, 62, 0.85, 12, 0], [105, 84, 0.75, 45, 1], [152, 82, 0.8, 22, 2],
+          [72, 98, 0.85, 65, 0], [52, 128, 0.72, 18, 1], [94, 118, 0.78, 34, 2],
+          [178, 112, 0.82, 50, 0], [198, 134, 0.74, 10, 1], [148, 116, 0.75, 70, 2],
+          [128, 96, 0.88, 28, 0], [66, 136, 0.7, 40, 2], [164, 138, 0.72, 15, 1]
+        ];
+        leftContainer.innerHTML = leftCoords.map(c => createFlowerSVG(...c)).join('');
+      }
+
+      const rightContainer = document.getElementById('rightTreeBlossoms');
+      if (rightContainer) {
+        const rightCoords = [
+          [192, 88, 0.95, 15, 0], [165, 104, 0.85, 42, 1], [224, 102, 0.9, 68, 2],
+          [130, 126, 0.88, 20, 0], [104, 148, 0.8, 55, 1], [76, 166, 0.85, 12, 2],
+          [52, 196, 0.75, 38, 0], [156, 142, 0.82, 74, 2], [202, 136, 0.92, 30, 0],
+          [252, 124, 0.88, 48, 1], [284, 144, 0.84, 16, 2], [312, 166, 0.9, 62, 0],
+          [346, 194, 0.76, 25, 1], [272, 174, 0.8, 40, 2], [122, 176, 0.82, 18, 0],
+          [184, 164, 0.78, 52, 1], [234, 162, 0.8, 10, 2], [326, 206, 0.74, 33, 0]
+        ];
+        rightContainer.innerHTML = rightCoords.map(c => createFlowerSVG(...c)).join('');
+      }
     }
 
     // ==================== FİZİKSEL BUTON TIKLAMA SES EFEKTİ ====================
@@ -1154,8 +1541,9 @@
 
     // ==================== BAŞLANGIÇ & BAĞLANTI TESTİ ====================
     window.addEventListener('DOMContentLoaded', () => {
+      populateTreeBlossoms();
       applySkyTheme();
-      setInterval(applySkyTheme, 60000);
+      setInterval(applySkyTheme, 30000);
       updateSoundButtonUI();
       initSakuraAnimation();
       checkCloudHealth();
@@ -2029,8 +2417,7 @@
         }
       });
 
-      // Uçuşan Işık Tanecikleri / Gece Ateşböcekleri
-      const sparkles = Array.from({ length: 18 }, () => ({
+      const sparkles = Array.from({ length: 20 }, () => ({
         x: Math.random() * width,
         y: Math.random() * (height * 0.75),
         r: 1.8 + Math.random() * 2.5,
@@ -2040,14 +2427,14 @@
 
       function draw() {
         ctx.clearRect(0, 0, width, height);
-        const isNight = document.body.getAttribute('data-sky') === 'night';
+        const isNightish = currentNightFactor > 0.55;
 
         sparkles.forEach(s => {
           s.phase += s.speed;
           const glow = (Math.sin(s.phase) + 1) * 0.5;
           ctx.save();
-          ctx.globalAlpha = isNight ? 0.25 + glow * 0.65 : 0.12 + glow * 0.25;
-          ctx.fillStyle = isNight ? '#FFF3B0' : '#FFFFFF';
+          ctx.globalAlpha = isNightish ? (0.2 + glow * 0.65) * currentNightFactor : 0.14 + glow * 0.28;
+          ctx.fillStyle = isNightish ? '#FFF3B0' : '#FFFDF2';
           ctx.beginPath();
           ctx.arc(s.x, s.y + Math.sin(s.phase) * 8, s.r, 0, Math.PI * 2);
           ctx.fill();
