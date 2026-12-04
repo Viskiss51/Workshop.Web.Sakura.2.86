@@ -1,62 +1,43 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Sakura Workshop Studio | VIP Bilet & Atölye Portalı</title>
-
-  <!-- Google Fonts: Standartlaştırılmış Yumuşak Modern Tipografi -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakura Workshop Studio — VIP Bilet &amp; Anı Portalı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- QR Code, HTML2Canvas & jsPDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Nunito', 'sans-serif'],
+            heading: ['Fredoka', 'Nunito', 'sans-serif']
+          },
           colors: {
-            sakura: {
-              light: '#FFF3F6',
-              DEFAULT: '#FFD6E0',
-              medium: '#FFB3C6',
-              dark: '#FF8FAB',
-              rose: '#E85D84',
-            },
-            cream: {
-              light: '#FFFDFB',
-              DEFAULT: '#FFF7F0',
-              dark: '#F5E6DA',
-            },
-            mint: {
-              light: '#E6F7F0',
-              DEFAULT: '#BCEAD5',
-              dark: '#48A87E',
-            },
-            lavender: {
-              light: '#F2EEFF',
-              DEFAULT: '#DCD2FF',
-              dark: '#8675B8',
-            },
             ink: '#3D2C35',
             line: '#6E5361',
-          },
-          fontFamily: {
-            display: ['"Nunito"', 'sans-serif'],
-            body: ['"Quicksand"', 'sans-serif'],
-          },
-        },
-      },
+            cream: '#FFF8F2',
+            'cream-light': '#FFFDFB',
+            sakura: '#FFB3C6',
+            'sakura-light': '#FFE5EC',
+            'sakura-dark': '#E85D84',
+            'sakura-rose': '#D6456B',
+            lavender: '#DCD2FF',
+            'lavender-light': '#F1ECFF',
+            mint: '#BCEAD5',
+            'mint-light': '#E4F7EE',
+            'mint-dark': '#4EA885'
+          }
+        }
+      }
     };
   </script>
-
   <style>
     :root {
       --sky-top: #E3F2FD;
@@ -67,97 +48,59 @@
       --hill-front: #DFEFE2;
     }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-bot) 100%);
       color: #3D2C35;
-      font-family: 'Quicksand', sans-serif;
-      background-attachment: fixed;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 100%);
+      transition: background 1.2s ease;
       overflow-x: hidden;
-      transition: background 1.5s ease;
     }
 
-    h1, h2, h3, .font-heading {
-      font-family: 'Nunito', sans-serif;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Orta Düzey Oval Kartlar - Gece & Gündüz Yüksek Okunabilirlik */
     .soft-card {
-      background-color: rgba(255, 253, 252, 0.96);
-      border: 1.5px solid rgba(110, 83, 97, 0.36);
-      border-radius: 18px;
-      box-shadow:
-        0 4px 0 rgba(110, 83, 97, 0.16),
-        0 16px 32px -10px rgba(61, 44, 53, 0.16);
-      backdrop-filter: blur(8px);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      background: rgba(255, 253, 251, 0.94);
+      border: 1.5px solid rgba(110, 83, 97, 0.25);
+      border-radius: 1.65rem;
+      box-shadow: 0 10px 26px -6px rgba(93, 67, 81, 0.13), 0 4px 0 rgba(110, 83, 97, 0.14);
     }
 
     .soft-card-sm {
-      border: 1.5px solid rgba(110, 83, 97, 0.32);
-      border-radius: 14px;
-      box-shadow: 0 2.5px 0 rgba(110, 83, 97, 0.12);
+      border: 1.5px solid rgba(110, 83, 97, 0.24);
+      border-radius: 1.1rem;
+      box-shadow: 0 3px 0 rgba(110, 83, 97, 0.13);
     }
 
-    /* Fiziksel Yaylı Basma Hissiyatlı Butonlar */
     .tactile-btn {
-      font-family: 'Nunito', sans-serif;
-      border: 1.5px solid #5D4351;
-      border-radius: 12px;
-      box-shadow:
-        0 4px 0 #5D4351,
-        0 7px 14px -3px rgba(61, 44, 53, 0.16);
-      transform: translateY(0) scale(1);
-      transition:
-        transform 0.09s cubic-bezier(0.34, 1.56, 0.64, 1),
-        box-shadow 0.09s ease,
-        background-color 0.14s ease,
-        filter 0.14s ease;
+      border: 1.5px solid rgba(110, 83, 97, 0.34);
+      border-radius: 1rem;
+      box-shadow: 0 3px 0 rgba(110, 83, 97, 0.24);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
       cursor: pointer;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .tactile-btn:hover:not(:disabled) {
-      transform: translateY(-1.5px) scale(1.01);
-      box-shadow:
-        0 5.5px 0 #5D4351,
-        0 10px 18px -3px rgba(232, 93, 132, 0.24);
-      filter: brightness(1.02);
-    }
-    .tactile-btn:active:not(:disabled) {
-      transform: translateY(3.5px) scale(0.975);
-      box-shadow:
-        0 0.5px 0 #5D4351,
-        0 2px 4px rgba(61, 44, 53, 0.12);
-    }
-    .tactile-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      box-shadow: 0 2px 0 rgba(93, 67, 81, 0.4);
     }
 
-    /* Yumuşak Oval Input Alanları */
+    .tactile-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(110, 83, 97, 0.24);
+    }
+    .tactile-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .soft-input {
-      border: 1.5px solid rgba(110, 83, 97, 0.42);
-      border-radius: 12px;
-      background-color: #FFFFFF;
-      outline: none;
-      box-shadow: inset 0 1.5px 3px rgba(61, 44, 53, 0.05);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(110, 83, 97, 0.3);
+      border-radius: 0.9rem;
+      color: #3D2C35;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .soft-input:focus {
+      outline: none;
       border-color: #E85D84;
-      background-color: #FFF9FB;
-      box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.25);
+      box-shadow: 0 0 0 3px rgba(255, 179, 198, 0.45);
     }
 
-    /* Bilet Kesik Çizgisi ve Oval Çentikleri */
     .ticket-perforation {
       position: relative;
-      border-top: 2px dashed rgba(110, 83, 97, 0.42);
+      border-top: 2px dashed rgba(110, 83, 97, 0.35);
     }
     .ticket-perforation::before,
     .ticket-perforation::after {
@@ -166,471 +109,149 @@
       top: -11px;
       width: 20px;
       height: 20px;
-      background-color: #FDF2F5;
-      border: 1.5px solid rgba(110, 83, 97, 0.38);
       border-radius: 9999px;
-      z-index: 10;
+      background: #FFF7F9;
+      border: 1.5px solid rgba(110, 83, 97, 0.25);
     }
     .ticket-perforation::before { left: -11px; }
     .ticket-perforation::after { right: -11px; }
 
-    @keyframes stampPop {
-      0% { transform: scale(1.5) rotate(-6deg); opacity: 0; }
-      70% { transform: scale(0.96) rotate(-1.5deg); opacity: 1; }
-      100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
-    }
-    .stamp-badge {
-      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .stamp-badge { transform: rotate(-3deg); }
 
-    /* ==================== YAŞAYAN ARKA PLAN ANİMASYONLARI ==================== */
-    @keyframes sunGlowBreathe {
-      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
-      50% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+    @keyframes floatButterfly1 {
+      0%, 100% { transform: translate(68px, 115px) rotate(-4deg); }
+      50% { transform: translate(86px, 96px) rotate(6deg); }
     }
-    @keyframes beamShimmer {
-      0%, 100% { opacity: 0.45; transform: skewX(0deg); }
-      50% { opacity: 0.85; transform: skewX(1.8deg); }
+    @keyframes floatButterfly2 {
+      0%, 100% { transform: translate(290px, 92px) rotate(5deg); }
+      50% { transform: translate(272px, 76px) rotate(-6deg); }
     }
-    .sun-glow-breathe {
-      transform-origin: 30px 30px;
-      animation: sunGlowBreathe 8s ease-in-out infinite;
-    }
-    .sun-beam-1 { animation: beamShimmer 7s ease-in-out infinite; }
-    .sun-beam-2 { animation: beamShimmer 9s ease-in-out infinite 1.8s; }
-    .sun-beam-3 { animation: beamShimmer 11s ease-in-out infinite 3.2s; }
+    .butterfly-fly-1 { animation: floatButterfly1 5.5s ease-in-out infinite; }
+    .butterfly-fly-2 { animation: floatButterfly2 6.2s ease-in-out infinite; }
 
-    @keyframes cloudDriftSlow {
-      0% { transform: translateX(-18vw); }
-      100% { transform: translateX(115vw); }
+    @keyframes bunnyHop {
+      0%, 72%, 100% { transform: translateY(0) scaleY(1); }
+      78% { transform: translateY(2px) scaleY(0.92); }
+      86% { transform: translateY(-14px) scaleY(1.06); }
+      94% { transform: translateY(0) scaleY(0.96); }
     }
-    @keyframes cloudDriftMid {
-      0% { transform: translateX(110vw); }
-      100% { transform: translateX(-22vw); }
-    }
-    .cloud-drift-1 { animation: cloudDriftSlow 78s linear infinite; }
-    .cloud-drift-2 { animation: cloudDriftMid 92s linear infinite; }
-    .cloud-drift-3 { animation: cloudDriftSlow 110s linear infinite; animation-delay: -35s; }
+    .bunny-hop-1 { animation: bunnyHop 4.8s ease-in-out infinite; }
+    .bunny-hop-2 { animation: bunnyHop 5.6s ease-in-out 1.8s infinite; }
 
-    @keyframes birdGlide {
-      0% { transform: translate(-10vw, 0px); }
-      25% { transform: translate(22vw, -12px); }
-      50% { transform: translate(55vw, 4px); }
-      75% { transform: translate(85vw, -10px); }
-      100% { transform: translate(115vw, -2px); }
-    }
-    .bird-flock { animation: birdGlide 46s linear infinite; }
-
-    @keyframes treeSwayGentle {
+    @keyframes foxTailWag {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.1deg); }
+      50% { transform: rotate(6deg); }
     }
-    .sakura-sway-right {
-      transform-origin: bottom center;
-      animation: treeSwayGentle 7.5s ease-in-out infinite;
+    .fox-tail { transform-origin: 44px 58px; animation: foxTailWag 3.4s ease-in-out infinite; }
+
+    @keyframes chibiWalk {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      25% { transform: translateY(-4px) rotate(0deg); }
+      50% { transform: translateY(0px) rotate(2deg); }
+      75% { transform: translateY(-4px) rotate(0deg); }
     }
-    .sakura-sway-left {
-      transform-origin: bottom center;
-      animation: treeSwayGentle 9s ease-in-out infinite reverse;
+    @keyframes chibiIdle {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2px) scaleY(1.02); }
+    }
+    @keyframes chibiJump {
+      0%, 100% { transform: translateX(-50%) translateY(0px); }
+      20% { transform: translateX(-50%) translateY(-34px) scale(1.06); }
+      40% { transform: translateX(-50%) translateY(0px) scale(0.96); }
+      60% { transform: translateX(-50%) translateY(-24px) scale(1.04); }
+      80% { transform: translateX(-50%) translateY(0px); }
+    }
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.88); }
+      100% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
     }
 
-    @keyframes butterflyFlutter {
-      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
-      25% { transform: translate(14px, -16px) rotate(8deg); }
-      50% { transform: translate(26px, -6px) rotate(-4deg); }
-      75% { transform: translate(10px, -20px) rotate(10deg); }
-    }
-    .butterfly-fly-1 { animation: butterflyFlutter 6.5s ease-in-out infinite; }
-    .butterfly-fly-2 { animation: butterflyFlutter 8s ease-in-out infinite reverse; }
-
-    /* Tilki Kuyruk & Nefes Animasyonu */
-    @keyframes foxTailSwish {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(4.5deg); }
-    }
-    @keyframes foxEarTwitch {
-      0%, 88%, 100% { transform: rotate(0deg); }
-      92% { transform: rotate(-7deg); }
-      96% { transform: rotate(3deg); }
-    }
-    .fox-tail {
-      transform-origin: 48px 58px;
-      animation: foxTailSwish 4.5s ease-in-out infinite;
-    }
-    .fox-ear {
-      transform-origin: 56px 26px;
-      animation: foxEarTwitch 6s ease-in-out infinite;
-    }
-
-    /* Zeminde Zıplayan Minik Tavşanlar */
-    @keyframes bunnyHopRight {
-      0%, 15% { transform: translate(0, 0) scaleY(1); }
-      22% { transform: translate(8px, -16px) scaleY(1.06); }
-      30% { transform: translate(18px, 0) scaleY(0.92); }
-      35%, 55% { transform: translate(18px, 0) scaleY(1); }
-      62% { transform: translate(28px, -18px) scaleY(1.06); }
-      70% { transform: translate(38px, 0) scaleY(0.92); }
-      76%, 90% { transform: translate(38px, 0) scaleY(1); }
-      95% { transform: translate(18px, -12px) scaleY(1.04); }
-      100% { transform: translate(0, 0) scaleY(1); }
-    }
-    @keyframes bunnyHopLeft {
-      0%, 20% { transform: translate(0, 0) scaleY(1); }
-      28% { transform: translate(-12px, -15px) scaleY(1.06); }
-      36% { transform: translate(-24px, 0) scaleY(0.92); }
-      42%, 68% { transform: translate(-24px, 0) scaleY(1); }
-      76% { transform: translate(-12px, -14px) scaleY(1.05); }
-      84%, 100% { transform: translate(0, 0) scaleY(1); }
-    }
-    .bunny-hop-1 { animation: bunnyHopRight 7.5s ease-in-out infinite; }
-    .bunny-hop-2 { animation: bunnyHopLeft 8.5s ease-in-out infinite; }
-
-    @keyframes twinkleStar {
-      0%, 100% { opacity: 0.25; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-    .star-twinkle { animation: twinkleStar 3.2s ease-in-out infinite; }
+    .chibi-walking .chibi-body-anim { transform-origin: 50% 95%; animation: chibiWalk 0.58s ease-in-out infinite; }
+    .chibi-idle .chibi-body-anim { transform-origin: 50% 95%; animation: chibiIdle 2.2s ease-in-out infinite; }
+    .chibi-jumping { animation: chibiJump 1.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .speech-bubble-anim { animation: bubblePop 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="min-h-screen relative selection:bg-sakura-medium selection:text-ink">
+<body class="min-h-screen relative selection:bg-sakura selection:text-ink">
 
-  <!-- ==================== YAŞAYAN ARKA PLAN SAHNESİ ==================== -->
+  <!-- ==================== ARKA PLAN MANZARA KATMANLARI ==================== -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-
-    <!-- 1. SOL ÜST KÖŞE PARLAYAN GÜNEŞ SÜZÜNTÜSÜ (Keskin Daire Yerine Yumuşak Işık Süzüntüsü) -->
-    <div id="daySunLayer" class="absolute -top-6 -left-6 w-[520px] h-[520px] sm:w-[760px] sm:h-[760px] transition-all duration-1000">
-      <svg viewBox="0 0 500 500" class="w-full h-full overflow-visible">
-        <defs>
-          <!-- Çok Katmanlı Yumuşak Güneş Süzüntüsü Gradyanları -->
-          <radialGradient id="sunOuterMist" cx="12%" cy="12%" r="85%">
-            <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.95" />
-            <stop offset="22%" stop-color="#FFE8A3" stop-opacity="0.65" />
-            <stop offset="48%" stop-color="#FFD4B8" stop-opacity="0.32" />
-            <stop offset="75%" stop-color="#FFD6E0" stop-opacity="0.12" />
-            <stop offset="100%" stop-color="#FFD6E0" stop-opacity="0" />
-          </radialGradient>
-
-          <radialGradient id="sunInnerRadiance" cx="10%" cy="10%" r="48%">
-            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-            <stop offset="35%" stop-color="#FFF4C2" stop-opacity="0.88" />
-            <stop offset="70%" stop-color="#FFD27D" stop-opacity="0.38" />
-            <stop offset="100%" stop-color="#FFD27D" stop-opacity="0" />
-          </radialGradient>
-
-          <linearGradient id="sunRayStream1" x1="8%" y1="8%" x2="95%" y2="55%">
-            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.62" />
-            <stop offset="45%" stop-color="#FFE9A8" stop-opacity="0.24" />
-            <stop offset="100%" stop-color="#FFE9A8" stop-opacity="0" />
-          </linearGradient>
-
-          <linearGradient id="sunRayStream2" x1="8%" y1="8%" x2="72%" y2="88%">
-            <stop offset="0%" stop-color="#FFF9DB" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#FFDAB9" stop-opacity="0.2" />
-            <stop offset="100%" stop-color="#FFDAB9" stop-opacity="0" />
-          </linearGradient>
-
-          <linearGradient id="sunRayStream3" x1="8%" y1="8%" x2="38%" y2="96%">
-            <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.48" />
-            <stop offset="55%" stop-color="#FFE5EC" stop-opacity="0.16" />
-            <stop offset="100%" stop-color="#FFE5EC" stop-opacity="0" />
-          </linearGradient>
-
-          <filter id="softSunBlur" x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="14" />
-          </filter>
-          <filter id="rayBlur" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="10" />
-          </filter>
-        </defs>
-
-        <!-- Geniş Atmosferik Işık Yayılımı -->
-        <circle cx="55" cy="55" r="390" fill="url(#sunOuterMist)" />
-
-        <!-- Diyagonal Süzülen Işık Hüzmeleri (Volumetric Light Streams) -->
-        <g filter="url(#rayBlur)">
-          <polygon class="sun-beam-1" points="20,10 490,145 455,245 10,45" fill="url(#sunRayStream1)" />
-          <polygon class="sun-beam-2" points="15,20 425,365 335,445 5,55" fill="url(#sunRayStream2)" />
-          <polygon class="sun-beam-3" points="10,25 235,480 135,495 0,60" fill="url(#sunRayStream3)" />
-        </g>
-
-        <!-- Keskin Sınırı Olmayan Parlayan Çekirdek Süzüntüsü -->
-        <g class="sun-glow-breathe" filter="url(#softSunBlur)">
-          <ellipse cx="48" cy="48" rx="145" ry="130" transform="rotate(-25 48 48)" fill="url(#sunInnerRadiance)" />
-          <circle cx="38" cy="38" r="68" fill="#FFFDF5" opacity="0.88" />
-        </g>
-
-        <!-- Işık Süzüntüsü İçinde Uçuşan Altın Parıltı Zerrecikleri -->
-        <circle cx="155" cy="110" r="3.5" fill="#FFFDF2" opacity="0.7" />
-        <circle cx="215" cy="165" r="2.5" fill="#FFE8A3" opacity="0.65" />
-        <circle cx="125" cy="195" r="3" fill="#FFFDF2" opacity="0.6" />
-        <circle cx="275" cy="125" r="2" fill="#FFFDF2" opacity="0.55" />
-        <circle cx="185" cy="245" r="2.8" fill="#FFE0A3" opacity="0.5" />
+    <!-- 1. Gündüz Güneşi -->
+    <div id="daySunLayer" class="absolute top-6 right-8 sm:right-20 transition-all duration-1000">
+      <svg width="150" height="150" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="64" fill="#FFF3B0" opacity="0.35" />
+        <circle cx="80" cy="80" r="44" fill="#FFE082" opacity="0.55" />
+        <circle cx="80" cy="80" r="28" fill="#FFD166" />
       </svg>
     </div>
 
-    <!-- 2. GERÇEK ZAMANLI DÜNYA AY EVRESİ & YILDIZLAR (Geçişte Kademeli Belirir, Gece Tam Görünür) -->
-    <div id="nightMoonLayer" class="absolute inset-0 opacity-0 transition-all duration-1000">
-      <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMin slice" class="w-full h-80 overflow-visible">
-        <defs>
-          <radialGradient id="lunarHaloGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFF9E2" stop-opacity="0.48" />
-            <stop offset="45%" stop-color="#E6E1FF" stop-opacity="0.18" />
-            <stop offset="100%" stop-color="#E6E1FF" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="lunarSurfaceGrad" cx="38%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#FFFDF7" />
-            <stop offset="65%" stop-color="#F7EED3" />
-            <stop offset="100%" stop-color="#DFD2B0" />
-          </radialGradient>
-          <clipPath id="moonDiscClip">
-            <circle cx="115" cy="92" r="38" />
-          </clipPath>
-        </defs>
-
-        <!-- Ay Halesi -->
-        <circle id="moonHaloCircle" cx="115" cy="92" r="115" fill="url(#lunarHaloGrad)" />
-
-        <!-- Ay Diski Grubu (Güncel Dünya Evresine Göre Dinamik Çizilir) -->
-        <g id="realMoonGroup">
-          <!-- Karanlık Yüz (Hafif Dünya Parıltısı / Earthshine) -->
-          <circle cx="115" cy="92" r="38" fill="#2A2B45" opacity="0.72" />
-          <!-- Aydınlık Yüzey ve Krater Dokuları -->
-          <g clip-path="url(#moonDiscClip)">
-            <path id="moonLitPath" d="" fill="url(#lunarSurfaceGrad)" />
-            <!-- Doğal Ay Denizleri (Maria) Dokusu -->
-            <g id="moonCraters" opacity="0.18" fill="#8C8270">
-              <circle cx="102" cy="78" r="9" />
-              <circle cx="118" cy="84" r="6" />
-              <circle cx="96" cy="96" r="7" />
-              <circle cx="126" cy="102" r="8" />
-              <circle cx="110" cy="108" r="5" />
-            </g>
-          </g>
-          <!-- İnce Atmosfer Çerçevesi -->
-          <circle cx="115" cy="92" r="38" fill="none" stroke="#FFF8DC" stroke-width="0.7" opacity="0.35" />
-        </g>
-
-        <!-- Yıldız Katmanı -->
-        <g id="nightStarsGroup">
-          <circle class="star-twinkle" cx="240" cy="48" r="2.2" fill="#FFF8E7" />
-          <circle class="star-twinkle" style="animation-delay:0.8s" cx="365" cy="75" r="1.8" fill="#FFD6E0" />
-          <circle class="star-twinkle" style="animation-delay:1.5s" cx="495" cy="38" r="2.5" fill="#FFF8E7" />
-          <circle class="star-twinkle" style="animation-delay:2.1s" cx="620" cy="82" r="2" fill="#E0D7FF" />
-          <circle class="star-twinkle" style="animation-delay:0.4s" cx="760" cy="52" r="2.4" fill="#FFF8E7" />
-          <circle class="star-twinkle" style="animation-delay:1.9s" cx="305" cy="118" r="1.6" fill="#FFF8E7" />
-          <circle class="star-twinkle" style="animation-delay:2.6s" cx="685" cy="120" r="1.8" fill="#FFD6E0" />
-          <circle class="star-twinkle" style="animation-delay:1.1s" cx="550" cy="105" r="1.5" fill="#FFF8E7" />
-          <circle class="star-twinkle" style="animation-delay:2.9s" cx="825" cy="95" r="2.1" fill="#FFF8E7" />
+    <!-- 2. Gece Ayı & Yıldızlar -->
+    <div id="nightMoonLayer" class="absolute top-4 left-6 sm:left-16 opacity-0 transition-all duration-1000">
+      <svg width="230" height="190" viewBox="0 0 230 190">
+        <circle id="moonHaloCircle" cx="115" cy="92" r="95" fill="#FFF8E7" opacity="0.14" />
+        <circle cx="115" cy="92" r="38" fill="#2A243D" stroke="#F8E9C8" stroke-width="1.5" opacity="0.85" />
+        <path id="moonLitPath" d="" fill="#FFF6D6" />
+        <g id="nightStarsGroup" opacity="0" fill="#FFF8DC">
+          <circle cx="32" cy="40" r="2" /><circle cx="58" cy="145" r="1.8" />
+          <circle cx="185" cy="48" r="2.3" /><circle cx="198" cy="135" r="1.7" />
+          <circle cx="152" cy="24" r="1.6" /><circle cx="24" cy="108" r="1.5" />
         </g>
       </svg>
     </div>
 
-    <!-- 3. SÜZÜLEN YUMUŞAK PASTEL BULUTLAR & UZAK KUŞLAR -->
-    <div class="absolute top-14 left-0 cloud-drift-1 opacity-75">
-      <svg width="165" height="58" viewBox="0 0 165 58">
-        <path d="M25,46 H135 A18,18 0 0,0 133,12 A26,26 0 0,0 84,8 A22,22 0 0,0 44,18 A16,16 0 0,0 25,46 Z" fill="#FFFFFF" opacity="0.82" />
-      </svg>
-    </div>
-    <div class="absolute top-28 left-0 cloud-drift-2 opacity-60">
-      <svg width="135" height="48" viewBox="0 0 135 48">
-        <path d="M20,38 H110 A15,15 0 0,0 108,10 A21,21 0 0,0 67,7 A18,18 0 0,0 35,15 A13,13 0 0,0 20,38 Z" fill="#FFF5F8" opacity="0.8" />
-      </svg>
-    </div>
-    <div class="absolute top-20 left-0 cloud-drift-3 opacity-50 hidden sm:block">
-      <svg width="115" height="40" viewBox="0 0 115 40">
-        <path d="M16,32 H94 A12,12 0 0,0 92,9 A18,18 0 0,0 57,6 A15,15 0 0,0 28,13 A11,11 0 0,0 16,32 Z" fill="#FFFFFF" opacity="0.75" />
+    <!-- 3. Uzaktaki Kuşlar -->
+    <div id="birdsLayer" class="absolute top-20 left-1/3 opacity-45 transition-opacity duration-1000 hidden sm:block">
+      <svg width="160" height="60" viewBox="0 0 160 60" fill="none" stroke="#6E5361" stroke-width="1.6" stroke-linecap="round">
+        <path d="M18,26 Q25,18 32,26 Q39,18 46,26" />
+        <path d="M68,16 Q73,10 78,16 Q83,10 88,16" />
+        <path d="M108,34 Q114,27 120,34 Q126,27 132,34" />
       </svg>
     </div>
 
-    <!-- Uzak Kuş Silüetleri -->
-    <div id="birdsLayer" class="absolute top-24 left-0 bird-flock opacity-45 transition-opacity duration-1000">
-      <svg width="95" height="36" viewBox="0 0 95 36">
-        <path d="M4,14 Q11,6 18,14 Q25,6 32,14" fill="none" stroke="#6E5361" stroke-width="1.8" stroke-linecap="round" />
-        <path d="M42,8 Q48,2 54,8 Q60,2 66,8" fill="none" stroke="#6E5361" stroke-width="1.5" stroke-linecap="round" />
-        <path d="M68,22 Q73,16 78,22 Q83,16 88,22" fill="none" stroke="#6E5361" stroke-width="1.4" stroke-linecap="round" />
-      </svg>
-    </div>
+    <!-- 4. Yumuşak Katmanlı Tepeler & Alt Çimen Şeridi -->
+    <svg class="absolute bottom-0 inset-x-0 w-full h-64 sm:h-80" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path fill="var(--hill-far)" d="M0,190 C280,120 520,240 820,175 C1100,115 1290,185 1440,155 L1440,320 L0,320 Z" />
+      <path fill="var(--hill-back)" d="M0,225 C340,165 620,265 960,205 C1210,160 1350,215 1440,200 L1440,320 L0,320 Z" />
+      <path fill="var(--hill-front)" d="M0,255 C390,225 780,285 1160,242 C1310,226 1390,245 1440,240 L1440,320 L0,320 Z" />
+      <rect x="0" y="286" width="1440" height="34" fill="#B7E4C7" />
+      <path d="M0,286 Q360,278 720,286 T1440,286 L1440,320 L0,320 Z" fill="#95D5B2" opacity="0.75" />
+    </svg>
 
-    <!-- 4. DERİNLİKLİ TEPELER, UZAK SAKURA KORUSU & ÖN ÇİMEN ŞERİDİ -->
-    <div class="absolute bottom-0 inset-x-0 h-52 sm:h-64">
-      <svg viewBox="0 0 1440 260" preserveAspectRatio="none" class="w-full h-full">
-        <!-- En Uzak Sisli Ufuk Tepesi & Silüet Ağaçlar -->
-        <path d="M0,155 Q340,105 680,148 T1440,130 L1440,260 L0,260 Z" style="fill: var(--hill-far); transition: fill 1.5s ease;" opacity="0.75" />
-        <!-- Uzak Tepedeki Sisli Sakura Ağaç Silüetleri -->
-        <g opacity="0.38" fill="#F2AFC1">
-          <ellipse cx="220" cy="128" rx="34" ry="20" />
-          <ellipse cx="245" cy="132" rx="26" ry="16" />
-          <ellipse cx="620" cy="136" rx="38" ry="22" />
-          <ellipse cx="652" cy="140" rx="28" ry="16" />
-          <ellipse cx="1090" cy="126" rx="36" ry="21" />
-          <ellipse cx="1120" cy="131" rx="25" ry="15" />
+    <!-- 5. Sol Sakura Ağacı -->
+    <div class="absolute bottom-4 -left-10 sm:left-0 opacity-90 hidden md:block">
+      <svg width="240" height="270" viewBox="0 0 240 270">
+        <path d="M74,268 Q82,210 88,162 Q64,138 42,126 L46,118 Q68,128 92,148 Q104,112 124,84 L132,88 Q114,116 104,154 Q134,136 168,128 L170,136 Q138,144 106,166 Q104,218 114,268 Z" fill="#6B4832" />
+        <g fill="#FFC2D4" opacity="0.92">
+          <ellipse cx="122" cy="78" rx="46" ry="30" /><ellipse cx="78" cy="108" rx="42" ry="28" />
+          <ellipse cx="164" cy="114" rx="42" ry="27" /><ellipse cx="52" cy="132" rx="30" ry="20" />
+          <ellipse cx="188" cy="136" rx="28" ry="19" />
         </g>
-
-        <!-- Orta Katman Tepe -->
-        <path d="M0,180 Q280,135 580,175 T1140,160 T1440,175 L1440,260 L0,260 Z" style="fill: var(--hill-back); transition: fill 1.5s ease;" />
-
-        <!-- Ön Çimen Şeridi -->
-        <path d="M0,202 Q360,168 720,198 T1440,188 L1440,260 L0,260 Z" style="fill: var(--hill-front); transition: fill 1.5s ease;" />
-
-        <!-- Doğal Çimen Tutamları & Kır Çiçekleri -->
-        <g stroke="#7BA682" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.7">
-          <path d="M240,214 L237,206 M243,214 L245,205" />
-          <path d="M460,218 L457,210 M463,218 L466,211" />
-          <path d="M790,212 L787,204 M793,212 L796,205" />
-          <path d="M1040,216 L1037,208 M1043,216 L1046,209" />
+        <g fill="#FFE5EC">
+          <ellipse cx="118" cy="68" rx="34" ry="22" /><ellipse cx="74" cy="98" rx="28" ry="19" />
+          <ellipse cx="158" cy="104" rx="30" ry="20" />
         </g>
-        <circle cx="290" cy="212" r="3.2" fill="#FFB3C6" />
-        <circle cx="290" cy="212" r="1.3" fill="#FFF3B0" />
-        <circle cx="515" cy="220" r="2.8" fill="#FFFFFF" />
-        <circle cx="515" cy="220" r="1.1" fill="#FFD166" />
-        <circle cx="840" cy="214" r="3.2" fill="#FFB3C6" />
-        <circle cx="840" cy="214" r="1.3" fill="#FFF3B0" />
-        <circle cx="1080" cy="221" r="2.8" fill="#DCD2FF" />
-      </svg>
-    </div>
-
-    <!-- 5. SOL ALT KÖŞE BOTANİK SAKURA AĞACI (Çok Katmanlı Gerçekçi Yaprak & Dal Yapısı) -->
-    <div class="fixed bottom-0 -left-10 sm:left-0 pointer-events-none z-0 opacity-95 hidden sm:block">
-      <svg class="sakura-sway-left w-60 h-72" viewBox="0 0 280 320">
-        <defs>
-          <linearGradient id="barkLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#4A3222" />
-            <stop offset="45%" stop-color="#735038" />
-            <stop offset="85%" stop-color="#593C28" />
-            <stop offset="100%" stop-color="#3E291B" />
-          </linearGradient>
-          <radialGradient id="canopyLeftSoft" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#FFF2F5" />
-            <stop offset="50%" stop-color="#FFC2D1" />
-            <stop offset="100%" stop-color="#F28AA6" />
-          </radialGradient>
-        </defs>
-
-        <!-- Zemin Gölgesi ve Dökülmüş Yaprak Örtüsü -->
-        <ellipse cx="122" cy="314" rx="76" ry="6" fill="#B99EA8" opacity="0.35" />
-        <ellipse cx="122" cy="313" rx="64" ry="4.5" fill="#F6B8C8" opacity="0.65" />
-
-        <!-- Arka Gölgeli Çiçek Kümeleri (Dalların Arkasında Derinlik) -->
-        <g fill="#E57A98" opacity="0.88">
-          <ellipse cx="85" cy="118" rx="46" ry="34" />
-          <ellipse cx="178" cy="132" rx="44" ry="32" />
-          <ellipse cx="132" cy="86" rx="52" ry="38" />
-          <ellipse cx="52" cy="144" rx="34" ry="26" />
-        </g>
-
-        <!-- Budaklı Organik Gövde ve Ana Dallar -->
-        <path d="M108,315 Q116,275 118,235 Q120,195 104,162 Q90,136 62,118 L68,112 Q98,128 116,154 Q134,126 168,108 L173,115 Q142,135 128,168 Q134,208 134,245 Q136,282 146,315 Z"
-              fill="url(#barkLeftGrad)" />
-        <!-- İnce Dal Uzantıları -->
-        <path d="M116,154 Q118,118 130,86 M148,124 Q174,114 198,118 M84,132 Q58,128 38,136"
-              fill="none" stroke="#593C28" stroke-width="5.5" stroke-linecap="round" />
-        <path d="M124,110 Q142,92 156,82 M72,126 Q64,106 54,96"
-              fill="none" stroke="#4A3222" stroke-width="3" stroke-linecap="round" />
-        <!-- Kabuk Dokusu Çizgileri -->
-        <path d="M122,285 Q124,250 120,218 M128,270 Q129,240 125,212"
-              fill="none" stroke="#3E291B" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
-
-        <!-- Orta Katman Çiçek Bulutları -->
-        <g fill="url(#canopyLeftSoft)">
-          <ellipse cx="78" cy="116" rx="42" ry="30" />
-          <ellipse cx="182" cy="128" rx="40" ry="28" />
-          <ellipse cx="132" cy="82" rx="48" ry="34" />
-          <ellipse cx="105" cy="108" rx="36" ry="26" />
-          <ellipse cx="158" cy="106" rx="36" ry="26" />
-          <ellipse cx="48" cy="142" rx="30" ry="22" />
-        </g>
-
-        <!-- Güneş Alan Aydınlık Ön Çiçek Kümeleri -->
-        <g fill="#FFE8EE" opacity="0.92">
-          <ellipse cx="124" cy="70" rx="30" ry="20" />
-          <ellipse cx="72" cy="106" rx="25" ry="17" />
-          <ellipse cx="176" cy="118" rx="24" ry="16" />
-          <ellipse cx="102" cy="96" rx="22" ry="15" />
-        </g>
-
-        <!-- Tekil 5 Yapraklı Sakura Çiçekleri -->
         <g id="leftTreeBlossoms"></g>
       </svg>
     </div>
 
-    <!-- 6. SAĞ ALT KÖŞE ANA BOTANİK SAKURA AĞACI & KELEBEKLER -->
-    <div class="fixed bottom-0 -right-8 sm:right-1 pointer-events-none z-0 opacity-95">
-      <svg class="sakura-sway-right w-72 h-80 sm:w-[390px] sm:h-[420px]" viewBox="0 0 400 420">
-        <defs>
-          <linearGradient id="barkMainGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#422B1D" />
-            <stop offset="38%" stop-color="#78533A" />
-            <stop offset="75%" stop-color="#5E3F2B" />
-            <stop offset="100%" stop-color="#382417" />
-          </linearGradient>
-          <radialGradient id="canopyMainMid" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#FFF2F5" />
-            <stop offset="48%" stop-color="#FFC2D1" />
-            <stop offset="100%" stop-color="#F288A4" />
-          </radialGradient>
-          <radialGradient id="canopyMainLight" cx="35%" cy="30%" r="65%">
-            <stop offset="0%" stop-color="#FFFFFF" />
-            <stop offset="55%" stop-color="#FFE0E8" />
-            <stop offset="100%" stop-color="#FFB3C6" />
-          </radialGradient>
-        </defs>
-
-        <!-- Zemin Gölgesi & Dökülmüş Yaprak Halısı -->
-        <ellipse cx="205" cy="413" rx="135" ry="8" fill="#8C7480" opacity="0.3" />
-        <ellipse cx="205" cy="411" rx="115" ry="6" fill="#F5B2C4" opacity="0.72" />
-
-        <!-- 1. KATMAN: En Arka Koyu Gül Kurusu Çiçek Gölgeleri (Dalların Arkasında) -->
-        <g fill="#DF7290" opacity="0.9">
-          <ellipse cx="98" cy="186" rx="58" ry="40" />
-          <ellipse cx="305" cy="188" rx="60" ry="42" />
-          <ellipse cx="204" cy="128" rx="74" ry="50" />
-          <ellipse cx="145" cy="158" rx="56" ry="40" />
-          <ellipse cx="262" cy="156" rx="58" ry="40" />
-          <ellipse cx="64" cy="212" rx="40" ry="28" />
-          <ellipse cx="342" cy="210" rx="40" ry="28" />
+    <!-- 6. Sağ Büyük Sakura Ağacı & Kelebekler -->
+    <div class="absolute bottom-3 -right-12 sm:right-0 opacity-95">
+      <svg width="350" height="390" viewBox="0 0 400 420" class="w-64 sm:w-80 md:w-[350px] h-auto">
+        <path d="M164,414 Q182,380 186,332 Q188,274 182,226 Q142,194 94,178 Q66,170 48,172 L46,162 Q70,158 102,168 Q148,184 180,210 Q174,174 148,144 L156,138 Q182,166 188,216 Q192,175 182,136 L192,134 Q202,172 204,210 Q236,184 282,166 Q312,154 338,154 L340,162 Q314,164 286,176 Q240,196 212,228 Q210,278 214,335 Q218,382 238,414 Z" fill="#5E3F2B" />
+        <path d="M196,182 Q216,144 242,114 M152,188 Q128,158 108,142 M254,182 Q278,152 302,138 M124,178 Q94,186 72,198 M282,174 Q312,182 334,194" fill="none" stroke="#5E3F2B" stroke-width="7.5" stroke-linecap="round" />
+        <g fill="#FFC2D4">
+          <ellipse cx="92" cy="184" rx="52" ry="36" /><ellipse cx="310" cy="186" rx="54" ry="37" />
+          <ellipse cx="202" cy="120" rx="68" ry="46" /><ellipse cx="142" cy="152" rx="52" ry="36" />
+          <ellipse cx="264" cy="150" rx="54" ry="36" /><ellipse cx="58" cy="208" rx="35" ry="24" />
+          <ellipse cx="346" cy="206" rx="35" ry="24" /><ellipse cx="202" cy="166" rx="48" ry="32" />
         </g>
-
-        <!-- 2. KATMAN: Budaklı, Kök Yapılı Gerçekçi Gövde ve Ana Dallar -->
-        <path d="M168,414 Q186,382 190,335 Q194,282 184,238 Q165,208 118,184 Q88,170 64,166 L68,158 Q96,162 128,176 Q168,194 188,216 Q192,175 182,136 L192,134 Q202,172 204,210 Q236,184 282,166 Q312,154 338,154 L340,162 Q314,164 286,176 Q240,196 212,228 Q210,278 214,335 Q218,382 238,414 Z"
-              fill="url(#barkMainGrad)" />
-
-        <!-- İkincil Dallar ve İnce Budaklı Uçlar -->
-        <path d="M196,182 Q216,144 242,114 M152,188 Q128,158 108,142 M254,182 Q278,152 302,138 M124,178 Q94,186 72,198 M282,174 Q312,182 334,194"
-              fill="none" stroke="#5E3F2B" stroke-width="7.5" stroke-linecap="round" />
-        <path d="M242,114 Q256,96 268,86 M186,142 Q174,114 168,94 M108,142 Q94,126 84,118 M302,138 Q318,124 330,118"
-              fill="none" stroke="#422B1D" stroke-width="3.8" stroke-linecap="round" />
-
-        <!-- Gövde Kabuk Dokusu -->
-        <path d="M198,390 Q200,340 196,290 M205,375 Q207,325 203,275 M191,360 Q192,320 189,285"
-              fill="none" stroke="#382417" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
-
-        <!-- 3. KATMAN: Dalların Üzerine Oturan Orta Sakura Bulutları -->
-        <g fill="url(#canopyMainMid)">
-          <ellipse cx="92" cy="184" rx="52" ry="36" />
-          <ellipse cx="310" cy="186" rx="54" ry="37" />
-          <ellipse cx="202" cy="120" rx="68" ry="46" />
-          <ellipse cx="142" cy="152" rx="52" ry="36" />
-          <ellipse cx="264" cy="150" rx="54" ry="36" />
-          <ellipse cx="58" cy="208" rx="35" ry="24" />
-          <ellipse cx="346" cy="206" rx="35" ry="24" />
-          <ellipse cx="202" cy="166" rx="48" ry="32" />
-        </g>
-
-        <!-- 4. KATMAN: Güneş Işığı Alan Ön Aydınlık Çiçek Kümeleri -->
-        <g fill="url(#canopyMainLight)" opacity="0.95">
-          <ellipse cx="192" cy="102" rx="46" ry="30" />
-          <ellipse cx="132" cy="138" rx="36" ry="24" />
-          <ellipse cx="256" cy="136" rx="38" ry="25" />
-          <ellipse cx="84" cy="172" rx="34" ry="23" />
-          <ellipse cx="304" cy="174" rx="34" ry="23" />
-          <ellipse cx="174" cy="146" rx="32" ry="21" />
+        <g fill="#FFE5EC" opacity="0.95">
+          <ellipse cx="192" cy="102" rx="46" ry="30" /><ellipse cx="132" cy="138" rx="36" ry="24" />
+          <ellipse cx="256" cy="136" rx="38" ry="25" /><ellipse cx="84" cy="172" rx="34" ry="23" />
+          <ellipse cx="304" cy="174" rx="34" ry="23" /><ellipse cx="174" cy="146" rx="32" ry="21" />
           <ellipse cx="228" cy="144" rx="32" ry="21" />
         </g>
-
-        <!-- 5. KATMAN: Tekil 5 Yapraklı Sakura Çiçekleri & Tomurcuklar -->
         <g id="rightTreeBlossoms"></g>
-
-        <!-- Uçuşan Minik Kelebekler -->
         <g class="butterfly-fly-1" transform="translate(68, 115)">
           <ellipse cx="-4.5" cy="0" rx="5.5" ry="3.8" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(-25 -4.5 0)" />
           <ellipse cx="4.5" cy="0" rx="5.5" ry="3.8" fill="#FFF3B0" stroke="#6E5361" stroke-width="0.8" transform="rotate(25 4.5 0)" />
@@ -644,11 +265,10 @@
       </svg>
     </div>
 
-    <!-- 7. ALT ZEMİNDE TİLKİ & ZIPLAR TAVŞANLAR -->
+    <!-- 7. Alt Zeminde Tilki & Zıplayan Tavşanlar -->
     <div class="fixed bottom-1 inset-x-0 pointer-events-none z-0 flex justify-around items-end px-6 sm:px-20">
-      <!-- Zıplayan Tavşan 1 -->
       <div class="bunny-hop-1 mb-1">
-        <svg width="44" height="46" viewBox="0 0 46 48">
+        <svg width="42" height="44" viewBox="0 0 46 48">
           <ellipse cx="24" cy="12" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(-8 24 12)" />
           <ellipse cx="24" cy="12" rx="1.6" ry="6.5" fill="#FFB3C6" transform="rotate(-8 24 12)" />
           <ellipse cx="30" cy="13" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(10 30 13)" />
@@ -664,48 +284,21 @@
         </svg>
       </div>
 
-      <!-- ZEMİNDE OTURAN KIZIL TİLKİ İLLÜSTRASYONU -->
       <div class="mb-0.5 opacity-95">
-        <svg width="86" height="72" viewBox="0 0 92 76">
-          <!-- Zemin Gölgesi -->
+        <svg width="80" height="66" viewBox="0 0 92 76">
           <ellipse cx="46" cy="70" rx="28" ry="4" fill="#5D4351" opacity="0.22" />
-
-          <!-- Kabarık Beyaz Uçlu Kuyruk -->
           <g class="fox-tail">
-            <path d="M44,60 Q16,64 12,46 Q10,32 26,34 Q38,36 46,52 Z"
-                  fill="#E0732D" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
-            <!-- Kuyruk Beyaz Ucu -->
-            <path d="M12,46 Q10,33 23,34 Q21,43 16,49 Z"
-                  fill="#FFF9F2" />
+            <path d="M44,60 Q16,64 12,46 Q10,32 26,34 Q38,36 46,52 Z" fill="#E0732D" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+            <path d="M12,46 Q10,33 23,34 Q21,43 16,49 Z" fill="#FFF9F2" />
           </g>
-
-          <!-- Gövde -->
-          <path d="M40,68 L44,38 Q54,34 62,40 L65,68 Z"
-                fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
-          <!-- Göğüs Beyaz Kürkü -->
+          <path d="M40,68 L44,38 Q54,34 62,40 L65,68 Z" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
           <path d="M51,38 Q56,48 55,62 Q61,52 61,39 Z" fill="#FFF9F2" />
-
-          <!-- Ön Bacaklar & Koyu Patiler -->
-          <path d="M51,48 L50,68 M58,48 L59,68" stroke="#5D4351" stroke-width="1.3" stroke-linecap="round" />
           <rect x="47.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
           <rect x="56.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
-
-          <!-- Kulaklar -->
-          <g class="fox-ear">
-            <polygon points="46,24 44,9 54,18" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
-            <polygon points="45,14 44.5,10 49,13" fill="#3D2C35" />
-          </g>
+          <polygon points="46,24 44,9 54,18" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
           <polygon points="57,18 66,9 65,24" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
-          <polygon points="62,13 65.5,10 65,14" fill="#3D2C35" />
-
-          <!-- Tilki Kafası -->
-          <path d="M43,26 Q43,16 55,16 Q67,16 68,26 Q68,35 56,37 Q43,35 43,26 Z"
-                fill="#E87D35" stroke="#5D4351" stroke-width="1.3" />
-          <!-- Yanak & Ağız Beyazlığı -->
-          <path d="M44,28 Q50,27 56,31 Q62,27 67,28 Q66,36 56,37 Q45,36 44,28 Z"
-                fill="#FFF9F2" />
-
-          <!-- Gözler, Yanak Allığı & Burun -->
+          <path d="M43,26 Q43,16 55,16 Q67,16 68,26 Q68,35 56,37 Q43,35 43,26 Z" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" />
+          <path d="M44,28 Q50,27 56,31 Q62,27 67,28 Q66,36 56,37 Q45,36 44,28 Z" fill="#FFF9F2" />
           <path d="M49,25 Q51,23.5 53,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
           <path d="M59,25 Q61,23.5 63,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
           <circle cx="48.5" cy="28" r="2" fill="#FFB3C6" opacity="0.65" />
@@ -714,9 +307,8 @@
         </svg>
       </div>
 
-      <!-- Zıplayan Tavşan 2 -->
       <div class="bunny-hop-2 mb-1 hidden sm:block">
-        <svg width="42" height="44" viewBox="0 0 44 46">
+        <svg width="40" height="42" viewBox="0 0 44 46">
           <ellipse cx="14" cy="12" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(-10 14 12)" />
           <ellipse cx="14" cy="12" rx="1.5" ry="6" fill="#FFB3C6" transform="rotate(-10 14 12)" />
           <ellipse cx="20" cy="11" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(8 20 11)" />
@@ -734,9 +326,10 @@
     </div>
   </div>
 
-  <!-- Kavisli Organik Sakura Yaprak & Işık Tozu Canvas -->
+  <!-- ÇİM ZEMİN ÜZERİNDE OTONOM GEZEN CHIBI KARAKTERLER SAHNESİ -->
+  <div id="grassCharacterStage" class="fixed bottom-1 inset-x-0 h-44 pointer-events-none z-20 overflow-visible"></div>
+
   <canvas id="sakuraCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-  <!-- Yumuşak Konfeti Canvas -->
   <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
   <!-- ==================== 1. GİRİŞ EKRANI ==================== -->
@@ -747,14 +340,10 @@
           🌗 Ay Evresi
         </span>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="cycleSkyMode()" id="loginSkyBtn"
-            class="tactile-btn bg-cream-light px-2.5 py-1 text-[11px] font-bold"
-            title="Gökyüzü Teması">
+          <button type="button" onclick="cycleSkyMode()" id="loginSkyBtn" class="tactile-btn bg-cream-light px-2.5 py-1 text-[11px] font-bold" title="Gökyüzü Teması">
             🌤️ Oto
           </button>
-          <button type="button" onclick="checkCloudHealth()" id="loginStatusBadge"
-            class="tactile-btn bg-amber-100 px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5"
-            title="Bağlantıyı Yeniden Kontrol Et">
+          <button type="button" onclick="checkCloudHealth()" id="loginStatusBadge" class="tactile-btn bg-amber-100 px-2.5 py-1 text-[11px] font-bold flex items-center gap-1.5" title="Bağlantıyı Yeniden Kontrol Et">
             <span id="loginStatusDot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
             <span id="loginStatusText">Kontrol...</span>
           </button>
@@ -762,29 +351,21 @@
       </div>
 
       <div class="text-center mb-7">
-        <div class="w-16 h-16 mx-auto mb-4 bg-sakura-light soft-card-sm flex items-center justify-center text-3xl">
-          🌸
-        </div>
-        <h1 class="font-heading text-xl sm:text-2xl font-black tracking-tight text-ink mb-1.5">
-          Sakura Workshop Studio
-        </h1>
-        <p class="text-xs sm:text-sm font-semibold text-ink/75">
-          İkinize Özel Atölye, VIP Bilet &amp; Anı Portalı
-        </p>
+        <div class="w-16 h-16 mx-auto mb-4 bg-sakura-light soft-card-sm flex items-center justify-center text-3xl">🌸</div>
+        <h1 class="font-heading text-xl sm:text-2xl font-black tracking-tight text-ink mb-1.5">Sakura Workshop Studio</h1>
+        <p class="text-xs sm:text-sm font-semibold text-ink/75">İkinize Özel Atölye, VIP Bilet &amp; Anı Portalı</p>
       </div>
 
       <form id="loginForm" class="space-y-5">
         <div>
           <label class="block font-heading text-xs font-extrabold text-ink mb-2">1. Kim Giriş Yapıyor?</label>
           <div class="grid grid-cols-2 gap-3.5">
-            <button type="button" id="roleOrganizerBtn" onclick="selectRole('organizer')"
-              class="tactile-btn bg-sakura p-3.5 text-center">
+            <button type="button" id="roleOrganizerBtn" onclick="selectRole('organizer')" class="tactile-btn bg-sakura p-3.5 text-center">
               <div class="text-xl mb-1">🧑‍🍳</div>
               <div class="font-heading text-xs font-extrabold">Organizatör</div>
               <div class="text-[11px] font-semibold opacity-75">(Ben)</div>
             </button>
-            <button type="button" id="roleGuestBtn" onclick="selectRole('guest')"
-              class="tactile-btn bg-cream-light p-3.5 text-center">
+            <button type="button" id="roleGuestBtn" onclick="selectRole('guest')" class="tactile-btn bg-cream-light p-3.5 text-center">
               <div class="text-xl mb-1">👑</div>
               <div class="font-heading text-xs font-extrabold">Özel Misafir</div>
               <div class="text-[11px] font-semibold opacity-75">(O)</div>
@@ -794,41 +375,35 @@
 
         <div>
           <label class="block font-heading text-xs font-extrabold text-ink mb-1.5">2. Görünen İsminiz</label>
-          <input type="text" id="userNameInput" required placeholder="Örn: Emircan"
-            class="soft-input w-full px-3.5 py-3 text-sm font-bold" />
+          <input type="text" id="userNameInput" required placeholder="Örn: Emircan" class="soft-input w-full px-3.5 py-3 text-sm font-bold" />
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="font-heading text-xs font-extrabold text-ink">3. Ortak Oda Kodu</label>
-            <button type="button" onclick="document.getElementById('roomCodeInput').value='SAKURA2026'"
-              class="text-xs font-bold text-sakura-rose underline">
+            <button type="button" onclick="document.getElementById('roomCodeInput').value='SAKURA2026'" class="text-xs font-bold text-sakura-rose underline">
               Varsayılan: SAKURA2026
             </button>
           </div>
-          <input type="text" id="roomCodeInput" required value="SAKURA2026"
-            class="soft-input w-full px-3.5 py-2.5 font-heading text-lg font-extrabold tracking-widest uppercase" />
+          <input type="text" id="roomCodeInput" required value="SAKURA2026" class="soft-input w-full px-3.5 py-2.5 font-heading text-lg font-extrabold tracking-widest uppercase" />
           <p class="text-[11px] text-ink/70 mt-1.5 font-medium">
-            * Mevcut oda kodunuzu girerek sunucudaki tüm kayıtlarınıza kesintisiz devam edebilirsiniz.
+            * İlk girişte tek seferlik karakterinizi tasarlayacak, sonrasında dilediğiniz an düzenleyebileceksiniz.
           </p>
         </div>
 
-        <button type="submit"
-          class="tactile-btn w-full bg-mint hover:bg-mint-dark hover:text-white py-3.5 font-heading text-sm font-extrabold tracking-wide mt-2">
-          Atölyeye Giriş Yap →
+        <button type="submit" id="loginSubmitBtn" class="tactile-btn w-full bg-mint hover:bg-mint-dark hover:text-white py-3.5 font-heading text-sm font-extrabold tracking-wide mt-2">
+          Devam Et →
         </button>
       </form>
     </div>
   </div>
 
   <!-- ==================== 2. ANA UYGULAMA EKRANI ==================== -->
-  <div id="mainApp" class="hidden relative z-10 pb-28">
+  <div id="mainApp" class="hidden relative z-10 pb-44">
     <header class="sticky top-0 z-30 bg-cream-light/90 backdrop-blur-md border-b border-line/30 px-4 py-3.5 shadow-sm">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-sakura-light border border-line/35 flex items-center justify-center text-xl shadow-xs">
-            🌸
-          </div>
+          <div class="w-10 h-10 rounded-2xl bg-sakura-light border border-line/35 flex items-center justify-center text-xl shadow-sm">🌸</div>
           <div>
             <div class="font-heading text-base font-black text-ink leading-tight">Sakura Studio</div>
             <div class="text-xs font-bold text-ink/70 flex items-center gap-2 mt-0.5">
@@ -840,41 +415,31 @@
         </div>
 
         <nav class="flex items-center gap-2 flex-wrap">
-          <a href="#workshopsSection" class="tactile-btn bg-sakura-light px-3.5 py-1.5 text-xs font-extrabold">🎨 Atölyeler</a>
-          <a href="#ticketsSection" class="tactile-btn bg-lavender-light px-3.5 py-1.5 text-xs font-extrabold">🎟️ Biletlerim</a>
-          <a href="#passportSection" class="tactile-btn bg-mint-light px-3.5 py-1.5 text-xs font-extrabold">🛂 Pasaport</a>
-          <a href="#memoriesSection" class="tactile-btn bg-cream px-3.5 py-1.5 text-xs font-extrabold">📸 Anılar</a>
+          <a href="#workshopsSection" class="tactile-btn bg-sakura-light px-3 py-1.5 text-xs font-extrabold">🎨 Atölyeler</a>
+          <a href="#ticketsSection" class="tactile-btn bg-lavender-light px-3 py-1.5 text-xs font-extrabold">🎟️ Biletlerim</a>
+          <a href="#passportSection" class="tactile-btn bg-mint-light px-3 py-1.5 text-xs font-extrabold">🛂 Pasaport</a>
+          <a href="#memoriesSection" class="tactile-btn bg-cream px-3 py-1.5 text-xs font-extrabold">📸 Anılar</a>
+          <button type="button" onclick="openCharacterModal(false)" class="tactile-btn bg-amber-100 hover:bg-amber-200 px-3 py-1.5 text-xs font-extrabold">
+            👤 Karakterim
+          </button>
         </nav>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <span id="appMoonBadge" class="hidden xl:inline-flex items-center bg-lavender-light/90 border border-line/35 rounded-xl px-2.5 py-1.5 font-heading text-[11px] font-extrabold text-ink" title="Dünyadaki Güncel Ay Evresi">
+          <span id="appMoonBadge" class="hidden xl:inline-flex items-center bg-lavender-light/90 border border-line/35 rounded-xl px-2.5 py-1.5 font-heading text-[11px] font-extrabold text-ink">
             🌗 Ay Evresi
           </span>
-          <button type="button" onclick="cycleSkyMode()" id="appSkyBtn"
-            class="tactile-btn bg-cream-light px-2.5 py-1.5 text-[11px] font-extrabold"
-            title="Gökyüzü Temasını Değiştir (Otomatik / Gündüz / Geçiş / Gece)">
-            🌤️ Oto
-          </button>
-          <button type="button" onclick="toggleSoundFx()" id="soundToggleBtn"
-            class="tactile-btn bg-cream-light px-2.5 py-1.5 text-[11px] font-extrabold"
-            title="Buton Ses Efektlerini Aç/Kapat">
-            🔊 Ses
-          </button>
-          <button type="button" onclick="loadRoomData()" id="appStatusBadge"
-            class="tactile-btn bg-amber-100 px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5"
-            title="Senkronizasyonu Yenile">
+          <button type="button" onclick="cycleSkyMode()" id="appSkyBtn" class="tactile-btn bg-cream-light px-2.5 py-1.5 text-[11px] font-extrabold">🌤️ Oto</button>
+          <button type="button" onclick="toggleSoundFx()" id="soundToggleBtn" class="tactile-btn bg-cream-light px-2.5 py-1.5 text-[11px] font-extrabold">🔊 Ses</button>
+          <button type="button" onclick="loadRoomData()" id="appStatusBadge" class="tactile-btn bg-amber-100 px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5">
             <span id="appStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
             <span id="appStatusText">Kontrol...</span>
           </button>
-          <button onclick="logout()" class="tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold" title="Çıkış Yap">
-            Çıkış
-          </button>
+          <button onclick="logout()" class="tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold">Çıkış</button>
         </div>
       </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-14">
-
       <!-- Geri Sayım & Müzik Kutusu -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 soft-card bg-sakura-light/95 p-6 flex flex-col justify-between">
@@ -900,32 +465,21 @@
               <div class="font-heading text-[11px] font-extrabold mt-1 text-ink/65">Saniye</div>
             </div>
           </div>
-          <p id="countdownSubtext" class="text-xs font-semibold text-ink/75 mt-3">
-            Aktif bir VIP bilet kestiğinizde etkinlik saatine kalan süre otomatik burada başlar.
-          </p>
+          <p id="countdownSubtext" class="text-xs font-semibold text-ink/75 mt-3">Aktif bir VIP bilet kestiğinizde etkinlik saatine kalan süre otomatik burada başlar.</p>
         </div>
 
         <div class="lg:col-span-5 soft-card bg-lavender-light/95 p-6 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
             <span class="bg-white border border-line/30 rounded-xl px-3 py-1 font-heading text-xs font-extrabold">🎵 Atölye Müzik Kutusu</span>
-            <button onclick="toggleMusicBox()" id="musicToggleBtn" class="tactile-btn bg-mint px-3.5 py-1.5 text-xs font-extrabold">
-              ▶ Çal
-            </button>
+            <button onclick="toggleMusicBox()" id="musicToggleBtn" class="tactile-btn bg-mint px-3.5 py-1.5 text-xs font-extrabold">▶ Çal</button>
           </div>
-          <p id="currentSongLabel" class="text-xs sm:text-sm font-bold text-ink truncate my-1.5">
-            Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)
-          </p>
+          <p id="currentSongLabel" class="text-xs sm:text-sm font-bold text-ink truncate my-1.5">Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)</p>
           <div class="flex gap-2.5 mt-2">
-            <input type="text" id="customSongInput" placeholder="Şarkı adı veya Spotify/YouTube linki..."
-              class="soft-input flex-1 px-3.5 py-2 text-xs font-semibold" />
-            <button onclick="saveCustomSong()" class="tactile-btn bg-sakura px-4 py-2 text-xs font-extrabold">
-              Kaydet
-            </button>
+            <input type="text" id="customSongInput" placeholder="Şarkı adı veya Spotify/YouTube linki..." class="soft-input flex-1 px-3.5 py-2 text-xs font-semibold" />
+            <button onclick="saveCustomSong()" class="tactile-btn bg-sakura px-4 py-2 text-xs font-extrabold">Kaydet</button>
           </div>
           <div id="customSongLinkArea" class="mt-2.5 hidden">
-            <a id="customSongAnchor" href="#" target="_blank" class="text-xs font-bold text-sakura-rose underline">
-              🔗 Kayıtlı Şarkı Bağlantısını Aç →
-            </a>
+            <a id="customSongAnchor" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-sakura-rose underline">🔗 Kayıtlı Şarkı Bağlantısını Aç →</a>
           </div>
         </div>
       </section>
@@ -935,15 +489,10 @@
         <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-heading text-lg sm:text-xl font-black text-ink">🎨 Workshop &amp; Etkinlik Kataloğu</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
-              İkiniz de yeni atölye planlayabilir, düzenleyebilir ve VIP bilet kesebilirsiniz.
-            </p>
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">İkiniz de yeni atölye planlayabilir, düzenleyebilir ve VIP bilet kesebilirsiniz.</p>
           </div>
-          <button onclick="openWorkshopModal()" class="tactile-btn bg-sakura hover:bg-sakura-dark hover:text-white px-4 py-3 text-xs sm:text-sm font-extrabold">
-            + Yeni Workshop Oluştur
-          </button>
+          <button onclick="openWorkshopModal()" class="tactile-btn bg-sakura hover:bg-sakura-dark hover:text-white px-4 py-3 text-xs sm:text-sm font-extrabold">+ Yeni Workshop Oluştur</button>
         </div>
-
         <div id="workshopsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </section>
 
@@ -952,12 +501,9 @@
         <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-heading text-lg sm:text-xl font-black text-ink">🎟️ VIP Biletlerim &amp; Rezervasyonlar</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
-              Koçana tıklayarak biletinizi onaylayın, QR kodu okutun veya PDF olarak indirin.
-            </p>
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">Koçana tıklayarak biletinizi onaylayın, QR kodu okutun veya PDF olarak indirin.</p>
           </div>
         </div>
-
         <div id="ticketsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
       </section>
 
@@ -966,15 +512,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-line/35 pb-4">
           <div>
             <h2 class="font-heading text-lg sm:text-xl font-black text-ink">🛂 Dijital Atölye Pasaportu</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
-              Check-In yapılan her workshop sonrasında pasaportunuza özel bir rozet damgalanır.
-            </p>
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">Check-In yapılan her workshop sonrasında pasaportunuza özel bir rozet damgalanır.</p>
           </div>
-          <span id="stampCountBadge" class="bg-mint-light border border-line/40 rounded-xl px-3.5 py-1.5 font-heading text-xs font-extrabold">
-            0 Damga Toplandı
-          </span>
+          <span id="stampCountBadge" class="bg-mint-light border border-line/40 rounded-xl px-3.5 py-1.5 font-heading text-xs font-extrabold">0 Damga Toplandı</span>
         </div>
-
         <div id="passportGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4"></div>
       </section>
 
@@ -983,37 +524,128 @@
         <div class="soft-card p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="font-heading text-lg sm:text-xl font-black text-ink">📸 Etkinlik Anı Defteri</h2>
-            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">
-              Workshop sonrası fotoğraflarınızı ve notlarınızı yükleyip PDF anı kartı oluşturun.
-            </p>
+            <p class="text-xs sm:text-sm font-semibold text-ink/75 mt-1">Workshop sonrası fotoğraflarınızı ve notlarınızı yükleyip PDF anı kartı oluşturun.</p>
           </div>
-          <button onclick="openMemoryModal()" class="tactile-btn bg-lavender px-4 py-3 text-xs sm:text-sm font-extrabold">
-            + Yeni Anı Ekle
-          </button>
+          <button onclick="openMemoryModal()" class="tactile-btn bg-lavender px-4 py-3 text-xs sm:text-sm font-extrabold">+ Yeni Anı Ekle</button>
         </div>
-
         <div id="memoriesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
       </section>
-
     </main>
   </div>
 
+  <!-- ==================== MODAL: KARAKTER OLUŞTURMA & DÜZENLEME STÜDYOSU ==================== -->
+  <div id="characterModal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="soft-card max-w-4xl w-full p-5 sm:p-7 my-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
+        <div>
+          <h3 id="charModalTitle" class="font-heading text-base sm:text-lg font-black text-ink">✨ Chibi Karakter Stüdyosu</h3>
+          <p class="text-xs font-semibold text-ink/70 mt-0.5">Çimlerin üzerinde gezecek karakterini tasarla; istediğin zaman yeniden düzenleyebilirsin.</p>
+        </div>
+        <button type="button" id="closeCharModalBtn" onclick="closeModal('characterModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-gradient-to-b from-sky-100 via-sakura-light to-mint-light border border-line/35 rounded-2xl p-5 flex flex-col items-center justify-between relative overflow-hidden">
+          <div class="w-full flex items-center justify-between text-[11px] font-heading font-extrabold text-ink/70 mb-2">
+            <span>Canlı Önizleme</span>
+            <button type="button" onclick="randomizeCharacter()" class="tactile-btn bg-white px-2.5 py-1 text-[11px] font-extrabold">🎲 Rastgele</button>
+          </div>
+          <div id="charPreviewContainer" class="my-3 flex items-center justify-center min-h-[210px]"></div>
+          <div class="w-full text-center mt-2">
+            <span id="charPreviewNameTag" class="inline-block bg-white/95 border border-line/40 rounded-full px-4 py-1 font-heading text-xs font-extrabold text-ink shadow-sm">Karakterim</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div>
+            <label class="block font-heading text-xs font-extrabold text-ink mb-1.5">Cinsiyet &amp; Giyim Kataloğu</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="genderFemaleBtn" onclick="setCharGender('female')" class="tactile-btn bg-sakura py-2.5 text-xs font-extrabold">👩 Kadın Stili</button>
+              <button type="button" id="genderMaleBtn" onclick="setCharGender('male')" class="tactile-btn bg-cream-light py-2.5 text-xs font-extrabold">👨 Erkek Stili</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-cream/80 border border-line/25 rounded-2xl p-3.5">
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Kafa Yapısı</label>
+              <select id="charHeadShape" onchange="updateCharFromForm()" class="soft-input w-full px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Ten Rengi</label>
+              <div id="skinColorSwatches" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-sakura-light/60 border border-line/25 rounded-2xl p-3.5">
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Saç Modeli (20 Seçenek)</label>
+              <select id="charHairStyle" onchange="updateCharFromForm()" class="soft-input w-full px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Saç Rengi (16 Renk)</label>
+              <div id="hairColorSwatches" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-lavender-light/60 border border-line/25 rounded-2xl p-3.5">
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Göz Yapısı</label>
+              <select id="charEyeStyle" onchange="updateCharFromForm()" class="soft-input w-full px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Göz Rengi (14 Renk)</label>
+              <div id="eyeColorSwatches" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-cream/80 border border-line/25 rounded-2xl p-3.5">
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Ağız Yapısı</label>
+              <select id="charMouthStyle" onchange="updateCharFromForm()" class="soft-input w-full px-3 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">Sakal &amp; Bıyık</label>
+              <select id="charBeardStyle" onchange="updateCharFromForm()" class="soft-input w-full px-3 py-2 text-xs font-bold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-mint-light/60 border border-line/25 rounded-2xl p-3.5">
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">👕 Üst Giyim (15)</label>
+              <select id="charTopSelect" onchange="updateCharFromForm()" class="soft-input w-full px-2.5 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">👖 Alt Giyim (10)</label>
+              <select id="charBottomSelect" onchange="updateCharFromForm()" class="soft-input w-full px-2.5 py-2 text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block font-heading text-xs font-extrabold mb-1">👟 Ayakkabı (8)</label>
+              <select id="charShoeSelect" onchange="updateCharFromForm()" class="soft-input w-full px-2.5 py-2 text-xs font-bold"></select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2.5 pt-2">
+            <button type="button" id="cancelCharBtn" onclick="closeModal('characterModal')" class="tactile-btn bg-gray-100 px-4 py-2.5 text-xs font-extrabold">İptal</button>
+            <button type="button" onclick="saveCharacterProfile()" id="saveCharSubmitBtn" class="tactile-btn bg-mint hover:bg-mint-dark hover:text-white px-6 py-2.5 text-xs sm:text-sm font-extrabold">Kaydet &amp; Sahneye Çıkar ✔</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 1: WORKSHOP OLUŞTUR / DÜZENLE -->
-  <div id="workshopModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4 overflow-y-auto">
+  <div id="workshopModal" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-40 hidden items-center justify-center p-4 overflow-y-auto">
     <div class="soft-card max-w-xl w-full p-6 sm:p-7 my-8 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 id="workshopModalTitle" class="font-heading text-base sm:text-lg font-black">✨ Yeni Workshop Planla</h3>
-        <button onclick="closeModal('workshopModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
+        <button type="button" onclick="closeModal('workshopModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
       </div>
-
       <form id="workshopForm" class="space-y-4">
         <input type="hidden" id="editWorkshopId" />
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Etkinlik Adı *</label>
-            <input type="text" id="wsTitle" required placeholder="Örn: Ev Yapımı Makarna & Tiramisu"
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="text" id="wsTitle" required placeholder="Örn: Ev Yapımı Makarna & Tiramisu" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Kategori &amp; Rozet</label>
@@ -1028,118 +660,87 @@
             </select>
           </div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Tarih &amp; Saat *</label>
-            <input type="datetime-local" id="wsDateTime" required
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="datetime-local" id="wsDateTime" required class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Süre</label>
-            <input type="text" id="wsDuration" value="2 Saat" placeholder="Örn: 2.5 Saat"
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="text" id="wsDuration" value="2 Saat" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Kontenjan (Kişi)</label>
-            <input type="number" id="wsQuota" min="1" max="20" value="2"
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="number" id="wsQuota" min="1" max="20" value="2" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Mekan / Konum</label>
-            <input type="text" id="wsLocation" value="Bizim Ev Atölyesi 🏠"
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="text" id="wsLocation" value="Bizim Ev Atölyesi 🏠" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
           <div>
             <label class="block font-heading text-xs font-extrabold mb-1.5">Kıyafet Kodu (Dress Code)</label>
-            <input type="text" id="wsDressCode" value="Rahat & Şık ✨"
-              class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+            <input type="text" id="wsDressCode" value="Rahat & Şık ✨" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
           </div>
         </div>
-
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Malzemeler &amp; Hazırlık Listesi</label>
-          <input type="text" id="wsMaterials" placeholder="Örn: Tuval, akrilik boya, önlük, sıcak çikolata..."
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+          <input type="text" id="wsMaterials" placeholder="Örn: Tuval, akrilik boya, önlük, sıcak çikolata..." class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
-
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Atölye Detayı &amp; Açıklama</label>
-          <textarea id="wsDescription" rows="2" placeholder="Atölyede neler yapacağımıza dair tatlı bir not..."
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
+          <textarea id="wsDescription" rows="2" placeholder="Atölyede neler yapacağımıza dair tatlı bir not..." class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
-
         <div class="bg-lavender-light/85 soft-card-sm p-3.5 flex items-center justify-between gap-3">
           <div>
             <div class="font-heading text-xs font-extrabold">🎁 Sürpriz Etkinlik Modu</div>
-            <div class="text-[11px] font-semibold text-ink/75 mt-0.5">
-              Aktif edilirse içerik bilet kesilene kadar gizli kutu olarak görünür.
-            </div>
+            <div class="text-[11px] font-semibold text-ink/75 mt-0.5">Aktif edilirse içerik bilet kesilene kadar gizli kutu olarak görünür.</div>
           </div>
           <input type="checkbox" id="wsSurprise" class="w-5 h-5 accent-sakura-rose cursor-pointer" />
         </div>
-
         <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('workshopModal')" class="tactile-btn bg-gray-100 px-4 py-2.5 text-xs font-extrabold">
-            İptal
-          </button>
-          <button type="submit" class="tactile-btn bg-mint px-5 py-2.5 text-xs font-extrabold">
-            Kaydet &amp; Yayınla ✔
-          </button>
+          <button type="button" onclick="closeModal('workshopModal')" class="tactile-btn bg-gray-100 px-4 py-2.5 text-xs font-extrabold">İptal</button>
+          <button type="submit" class="tactile-btn bg-mint px-5 py-2.5 text-xs font-extrabold">Kaydet &amp; Yayınla ✔</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL 2: BİLET KES -->
-  <div id="bookModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+  <div id="bookModal" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
     <div class="soft-card max-w-md w-full p-6 sm:p-7">
       <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 class="font-heading text-base sm:text-lg font-black">🎟️ VIP Bilet Kes</h3>
-        <button onclick="closeModal('bookModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
+        <button type="button" onclick="closeModal('bookModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
       </div>
-
       <form id="bookForm" class="space-y-4">
         <input type="hidden" id="bookWorkshopId" />
         <div class="bg-sakura-light soft-card-sm p-3.5">
           <div id="bookWsName" class="font-heading font-extrabold text-sm text-ink">Workshop Adı</div>
           <div id="bookWsDate" class="text-xs font-semibold text-ink/75 mt-1">Tarih</div>
         </div>
-
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Katılımcı Sayısı (Kişi)</label>
-          <input type="number" id="bookSeats" min="1" max="10" value="2" required
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+          <input type="number" id="bookSeats" min="1" max="10" value="2" required class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
-
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Özel İstek / Yiyecek-İçecek / Notunuz</label>
-          <textarea id="bookNote" rows="3" placeholder="Örn: Yanında çilekli milkshake olsun, lo-fi müzik çalsın..."
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
+          <textarea id="bookNote" rows="3" placeholder="Örn: Yanında çilekli milkshake olsun, lo-fi müzik çalsın..." class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
-
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">QR Kod Okutulunca Görünecek Gizli Mesaj</label>
-          <input type="text" id="bookSecretMsg" value="Seninle her anım en güzel sanat eseri! 🌸"
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+          <input type="text" id="bookSecretMsg" value="Seninle her anım en güzel sanat eseri! 🌸" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
-
-        <button type="submit" class="tactile-btn w-full bg-sakura hover:bg-sakura-dark hover:text-white py-3.5 text-xs sm:text-sm font-extrabold">
-          Ücretsiz VIP Bileti Oluştur 🎉
-        </button>
+        <button type="submit" class="tactile-btn w-full bg-sakura hover:bg-sakura-dark hover:text-white py-3.5 text-xs sm:text-sm font-extrabold">Ücretsiz VIP Bileti Oluştur 🎉</button>
       </form>
     </div>
   </div>
 
   <!-- MODAL 3: QR DOĞRULAMA -->
-  <div id="qrDetailModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <div id="qrDetailModal" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="soft-card max-w-sm w-full p-6 sm:p-7 text-center space-y-4">
-      <div class="inline-block bg-mint-light border border-line/40 rounded-xl px-3.5 py-1 font-heading text-xs font-extrabold">
-        ✅ QR Bilet Doğrulandı
-      </div>
+      <div class="inline-block bg-mint-light border border-line/40 rounded-xl px-3.5 py-1 font-heading text-xs font-extrabold">✅ QR Bilet Doğrulandı</div>
       <h3 id="qrModalTitle" class="font-heading text-base font-black leading-snug text-ink">Etkinlik</h3>
       <div class="bg-sakura-light soft-card-sm p-4 space-y-2.5 text-xs">
         <div id="qrModalCode" class="font-heading text-sm font-black tracking-wider text-sakura-rose">VIP-XXXX</div>
@@ -1147,39 +748,31 @@
         <hr class="border-dashed border-line/40" />
         <p id="qrModalSecret" class="font-bold text-sm text-ink italic">"Özel Mesaj"</p>
       </div>
-      <button onclick="closeModal('qrDetailModal')" class="tactile-btn w-full bg-lavender py-3 text-xs font-extrabold">
-        Kapat
-      </button>
+      <button type="button" onclick="closeModal('qrDetailModal')" class="tactile-btn w-full bg-lavender py-3 text-xs font-extrabold">Kapat</button>
     </div>
   </div>
 
   <!-- MODAL 4: ANI EKLEME -->
-  <div id="memoryModal" class="fixed inset-0 bg-ink/45 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+  <div id="memoryModal" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-40 hidden items-center justify-center p-4">
     <div class="soft-card max-w-md w-full p-6 sm:p-7">
       <div class="flex items-center justify-between border-b border-line/30 pb-3.5 mb-5">
         <h3 class="font-heading text-base sm:text-lg font-black">📸 Anı Defterine Ekle</h3>
-        <button onclick="closeModal('memoryModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
+        <button type="button" onclick="closeModal('memoryModal')" class="tactile-btn bg-rose-100 px-3 py-1 text-xs font-extrabold">✕</button>
       </div>
-
       <form id="memoryForm" class="space-y-4">
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Anı Başlığı *</label>
-          <input type="text" id="memTitle" required placeholder="Örn: İlk Seramik Denememiz"
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
+          <input type="text" id="memTitle" required placeholder="Örn: İlk Seramik Denememiz" class="soft-input w-full px-3.5 py-2.5 text-xs font-bold" />
         </div>
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Fotoğraf Seç (Cihazdan)</label>
-          <input type="file" id="memPhotoInput" accept="image/*"
-            class="soft-input w-full px-3 py-2 text-xs font-bold" />
+          <input type="file" id="memPhotoInput" accept="image/*" class="soft-input w-full px-3 py-2 text-xs font-bold" />
         </div>
         <div>
           <label class="block font-heading text-xs font-extrabold mb-1.5">Günün Notu *</label>
-          <textarea id="memNote" rows="3" required placeholder="Bugün birlikte çok eğlendik..."
-            class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
+          <textarea id="memNote" rows="3" required placeholder="Bugün birlikte çok eğlendik..." class="soft-input w-full px-3.5 py-2.5 text-xs font-bold"></textarea>
         </div>
-        <button type="submit" class="tactile-btn w-full bg-mint py-3 text-xs font-extrabold">
-          Anıyı Kaydet 🌸
-        </button>
+        <button type="submit" class="tactile-btn w-full bg-mint py-3 text-xs font-extrabold">Anıyı Kaydet 🌸</button>
       </form>
     </div>
   </div>
@@ -1187,20 +780,13 @@
   <script>
     const FIREBASE_DB_URL = "https://sakura2026-b0880-default-rtdb.europe-west1.firebasedatabase.app";
 
-    let currentUser = {
-      role: 'organizer',
-      name: '',
-      room: 'SAKURA2026'
-    };
-
+    let currentUser = { role: 'organizer', name: '', room: 'SAKURA2026' };
     let roomState = {
       workshops: [],
       tickets: [],
       memories: [],
-      song: {
-        title: 'Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)',
-        url: ''
-      },
+      characters: {},
+      song: { title: 'Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)', url: '' },
       updatedAt: 0
     };
 
@@ -1208,88 +794,803 @@
     let countdownInterval = null;
     let soundFxEnabled = localStorage.getItem('sakura_sfx_enabled') !== 'false';
     let sfxCtx = null;
+    let lastCelebratedCountdownId = null;
 
-    // ==================== GERÇEK ZAMANLI AY EVRESİ HESABI (ASTRONOMİK SİNODİK DÖNGÜ) ====================
+    // ==================== KARAKTER ÖZELLEŞTİRME VERİ TABANI ====================
+    const SKIN_TONES = [
+      { id: 'porcelain', name: 'Porselen', hex: '#FFE7D9' },
+      { id: 'ivory', name: 'Fildişi', hex: '#FCD6C1' },
+      { id: 'warm_peach', name: 'Şeftali', hex: '#F6C1A3' },
+      { id: 'honey', name: 'Bal', hex: '#E5A882' },
+      { id: 'olive', name: 'Buğday', hex: '#D4956E' },
+      { id: 'caramel', name: 'Karamel', hex: '#B97852' },
+      { id: 'mocha', name: 'Moka', hex: '#8F5638' },
+      { id: 'espresso', name: 'Espresso', hex: '#633924' }
+    ];
+
+    const HEAD_SHAPES = [
+      { id: 'round', name: 'Yuvarlak Tatlı' },
+      { id: 'oval', name: 'Yumuşak Oval' },
+      { id: 'heart', name: 'Kalp Yüz' },
+      { id: 'square', name: 'Belirgin Çene' },
+      { id: 'chubby', name: 'Dolgun Yanaklı' },
+      { id: 'slim', name: 'İnce Minyon' }
+    ];
+
+    const HAIR_STYLES = [
+      { id: 0, name: '01. Küt Kesim (Bob)' },
+      { id: 1, name: '02. Uzun Dalgalı' },
+      { id: 2, name: '03. Yüksek At Kuyruğu' },
+      { id: 3, name: '04. İkili Topuz (Space Buns)' },
+      { id: 4, name: '05. Kısa Pixie' },
+      { id: 5, name: '06. Yan Örgü' },
+      { id: 6, name: '07. Perçemli Uzun Düz' },
+      { id: 7, name: '08. Kabarık Kıvırcık' },
+      { id: 8, name: '09. Yandan Ayrık Kısa' },
+      { id: 9, name: '10. Dağınık Dalgalı' },
+      { id: 10, name: '11. Yarım Toplu Kurdeleli' },
+      { id: 11, name: '12. İki Yandan Örgü' },
+      { id: 12, name: '13. Tek Dağınık Topuz' },
+      { id: 13, name: '14. Çok Kısa (Buzz Cut)' },
+      { id: 14, name: '15. Katlı Omuz Hizası' },
+      { id: 15, name: '16. Arkaya Taralı Klasik' },
+      { id: 16, name: '17. Kısa Kıvırcık Perçem' },
+      { id: 17, name: '18. Uzun At Kuyruğu + Perçem' },
+      { id: 18, name: '19. Orta Boy Dalgalı' },
+      { id: 19, name: '20. Pastel Bereli Kesim' }
+    ];
+
+    const HAIR_COLORS = [
+      { id: 'black', name: 'Gece Siyahı', hex: '#262128' },
+      { id: 'dark_brown', name: 'Koyu Kahve', hex: '#4A3224' },
+      { id: 'chestnut', name: 'Kestane', hex: '#6E422C' },
+      { id: 'auburn', name: 'Kızıl Kahve', hex: '#8F3E2B' },
+      { id: 'copper', name: 'Bakır Kızıl', hex: '#C85A32' },
+      { id: 'caramel', name: 'Karamel', hex: '#B87B4B' },
+      { id: 'honey_blonde', name: 'Bal Sarısı', hex: '#D9A75A' },
+      { id: 'blonde', name: 'Altın Sarısı', hex: '#F2CE74' },
+      { id: 'platinum', name: 'Platin Sarı', hex: '#F7EBC8' },
+      { id: 'sakura_pink', name: 'Sakura Pembe', hex: '#F48FB1' },
+      { id: 'rose_gold', name: 'Gül Kurusu', hex: '#D46A84' },
+      { id: 'lavender', name: 'Lavanta Mor', hex: '#A48AD4' },
+      { id: 'midnight_blue', name: 'Gece Mavisi', hex: '#39558A' },
+      { id: 'mint_teal', name: 'Su Yeşili', hex: '#4BA392' },
+      { id: 'silver', name: 'Gümüş Gri', hex: '#A8B0BC' },
+      { id: 'burgundy', name: 'Bordo', hex: '#78283C' }
+    ];
+
+    const EYE_STYLES = [
+      { id: 0, name: 'Büyük Işıltılı Chibi' },
+      { id: 1, name: 'Badem Göz' },
+      { id: 2, name: 'Yumuşak Kedi Gözü' },
+      { id: 3, name: 'Neşeli Kavisli' },
+      { id: 4, name: 'Uzun Kirpikli' },
+      { id: 5, name: 'Sakin / Huzurlu' },
+      { id: 6, name: 'Yıldızlı Parlak' },
+      { id: 7, name: 'Yuvarlak Masum' }
+    ];
+
+    const EYE_COLORS = [
+      { id: 'dark_brown', name: 'Koyu Kahve', hex: '#3D261C' },
+      { id: 'hazel', name: 'Ela', hex: '#7C6236' },
+      { id: 'amber', name: 'Kehribar', hex: '#B87428' },
+      { id: 'emerald', name: 'Zümrüt Yeşili', hex: '#2E8555' },
+      { id: 'forest', name: 'Orman Yeşili', hex: '#467848' },
+      { id: 'sapphire', name: 'Safir Mavisi', hex: '#2B6CB0' },
+      { id: 'sky_blue', name: 'Gök Mavisi', hex: '#5AA9E6' },
+      { id: 'turquoise', name: 'Turkuaz', hex: '#319795' },
+      { id: 'violet', name: 'Menekşe Moru', hex: '#7B5EA7' },
+      { id: 'rose', name: 'Pembe Kuvars', hex: '#D55D82' },
+      { id: 'charcoal', name: 'Kömür Siyahı', hex: '#1F2024' },
+      { id: 'silver_grey', name: 'Gümüş Gri', hex: '#718096' },
+      { id: 'crimson', name: 'Yakut Kızılı', hex: '#A83244' },
+      { id: 'heterochromia', name: 'Heterokromi (Mavi & Yeşil)', hex: '#2A6BB1', hex2: '#2E8555' }
+    ];
+
+    const MOUTH_STYLES = [
+      { id: 0, name: 'Tatlı Gülümseme' },
+      { id: 1, name: 'Kedi Tebessümü (:3)' },
+      { id: 2, name: 'Neşeli Açık Gülüş' },
+      { id: 3, name: 'Hafif Zarif Gülüş' },
+      { id: 4, name: 'Şaşkın Minik (o)' },
+      { id: 5, name: 'Dudak Büzme / Öpücük' },
+      { id: 6, name: 'Utangaç Tebessüm' },
+      { id: 7, name: 'Havalı Yan Gülüş' }
+    ];
+
+    const BEARD_STYLES = [
+      { id: 0, name: 'Sakalsız' },
+      { id: 1, name: 'Hafif Kirli Sakal' },
+      { id: 2, name: 'Kısa Top Sakal' },
+      { id: 3, name: 'Klasik Tam Sakal' },
+      { id: 4, name: 'İnce Bıyık' },
+      { id: 5, name: 'Bıyık + Kirli Sakal' },
+      { id: 6, name: 'Çene Sakalı' },
+      { id: 7, name: 'Gür Sakal' }
+    ];
+
+    const CLOTHING_CATALOG = {
+      female: {
+        tops: [
+          { id: 'f_top_1', name: 'Sakura Atölye Önlüğü', color: '#FFB3C6', accent: '#FFFDFB', style: 'apron' },
+          { id: 'f_top_2', name: 'Pastel Lavanta Kazak', color: '#DCD2FF', accent: '#B8A8F8', style: 'sweater' },
+          { id: 'f_top_3', name: 'Krem Triko Hırka', color: '#FFF3E6', accent: '#E88D9E', style: 'cardigan' },
+          { id: 'f_top_4', name: 'Nane Yeşili Oversize Hoodie', color: '#BCEAD5', accent: '#7BC4A4', style: 'hoodie' },
+          { id: 'f_top_5', name: 'Denim Kot Ceket', color: '#7FA8D6', accent: '#FFFDFB', style: 'jacket' },
+          { id: 'f_top_6', name: 'Fiyonklu Beyaz Bluz', color: '#FFFFFF', accent: '#FF8FAB', style: 'blouse' },
+          { id: 'f_top_7', name: 'Çizgili Denizci Tişört', color: '#FFFFFF', accent: '#4A6FA5', style: 'striped' },
+          { id: 'f_top_8', name: 'Gül Kurusu Crop Kazak', color: '#F29CB3', accent: '#FFE5EC', style: 'crop' },
+          { id: 'f_top_9', name: 'Karamel Trençkot Üst', color: '#D8A47F', accent: '#8C5A3C', style: 'jacket' },
+          { id: 'f_top_10', name: 'Siyah Şık Blazer', color: '#3A3540', accent: '#FFD6E0', style: 'jacket' },
+          { id: 'f_top_11', name: 'Sarı Papatya Tişört', color: '#FFE699', accent: '#F4A261', style: 'tee' },
+          { id: 'f_top_12', name: 'Gömlek Üstü Süveter', color: '#C5B4E3', accent: '#FFFFFF', style: 'vest' },
+          { id: 'f_top_13', name: 'Bordo Kadife Üst', color: '#9E3B56', accent: '#FFD6E0', style: 'blouse' },
+          { id: 'f_top_14', name: 'Gökyüzü Mavisi Sweatshirt', color: '#BDE0FE', accent: '#72A9E1', style: 'sweater' },
+          { id: 'f_top_15', name: 'Geleneksel Sakura Kimono', color: '#FFCCD5', accent: '#E85D84', style: 'kimono' }
+        ],
+        bottoms: [
+          { id: 'f_bot_1', name: 'Pembe Pileli Etek', color: '#FF9EB5', type: 'skirt' },
+          { id: 'f_bot_2', name: 'Açık Mavi Yüksek Bel Jean', color: '#7FA8D6', type: 'pants' },
+          { id: 'f_bot_3', name: 'Krem Bol Paça Pantolon', color: '#F5E6DA', type: 'wide' },
+          { id: 'f_bot_4', name: 'Kareli Okul Eteği', color: '#9E7BB5', type: 'skirt' },
+          { id: 'f_bot_5', name: 'Siyah Kalem / Mini Etek', color: '#3A3540', type: 'skirt' },
+          { id: 'f_bot_6', name: 'Nane Yeşili Şort Etek', color: '#9ED8BE', type: 'shorts' },
+          { id: 'f_bot_7', name: 'Koyu Lacivert Jean', color: '#3D5275', type: 'pants' },
+          { id: 'f_bot_8', name: 'Uzun Çiçekli Etek', color: '#F7C6D4', type: 'longskirt' },
+          { id: 'f_bot_9', name: 'Gri Rahat Eşofman Altı', color: '#CBD2D9', type: 'wide' },
+          { id: 'f_bot_10', name: 'Kahverengi Kumaş Pantolon', color: '#8C6246', type: 'pants' }
+        ],
+        shoes: [
+          { id: 'f_sho_1', name: 'Beyaz Platform Sneaker', color: '#FFFFFF', sole: '#FFD6E0', type: 'sneaker' },
+          { id: 'f_sho_2', name: 'Pembe Mary Jane Babet', color: '#FF8FAB', sole: '#5D4351', type: 'maryjane' },
+          { id: 'f_sho_3', name: 'Krem Kısa Bot', color: '#E8D5C4', sole: '#6E5361', type: 'boot' },
+          { id: 'f_sho_4', name: 'Siyah Rugan Loafer', color: '#2E2933', sole: '#5D4351', type: 'loafer' },
+          { id: 'f_sho_5', name: 'Lavanta Kanvas Ayakkabı', color: '#B8A8F8', sole: '#FFFFFF', type: 'sneaker' },
+          { id: 'f_sho_6', name: 'Kahverengi Süet Bot', color: '#8C5A3C', sole: '#4A3222', type: 'boot' },
+          { id: 'f_sho_7', name: 'Nane Yeşili Spor Ayakkabı', color: '#88CFAF', sole: '#FFFFFF', type: 'sneaker' },
+          { id: 'f_sho_8', name: 'Kırmızı Kurdeleli Babet', color: '#E05A75', sole: '#3D2C35', type: 'maryjane' }
+        ]
+      },
+      male: {
+        tops: [
+          { id: 'm_top_1', name: 'Şef & Atölye Önlüğü', color: '#BCEAD5', accent: '#FFFDFB', style: 'apron' },
+          { id: 'm_top_2', name: 'Lacivert Bisiklet Yaka Kazak', color: '#3D5A80', accent: '#98C1D9', style: 'sweater' },
+          { id: 'm_top_3', name: 'Antrasit Oversize Hoodie', color: '#4A4E59', accent: '#E0E1DD', style: 'hoodie' },
+          { id: 'm_top_4', name: 'Oduncu Kareli Gömlek', color: '#C85A53', accent: '#3D2C35', style: 'jacket' },
+          { id: 'm_top_5', name: 'Klasik Kot Ceket', color: '#5C85B8', accent: '#F5E6DA', style: 'jacket' },
+          { id: 'm_top_6', name: 'Bej Triko Süveter + Gömlek', color: '#E6CCB2', accent: '#FFFFFF', style: 'vest' },
+          { id: 'm_top_7', name: 'Zeytin Yeşili Bomber Ceket', color: '#6B8E6E', accent: '#F5E6DA', style: 'jacket' },
+          { id: 'm_top_8', name: 'Beyaz Minimal Tişört', color: '#FFFFFF', accent: '#6E5361', style: 'tee' },
+          { id: 'm_top_9', name: 'Çizgili Casual Tişört', color: '#E3F2FD', accent: '#3D5A80', style: 'striped' },
+          { id: 'm_top_10', name: 'Siyah Deri Ceket', color: '#2B2B33', accent: '#8D99AE', style: 'jacket' },
+          { id: 'm_top_11', name: 'Bordo Kolej Ceketi', color: '#8D3B4C', accent: '#FFF3E6', style: 'jacket' },
+          { id: 'm_top_12', name: 'Açık Mavi Oxford Gömlek', color: '#A9D6E5', accent: '#FFFFFF', style: 'blouse' },
+          { id: 'm_top_13', name: 'Hardal Sarısı Sweatshirt', color: '#E9C46A', accent: '#5D4351', style: 'sweater' },
+          { id: 'm_top_14', name: 'Krem Balıkçı Yaka Kazak', color: '#F5EBE0', accent: '#D5BDAF', style: 'sweater' },
+          { id: 'm_top_15', name: 'Koyu Gri Blazer Ceket', color: '#495057', accent: '#DEE2E6', style: 'jacket' }
+        ],
+        bottoms: [
+          { id: 'm_bot_1', name: 'Koyu Mavi Kot Pantolon', color: '#3D5A80', type: 'pants' },
+          { id: 'm_bot_2', name: 'Bej Chino Pantolon', color: '#DDB892', type: 'pants' },
+          { id: 'm_bot_3', name: 'Siyah Slim Pantolon', color: '#2F323A', type: 'pants' },
+          { id: 'm_bot_4', name: 'Haki Kargo Pantolon', color: '#6B7D65', type: 'wide' },
+          { id: 'm_bot_5', name: 'Açık Buz Mavisi Jean', color: '#8AB4D8', type: 'pants' },
+          { id: 'm_bot_6', name: 'Gri Eşofman Altı', color: '#ADB5BD', type: 'wide' },
+          { id: 'm_bot_7', name: 'Lacivert Kumaş Pantolon', color: '#2B3A55', type: 'pants' },
+          { id: 'm_bot_8', name: 'Kahverengi Kadife Pantolon', color: '#7F5539', type: 'pants' },
+          { id: 'm_bot_9', name: 'Kot Şort', color: '#6893C2', type: 'shorts' },
+          { id: 'm_bot_10', name: 'Krem Keten Pantolon', color: '#EDE0D4', type: 'wide' }
+        ],
+        shoes: [
+          { id: 'm_sho_1', name: 'Beyaz Klasik Sneaker', color: '#FFFFFF', sole: '#CED4DA', type: 'sneaker' },
+          { id: 'm_sho_2', name: 'Siyah Yüksek Bilek Sneaker', color: '#2B2D42', sole: '#FFFFFF', type: 'sneaker' },
+          { id: 'm_sho_3', name: 'Taba Chelsea Bot', color: '#B06A3B', sole: '#3D2C35', type: 'boot' },
+          { id: 'm_sho_4', name: 'Lacivert Kanvas Ayakkabı', color: '#3D5A80', sole: '#FFFFFF', type: 'sneaker' },
+          { id: 'm_sho_5', name: 'Koyu Kahve Deri Bot', color: '#58311E', sole: '#2B1910', type: 'boot' },
+          { id: 'm_sho_6', name: 'Gri Koşu Ayakkabısı', color: '#8D99AE', sole: '#EDF2F4', type: 'sneaker' },
+          { id: 'm_sho_7', name: 'Siyah Klasik Loafer', color: '#212529', sole: '#495057', type: 'loafer' },
+          { id: 'm_sho_8', name: 'Zeytin Yeşili Outdoor Bot', color: '#586F55', sole: '#3D2C35', type: 'boot' }
+        ]
+      }
+    };
+
+    const USAGE_TIPS = [
+      "İpucu: Bilet koçanını yırtarak rezervasyonunu onaylayabilirsin! 🎟️",
+      "Yeni bir atölye planlamak için '+ Yeni Workshop' butonunu kullan! 🎨",
+      "Check-In yaptığında dijital pasaportuna yeni bir damga eklenir! 🛂",
+      "Üst menüden '👤 Karakterim' ile kıyafetini istediğin an yenileyebilirsin! 👕",
+      "QR koda tıklayarak biletteki gizli mesajı okuyabilirsin! 💌",
+      "Etkinlik sonrası Anı Defterine fotoğraf yükleyip PDF alabilirsin! 📸",
+      "Müzik kutusuna ikinize özel şarkı bağlantısı kaydedebilirsin! 🎶",
+      "Sürpriz modu açık atölyeler bilet kesilene kadar gizli kalır! 🎁"
+    ];
+
+    let editingCharacterDraft = null;
+    let isInitialCharacterCreation = false;
+
+    function toAsciiSafe(str) {
+      const map = { 'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U' };
+      return String(str || '').replace(/[çÇğĞıİöÖşŞüÜ]/g, m => map[m] || m).replace(/[^\x20-\x7E]/g, '');
+    }
+
+    function normalizeArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (typeof val === 'object') return Object.values(val).filter(Boolean);
+      return [];
+    }
+
+    function sanitizeUserKey(name) {
+      const ascii = toAsciiSafe(name).toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+      return ascii || 'misafir_' + Date.now();
+    }
+
+    function createDefaultCharacter(name, role, gender = 'male') {
+      const cat = CLOTHING_CATALOG[gender];
+      return {
+        id: sanitizeUserKey(name),
+        name,
+        role,
+        gender,
+        headShape: 'oval',
+        skinTone: '#FCD6C1',
+        hairStyle: gender === 'female' ? 1 : 9,
+        hairColor: '#4A3224',
+        eyeStyle: 0,
+        eyeColor: '#3D261C',
+        mouthStyle: 0,
+        beardStyle: 0,
+        topId: cat.tops[0].id,
+        bottomId: cat.bottoms[0].id,
+        shoeId: cat.shoes[0].id,
+        updatedAt: Date.now()
+      };
+    }
+
+    // ==================== CHIBI SVG KARAKTER ÇİZİM MOTORU ====================
+    function buildChibiSVG(charData, width = 92, height = 114) {
+      const c = charData || createDefaultCharacter('Misafir', 'guest', 'female');
+      const gender = c.gender === 'female' ? 'female' : 'male';
+      const catalog = CLOTHING_CATALOG[gender];
+
+      const top = catalog.tops.find(t => t.id === c.topId) || catalog.tops[0];
+      const bot = catalog.bottoms.find(b => b.id === c.bottomId) || catalog.bottoms[0];
+      const shoe = catalog.shoes.find(s => s.id === c.shoeId) || catalog.shoes[0];
+      const eyeColorObj = EYE_COLORS.find(e => e.hex === c.eyeColor) || EYE_COLORS[0];
+      const eyeRightHex = eyeColorObj.hex2 || c.eyeColor || '#3D261C';
+      const eyeLeftHex = c.eyeColor || '#3D261C';
+
+      const skin = c.skinTone || '#FCD6C1';
+      const hair = c.hairColor || '#4A3224';
+      const hs = parseInt(c.hairStyle, 10) || 0;
+      const es = parseInt(c.eyeStyle, 10) || 0;
+      const ms = parseInt(c.mouthStyle, 10) || 0;
+      const bs = parseInt(c.beardStyle, 10) || 0;
+
+      let backHairSVG = '';
+      if (hs === 1 || hs === 6 || hs === 14 || hs === 18) {
+        const lenY = hs === 14 ? 86 : 104;
+        backHairSVG = `<path d="M26,46 Q20,74 24,${lenY} Q36,${lenY + 5} 50,${lenY + 2} Q64,${lenY + 5} 76,${lenY} Q80,74 74,46 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" />`;
+      } else if (hs === 2 || hs === 17) {
+        backHairSVG = `<path d="M58,24 Q82,18 84,48 Q84,68 72,74 Q68,54 62,36 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" /><circle cx="64" cy="25" r="4" fill="#FF8FAB" stroke="#3D2C35" stroke-width="1.2" />`;
+      } else if (hs === 3) {
+        backHairSVG = `<circle cx="27" cy="24" r="10.5" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" /><circle cx="73" cy="24" r="10.5" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" /><path d="M27,32 Q31,35 34,31" fill="none" stroke="#FF8FAB" stroke-width="2.2" stroke-linecap="round" /><path d="M73,32 Q69,35 66,31" fill="none" stroke="#FF8FAB" stroke-width="2.2" stroke-linecap="round" />`;
+      } else if (hs === 5) {
+        backHairSVG = `<path d="M28,52 Q22,74 26,98 Q32,102 35,95 Q32,74 36,56 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><circle cx="29" cy="96" r="3" fill="#FF8FAB" />`;
+      } else if (hs === 11) {
+        backHairSVG = `<path d="M28,50 Q21,74 25,96 Q31,99 34,93 Q31,74 35,54 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><path d="M72,50 Q79,74 75,96 Q69,99 66,93 Q69,74 65,54 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" />`;
+      } else if (hs === 12) {
+        backHairSVG = `<circle cx="50" cy="14" r="11" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" /><path d="M42,22 Q50,25 58,22" fill="none" stroke="#FFD6E0" stroke-width="2.4" stroke-linecap="round" />`;
+      } else if (hs === 7) {
+        backHairSVG = `<circle cx="30" cy="36" r="13" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><circle cx="70" cy="36" r="13" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><circle cx="26" cy="52" r="11" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><circle cx="74" cy="52" r="11" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" />`;
+      } else if (hs === 0 || hs === 10 || hs === 19) {
+        backHairSVG = `<path d="M26,44 Q23,66 30,74 L70,74 Q77,66 74,44 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" />${hs === 10 ? `<path d="M44,24 L50,28 L56,24 L54,31 L46,31 Z" fill="#FF8FAB" stroke="#3D2C35" stroke-width="1" />` : ''}`;
+      } else if (hs === 4) {
+        backHairSVG = `<path d="M27,44 Q25,58 32,63 L68,63 Q75,58 73,44 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" />`;
+      }
+
+      const legsAndShoesSVG = `
+        <rect x="39" y="96" width="8" height="16" rx="3" fill="${skin}" stroke="#3D2C35" stroke-width="1.5" />
+        <rect x="53" y="96" width="8" height="16" rx="3" fill="${skin}" stroke="#3D2C35" stroke-width="1.5" />
+        <g>
+          <path d="M36,110 Q36,105 43,105 Q49,105 49,110 L49,116 L35,116 Z" fill="${shoe.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />
+          <rect x="35" y="114" width="14" height="3" rx="1.2" fill="${shoe.sole}" stroke="#3D2C35" stroke-width="1.1" />
+          <path d="M51,110 Q51,105 57,105 Q64,105 64,110 L65,116 L51,116 Z" fill="${shoe.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />
+          <rect x="51" y="114" width="14" height="3" rx="1.2" fill="${shoe.sole}" stroke="#3D2C35" stroke-width="1.1" />
+          ${shoe.type === 'maryjane' ? `<line x1="37" y1="109" x2="48" y2="109" stroke="#3D2C35" stroke-width="1.3" /><line x1="52" y1="109" x2="63" y2="109" stroke="#3D2C35" stroke-width="1.3" />` : ''}
+        </g>
+      `;
+
+      let bottomSVG = '';
+      if (bot.type === 'skirt' || bot.type === 'longskirt') {
+        const skirtH = bot.type === 'longskirt' ? 108 : 101;
+        bottomSVG = `
+          <path d="M36,88 L64,88 L69,${skirtH} Q50,${skirtH + 3} 31,${skirtH} Z" fill="${bot.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />
+          <line x1="44" y1="90" x2="42" y2="${skirtH}" stroke="#3D2C35" stroke-width="1" opacity="0.35" />
+          <line x1="56" y1="90" x2="58" y2="${skirtH}" stroke="#3D2C35" stroke-width="1" opacity="0.35" />
+        `;
+      } else if (bot.type === 'shorts') {
+        bottomSVG = `<path d="M36,88 L64,88 L65,100 L52,100 L50,95 L48,100 L35,100 Z" fill="${bot.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />`;
+      } else {
+        const legW = bot.type === 'wide' ? 11 : 9.5;
+        bottomSVG = `<path d="M36,88 L64,88 L${54 + legW},109 L52,109 L50,96 L48,109 L${46 - legW},109 Z" fill="${bot.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />`;
+      }
+
+      const topSVG = `
+        <path d="M34,72 Q25,80 27,91 Q30,93 33,90 L37,78 Z" fill="${top.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M66,72 Q75,80 73,91 Q70,93 67,90 L63,78 Z" fill="${top.color}" stroke="#3D2C35" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="29" cy="91" r="3" fill="${skin}" stroke="#3D2C35" stroke-width="1.2" />
+        <circle cx="71" cy="91" r="3" fill="${skin}" stroke="#3D2C35" stroke-width="1.2" />
+        <path d="M35,70 Q50,67 65,70 L66,90 Q50,92 34,90 Z" fill="${top.color}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" />
+        ${top.style === 'apron' ? `<path d="M40,73 L60,73 L62,92 L38,92 Z" fill="${top.accent}" stroke="#3D2C35" stroke-width="1.3" /><line x1="42" y1="69" x2="42" y2="73" stroke="#3D2C35" stroke-width="1.5" /><line x1="58" y1="69" x2="58" y2="73" stroke="#3D2C35" stroke-width="1.5" /><circle cx="50" cy="82" r="2.2" fill="#FF8FAB" />` : ''}
+        ${top.style === 'jacket' || top.style === 'cardigan' ? `<line x1="50" y1="70" x2="50" y2="90" stroke="#3D2C35" stroke-width="1.4" /><circle cx="47" cy="76" r="1.2" fill="${top.accent}" /><circle cx="47" cy="83" r="1.2" fill="${top.accent}" />` : ''}
+        ${top.style === 'striped' ? `<line x1="35" y1="76" x2="65" y2="76" stroke="${top.accent}" stroke-width="2.2" /><line x1="35" y1="83" x2="65" y2="83" stroke="${top.accent}" stroke-width="2.2" />` : ''}
+        ${top.style === 'blouse' || top.style === 'vest' ? `<polygon points="44,69 50,75 56,69" fill="${top.accent}" stroke="#3D2C35" stroke-width="1.1" />` : ''}
+        ${top.style === 'hoodie' ? `<path d="M42,70 Q50,76 58,70" fill="none" stroke="#3D2C35" stroke-width="1.4" /><line x1="46" y1="73" x2="46" y2="80" stroke="${top.accent}" stroke-width="1.5" stroke-linecap="round" /><line x1="54" y1="73" x2="54" y2="80" stroke="${top.accent}" stroke-width="1.5" stroke-linecap="round" />` : ''}
+        ${top.style === 'kimono' ? `<path d="M42,69 L54,84 M58,69 L48,80" stroke="${top.accent}" stroke-width="2.2" /><rect x="35" y="83" width="30" height="4.5" fill="${top.accent}" stroke="#3D2C35" stroke-width="1" />` : ''}
+      `;
+
+      let headPath = '';
+      switch (c.headShape) {
+        case 'round': headPath = `M25,42 C25,24 75,24 75,42 C75,58 65,67 50,67 C35,67 25,58 25,42 Z`; break;
+        case 'heart': headPath = `M25,40 C25,23 75,23 75,40 C75,54 61,66 50,68 C39,66 25,54 25,40 Z`; break;
+        case 'square': headPath = `M26,40 C26,24 74,24 74,40 L73,56 C73,63 63,67 50,67 C37,67 27,63 27,56 Z`; break;
+        case 'chubby': headPath = `M24,43 C24,24 76,24 76,43 C77,60 66,67 50,67 C34,67 23,60 24,43 Z`; break;
+        case 'slim': headPath = `M28,41 C28,23 72,23 72,41 C72,58 62,68 50,68 C38,68 28,58 28,41 Z`; break;
+        default: headPath = `M26,41 C26,23 74,23 74,41 C74,58 63,67 50,67 C37,67 26,58 26,41 Z`;
+      }
+
+      let eyesSVG = '';
+      if (es === 3) {
+        eyesSVG = `<path d="M34,47 Q39,41 44,47" fill="none" stroke="#3D2C35" stroke-width="2.3" stroke-linecap="round" /><path d="M56,47 Q61,41 66,47" fill="none" stroke="#3D2C35" stroke-width="2.3" stroke-linecap="round" />`;
+      } else if (es === 5) {
+        eyesSVG = `<path d="M34,46 Q39,49 44,46" fill="none" stroke="#3D2C35" stroke-width="2.1" stroke-linecap="round" /><path d="M56,46 Q61,49 66,46" fill="none" stroke="#3D2C35" stroke-width="2.1" stroke-linecap="round" />`;
+      } else {
+        const ry = es === 1 ? 3.6 : (es === 7 ? 5.2 : 4.8);
+        const rx = es === 1 ? 4.4 : 4.0;
+        eyesSVG = `
+          <ellipse cx="39" cy="46" rx="${rx}" ry="${ry}" fill="${eyeLeftHex}" stroke="#3D2C35" stroke-width="1.3" />
+          <circle cx="37.6" cy="44.3" r="1.5" fill="#FFFFFF" />
+          ${es === 6 ? `<circle cx="40.5" cy="47.5" r="0.9" fill="#FFF3B0" />` : ''}
+          ${(es === 4 || gender === 'female') ? `<path d="M34,43 L32,41 M36,41.5 L35,39.5" stroke="#3D2C35" stroke-width="1.2" stroke-linecap="round" />` : ''}
+          <ellipse cx="61" cy="46" rx="${rx}" ry="${ry}" fill="${eyeRightHex}" stroke="#3D2C35" stroke-width="1.3" />
+          <circle cx="59.6" cy="44.3" r="1.5" fill="#FFFFFF" />
+          ${es === 6 ? `<circle cx="62.5" cy="47.5" r="0.9" fill="#FFF3B0" />` : ''}
+          ${(es === 4 || gender === 'female') ? `<path d="M66,43 L68,41 M64,41.5 L65,39.5" stroke="#3D2C35" stroke-width="1.2" stroke-linecap="round" />` : ''}
+        `;
+      }
+
+      let mouthSVG = '';
+      switch (ms) {
+        case 1: mouthSVG = `<path d="M46,56 Q48,58.5 50,56 Q52,58.5 54,56" fill="none" stroke="#3D2C35" stroke-width="1.6" stroke-linecap="round" />`; break;
+        case 2: mouthSVG = `<path d="M45,55 Q50,62 55,55 Z" fill="#E85D84" stroke="#3D2C35" stroke-width="1.4" stroke-linejoin="round" />`; break;
+        case 3: mouthSVG = `<path d="M47,56.5 Q50,58.5 53,56.5" fill="none" stroke="#3D2C35" stroke-width="1.6" stroke-linecap="round" />`; break;
+        case 4: mouthSVG = `<circle cx="50" cy="57" r="2.3" fill="#E85D84" stroke="#3D2C35" stroke-width="1.3" />`; break;
+        case 5: mouthSVG = `<path d="M48,55.5 Q51,56.5 48,57.5 Q51,58.5 48,59.5" fill="none" stroke="#E85D84" stroke-width="1.7" stroke-linecap="round" />`; break;
+        case 6: mouthSVG = `<path d="M46,56 Q50,59 54,56" fill="none" stroke="#3D2C35" stroke-width="1.6" stroke-linecap="round" /><ellipse cx="34" cy="52" rx="4.2" ry="2.2" fill="#FF8FAB" opacity="0.65" /><ellipse cx="66" cy="52" rx="4.2" ry="2.2" fill="#FF8FAB" opacity="0.65" />`; break;
+        case 7: mouthSVG = `<path d="M46,57 Q51,58 55,55" fill="none" stroke="#3D2C35" stroke-width="1.6" stroke-linecap="round" />`; break;
+        default: mouthSVG = `<path d="M45.5,55.5 Q50,60 54.5,55.5" fill="none" stroke="#3D2C35" stroke-width="1.7" stroke-linecap="round" />`;
+      }
+
+      let beardSVG = '';
+      if (bs === 1) {
+        beardSVG = `<path d="M32,53 Q50,68 68,53 Q66,66 50,67 Q34,66 32,53 Z" fill="${hair}" opacity="0.32" />`;
+      } else if (bs === 2) {
+        beardSVG = `<path d="M43,54 Q50,52 57,54 L56,64 Q50,67 44,64 Z" fill="none" stroke="${hair}" stroke-width="2.4" stroke-linejoin="round" />`;
+      } else if (bs === 3) {
+        beardSVG = `<path d="M30,49 Q33,67 50,68 Q67,67 70,49 Q64,56 50,54 Q36,56 30,49 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.3" />`;
+      } else if (bs === 4) {
+        beardSVG = `<path d="M43,53.5 Q47,51.5 50,53.5 Q53,51.5 57,53.5" fill="none" stroke="${hair}" stroke-width="2.6" stroke-linecap="round" />`;
+      } else if (bs === 5) {
+        beardSVG = `<path d="M32,53 Q50,68 68,53 Q66,66 50,67 Q34,66 32,53 Z" fill="${hair}" opacity="0.3" /><path d="M43,53.5 Q47,51.5 50,53.5 Q53,51.5 57,53.5" fill="none" stroke="${hair}" stroke-width="2.5" stroke-linecap="round" />`;
+      } else if (bs === 6) {
+        beardSVG = `<path d="M45,60 L55,60 L52,67 L48,67 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.1" />`;
+      } else if (bs === 7) {
+        beardSVG = `<path d="M29,48 Q31,71 50,72 Q69,71 71,48 Q64,56 50,54 Q36,56 29,48 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.4" />`;
+      }
+
+      let frontHairSVG = '';
+      if (hs === 13) {
+        frontHairSVG = `<path d="M27,36 Q50,22 73,36 Q66,26 50,26 Q34,26 27,36 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.4" />`;
+      } else if (hs === 15) {
+        frontHairSVG = `<path d="M26,40 Q27,21 50,20 Q73,21 74,40 Q66,28 50,28 Q34,28 26,40 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" />`;
+      } else if (hs === 8) {
+        frontHairSVG = `<path d="M26,42 Q26,21 50,20 Q74,21 74,42 Q64,29 44,35 L38,29 Q32,34 26,42 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" />`;
+      } else if (hs === 9 || hs === 16) {
+        frontHairSVG = `<path d="M25,43 Q24,21 50,20 Q76,21 75,43 L68,35 L62,40 L55,33 L48,40 L41,33 L34,39 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" />`;
+      } else if (hs === 19) {
+        frontHairSVG = `<path d="M26,42 Q27,24 50,23 Q73,24 74,42 L65,35 L50,37 L35,35 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.5" /><path d="M25,31 Q50,14 77,29 Q74,36 50,33 Q28,36 25,31 Z" fill="#FFB3C6" stroke="#3D2C35" stroke-width="1.5" />`;
+      } else {
+        frontHairSVG = `<path d="M25,45 Q24,20 50,20 Q76,20 75,45 Q71,36 66,35 L62,41 L54,34 L48,41 L40,34 L34,40 Q29,36 25,45 Z" fill="${hair}" stroke="#3D2C35" stroke-width="1.6" stroke-linejoin="round" />`;
+      }
+
+      return `
+        <svg width="${width}" height="${height}" viewBox="0 0 100 120" class="overflow-visible select-none">
+          <ellipse cx="50" cy="116" rx="22" ry="3.8" fill="#3D2C35" opacity="0.22" />
+          ${backHairSVG}
+          ${legsAndShoesSVG}
+          ${bottomSVG}
+          ${topSVG}
+          <rect x="46" y="64" width="8" height="7" rx="2" fill="${skin}" stroke="#3D2C35" stroke-width="1.3" />
+          <path d="${headPath}" fill="${skin}" stroke="#3D2C35" stroke-width="1.6" />
+          <ellipse cx="33" cy="51.5" rx="3.5" ry="1.8" fill="#FF8FAB" opacity="0.45" />
+          <ellipse cx="67" cy="51.5" rx="3.5" ry="1.8" fill="#FF8FAB" opacity="0.45" />
+          ${eyesSVG}
+          ${beardSVG}
+          ${mouthSVG}
+          ${frontHairSVG}
+        </svg>
+      `;
+    }
+
+    // ==================== KARAKTER STÜDYOSU UI YÖNETİMİ ====================
+    function initCharacterStudioControls() {
+      document.getElementById('charHeadShape').innerHTML = HEAD_SHAPES.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
+      document.getElementById('charHairStyle').innerHTML = HAIR_STYLES.map(h => `<option value="${h.id}">${h.name}</option>`).join('');
+      document.getElementById('charEyeStyle').innerHTML = EYE_STYLES.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+      document.getElementById('charMouthStyle').innerHTML = MOUTH_STYLES.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+      document.getElementById('charBeardStyle').innerHTML = BEARD_STYLES.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+      renderColorSwatches();
+    }
+
+    function renderColorSwatches() {
+      const selSkin = editingCharacterDraft ? editingCharacterDraft.skinTone : '';
+      const selHair = editingCharacterDraft ? editingCharacterDraft.hairColor : '';
+      const selEye = editingCharacterDraft ? editingCharacterDraft.eyeColor : '';
+
+      document.getElementById('skinColorSwatches').innerHTML = SKIN_TONES.map(s => `
+        <button type="button" onclick="selectCharColor('skinTone', '${s.hex}')" title="${s.name}"
+          class="w-6 h-6 rounded-full border-2 ${selSkin === s.hex ? 'border-ink ring-2 ring-sakura-rose scale-110' : 'border-line/50'} shadow-sm hover:scale-110 transition" style="background-color:${s.hex};"></button>
+      `).join('');
+
+      document.getElementById('hairColorSwatches').innerHTML = HAIR_COLORS.map(h => `
+        <button type="button" onclick="selectCharColor('hairColor', '${h.hex}')" title="${h.name}"
+          class="w-5 h-5 rounded-full border ${selHair === h.hex ? 'border-ink ring-2 ring-sakura-rose scale-115' : 'border-line/50'} shadow-sm hover:scale-110 transition" style="background-color:${h.hex};"></button>
+      `).join('');
+
+      document.getElementById('eyeColorSwatches').innerHTML = EYE_COLORS.map(e => `
+        <button type="button" onclick="selectCharColor('eyeColor', '${e.hex}')" title="${e.name}"
+          class="w-5 h-5 rounded-full border ${selEye === e.hex ? 'border-ink ring-2 ring-sakura-rose scale-115' : 'border-line/50'} shadow-sm hover:scale-110 transition"
+          style="background:${e.hex2 ? `linear-gradient(90deg, ${e.hex} 50%, ${e.hex2} 50%)` : e.hex};"></button>
+      `).join('');
+    }
+
+    function populateGenderClothingSelects(gender) {
+      const cat = CLOTHING_CATALOG[gender] || CLOTHING_CATALOG.female;
+      document.getElementById('charTopSelect').innerHTML = cat.tops.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+      document.getElementById('charBottomSelect').innerHTML = cat.bottoms.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+      document.getElementById('charShoeSelect').innerHTML = cat.shoes.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    }
+
+    function openCharacterModal(isFirstTime = false) {
+      isInitialCharacterCreation = isFirstTime;
+      const userKey = sanitizeUserKey(currentUser.name);
+      const existing = roomState.characters && roomState.characters[userKey];
+
+      editingCharacterDraft = existing
+        ? JSON.parse(JSON.stringify(existing))
+        : createDefaultCharacter(currentUser.name, currentUser.role, currentUser.role === 'organizer' ? 'male' : 'female');
+
+      editingCharacterDraft.name = currentUser.name;
+      editingCharacterDraft.role = currentUser.role;
+
+      document.getElementById('charModalTitle').textContent = isFirstTime
+        ? `✨ Hoş Geldin ${currentUser.name}! Karakterini Oluştur`
+        : `👤 Karakterini Düzenle (${currentUser.name})`;
+
+      document.getElementById('closeCharModalBtn').style.display = isFirstTime ? 'none' : 'inline-block';
+      document.getElementById('cancelCharBtn').style.display = isFirstTime ? 'none' : 'inline-block';
+      document.getElementById('saveCharSubmitBtn').textContent = isFirstTime
+        ? 'Karakteri Oluştur ve Atölyeye Gir →'
+        : 'Anlık Güncelle ✔';
+
+      syncFormWithDraft();
+      renderColorSwatches();
+      renderCharacterPreview();
+
+      const modal = document.getElementById('characterModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function syncFormWithDraft() {
+      const d = editingCharacterDraft;
+      const femBtn = document.getElementById('genderFemaleBtn');
+      const maleBtn = document.getElementById('genderMaleBtn');
+      if (d.gender === 'female') {
+        femBtn.classList.replace('bg-cream-light', 'bg-sakura');
+        maleBtn.classList.replace('bg-sakura', 'bg-cream-light');
+      } else {
+        maleBtn.classList.replace('bg-cream-light', 'bg-sakura');
+        femBtn.classList.replace('bg-sakura', 'bg-cream-light');
+      }
+
+      populateGenderClothingSelects(d.gender);
+      document.getElementById('charHeadShape').value = d.headShape;
+      document.getElementById('charHairStyle').value = String(d.hairStyle);
+      document.getElementById('charEyeStyle').value = String(d.eyeStyle);
+      document.getElementById('charMouthStyle').value = String(d.mouthStyle);
+      document.getElementById('charBeardStyle').value = String(d.beardStyle);
+      document.getElementById('charTopSelect').value = d.topId;
+      document.getElementById('charBottomSelect').value = d.bottomId;
+      document.getElementById('charShoeSelect').value = d.shoeId;
+    }
+
+    function setCharGender(gender) {
+      if (!editingCharacterDraft || editingCharacterDraft.gender === gender) return;
+      editingCharacterDraft.gender = gender;
+      const cat = CLOTHING_CATALOG[gender];
+      editingCharacterDraft.topId = cat.tops[0].id;
+      editingCharacterDraft.bottomId = cat.bottoms[0].id;
+      editingCharacterDraft.shoeId = cat.shoes[0].id;
+      if (gender === 'female') editingCharacterDraft.beardStyle = 0;
+      syncFormWithDraft();
+      renderCharacterPreview();
+    }
+
+    function selectCharColor(field, hex) {
+      if (!editingCharacterDraft) return;
+      editingCharacterDraft[field] = hex;
+      renderColorSwatches();
+      renderCharacterPreview();
+    }
+
+    function updateCharFromForm() {
+      if (!editingCharacterDraft) return;
+      editingCharacterDraft.headShape = document.getElementById('charHeadShape').value;
+      editingCharacterDraft.hairStyle = parseInt(document.getElementById('charHairStyle').value, 10);
+      editingCharacterDraft.eyeStyle = parseInt(document.getElementById('charEyeStyle').value, 10);
+      editingCharacterDraft.mouthStyle = parseInt(document.getElementById('charMouthStyle').value, 10);
+      editingCharacterDraft.beardStyle = parseInt(document.getElementById('charBeardStyle').value, 10);
+      editingCharacterDraft.topId = document.getElementById('charTopSelect').value;
+      editingCharacterDraft.bottomId = document.getElementById('charBottomSelect').value;
+      editingCharacterDraft.shoeId = document.getElementById('charShoeSelect').value;
+      renderCharacterPreview();
+    }
+
+    function randomizeCharacter() {
+      if (!editingCharacterDraft) return;
+      const g = editingCharacterDraft.gender;
+      const cat = CLOTHING_CATALOG[g];
+      editingCharacterDraft.headShape = HEAD_SHAPES[Math.floor(Math.random() * HEAD_SHAPES.length)].id;
+      editingCharacterDraft.skinTone = SKIN_TONES[Math.floor(Math.random() * SKIN_TONES.length)].hex;
+      editingCharacterDraft.hairStyle = Math.floor(Math.random() * HAIR_STYLES.length);
+      editingCharacterDraft.hairColor = HAIR_COLORS[Math.floor(Math.random() * HAIR_COLORS.length)].hex;
+      editingCharacterDraft.eyeStyle = Math.floor(Math.random() * EYE_STYLES.length);
+      editingCharacterDraft.eyeColor = EYE_COLORS[Math.floor(Math.random() * EYE_COLORS.length)].hex;
+      editingCharacterDraft.mouthStyle = Math.floor(Math.random() * MOUTH_STYLES.length);
+      editingCharacterDraft.beardStyle = g === 'male' ? Math.floor(Math.random() * BEARD_STYLES.length) : 0;
+      editingCharacterDraft.topId = cat.tops[Math.floor(Math.random() * cat.tops.length)].id;
+      editingCharacterDraft.bottomId = cat.bottoms[Math.floor(Math.random() * cat.bottoms.length)].id;
+      editingCharacterDraft.shoeId = cat.shoes[Math.floor(Math.random() * cat.shoes.length)].id;
+      syncFormWithDraft();
+      renderColorSwatches();
+      renderCharacterPreview();
+    }
+
+    function renderCharacterPreview() {
+      if (!editingCharacterDraft) return;
+      document.getElementById('charPreviewContainer').innerHTML = buildChibiSVG(editingCharacterDraft, 138, 170);
+      const roleIcon = editingCharacterDraft.role === 'organizer' ? '🧑‍🍳' : '👑';
+      document.getElementById('charPreviewNameTag').textContent = `${roleIcon} ${editingCharacterDraft.name}`;
+    }
+
+    async function saveCharacterProfile() {
+      if (!editingCharacterDraft) return;
+      const userKey = sanitizeUserKey(currentUser.name);
+      editingCharacterDraft.id = userKey;
+      editingCharacterDraft.name = currentUser.name;
+      editingCharacterDraft.role = currentUser.role;
+      editingCharacterDraft.updatedAt = Date.now();
+
+      if (!roomState.characters) roomState.characters = {};
+      roomState.characters[userKey] = editingCharacterDraft;
+
+      closeModal('characterModal');
+      syncGrassCharacters();
+      triggerPetalConfetti();
+      await saveRoomData();
+
+      if (isInitialCharacterCreation) {
+        isInitialCharacterCreation = false;
+        triggerCharactersJump("Atölyeye hoş geldin! 🌸");
+      } else {
+        triggerCharactersJump("Yeni tarzım nasıl olmuş? ✨");
+      }
+    }
+
+    // ==================== ÇİM ZEMİNDE OTONOM KARAKTER YÖNETİMİ ====================
+    const grassActors = {};
+    let grassLoopRunning = false;
+
+    function syncGrassCharacters() {
+      const stage = document.getElementById('grassCharacterStage');
+      if (!stage) return;
+
+      const chars = roomState.characters || {};
+      const activeKeys = Object.keys(chars);
+
+      Object.keys(grassActors).forEach(k => {
+        if (!chars[k]) {
+          const el = document.getElementById(`grass_actor_${k}`);
+          if (el) el.remove();
+          delete grassActors[k];
+        }
+      });
+
+      activeKeys.forEach((key, idx) => {
+        const cData = chars[key];
+        let actor = grassActors[key];
+
+        if (!actor) {
+          const startX = 14 + ((idx * 23) % 68);
+          actor = grassActors[key] = {
+            x: startX,
+            dir: idx % 2 === 0 ? 1 : -1,
+            state: 'walking',
+            timer: 3 + Math.random() * 4,
+            speed: 2.8 + Math.random() * 1.4,
+            tipTimer: 6 + idx * 7 + Math.random() * 6,
+            jumpTimeout: null,
+            lastSignature: ''
+          };
+
+          const wrapper = document.createElement('div');
+          wrapper.id = `grass_actor_${key}`;
+          wrapper.className = 'absolute bottom-1 pointer-events-auto cursor-pointer select-none chibi-walking';
+          wrapper.style.left = `${actor.x}%`;
+          wrapper.style.transform = 'translateX(-50%)';
+          wrapper.title = `${cData.name} (Tıkla: İpucu Göster)`;
+          wrapper.onclick = () => showActorTipBubble(key);
+          stage.appendChild(wrapper);
+        }
+
+        const sig = JSON.stringify(cData);
+        if (actor.lastSignature !== sig) {
+          actor.lastSignature = sig;
+          const wrapper = document.getElementById(`grass_actor_${key}`);
+          if (wrapper) {
+            const roleIcon = cData.role === 'organizer' ? '🧑‍🍳' : '👑';
+            wrapper.innerHTML = `
+              <div class="relative flex flex-col items-center">
+                <div id="bubble_${key}" class="hidden speech-bubble-anim absolute -top-16 left-1/2 -translate-x-1/2 w-44 sm:w-52 bg-white/95 border border-line/45 rounded-2xl px-3 py-2 text-[11px] font-bold text-ink text-center shadow-md z-30 leading-snug">
+                  <span id="bubble_text_${key}"></span>
+                  <div class="w-2.5 h-2.5 bg-white border-r border-b border-line/45 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+                </div>
+                <div class="mb-1 bg-white/92 border border-line/40 rounded-full px-2.5 py-0.5 font-heading text-[11px] font-extrabold text-ink shadow-sm whitespace-nowrap flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+                  <span>${roleIcon} ${escapeHtml(cData.name)}</span>
+                </div>
+                <div id="flip_${key}" style="transform: scaleX(${actor.dir}); transition: transform 0.2s ease;">
+                  <div class="chibi-body-anim">${buildChibiSVG(cData, 76, 94)}</div>
+                </div>
+              </div>
+            `;
+          }
+        }
+      });
+
+      if (!grassLoopRunning) {
+        grassLoopRunning = true;
+        startGrassSimulationLoop();
+      }
+    }
+
+    function showActorTipBubble(key, customText = null) {
+      const bubbleEl = document.getElementById(`bubble_${key}`);
+      const textEl = document.getElementById(`bubble_text_${key}`);
+      if (!bubbleEl || !textEl) return;
+
+      textEl.textContent = customText || USAGE_TIPS[Math.floor(Math.random() * USAGE_TIPS.length)];
+      bubbleEl.classList.remove('hidden');
+
+      clearTimeout(bubbleEl._hideTimer);
+      bubbleEl._hideTimer = setTimeout(() => {
+        bubbleEl.classList.add('hidden');
+      }, 5500);
+    }
+
+    function triggerCharactersJump(celebrationText = null) {
+      Object.keys(grassActors).forEach((key, idx) => {
+        const wrapper = document.getElementById(`grass_actor_${key}`);
+        if (!wrapper) return;
+        wrapper.classList.remove('chibi-jumping');
+        void wrapper.offsetWidth;
+        wrapper.classList.add('chibi-jumping');
+
+        if (celebrationText && idx === 0) showActorTipBubble(key, celebrationText);
+
+        clearTimeout(grassActors[key].jumpTimeout);
+        grassActors[key].jumpTimeout = setTimeout(() => {
+          wrapper.classList.remove('chibi-jumping');
+        }, 1500);
+      });
+    }
+
+    function startGrassSimulationLoop() {
+      let lastTime = performance.now();
+      function step(now) {
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime = now;
+
+        Object.keys(grassActors).forEach(key => {
+          const actor = grassActors[key];
+          const wrapper = document.getElementById(`grass_actor_${key}`);
+          const flipEl = document.getElementById(`flip_${key}`);
+          if (!wrapper) return;
+
+          actor.timer -= dt;
+          if (actor.timer <= 0) {
+            if (actor.state === 'walking') {
+              actor.state = 'idle';
+              actor.timer = 2.0 + Math.random() * 2.5;
+              wrapper.classList.remove('chibi-walking');
+              wrapper.classList.add('chibi-idle');
+            } else {
+              actor.state = 'walking';
+              actor.timer = 4.0 + Math.random() * 5.0;
+              if (Math.random() < 0.45) actor.dir *= -1;
+              wrapper.classList.remove('chibi-idle');
+              wrapper.classList.add('chibi-walking');
+            }
+          }
+
+          if (actor.state === 'walking') {
+            actor.x += actor.dir * actor.speed * dt;
+            if (actor.x < 7) { actor.x = 7; actor.dir = 1; }
+            else if (actor.x > 89) { actor.x = 89; actor.dir = -1; }
+            wrapper.style.left = `${actor.x}%`;
+          }
+
+          if (flipEl) flipEl.style.transform = `scaleX(${actor.dir})`;
+
+          actor.tipTimer -= dt;
+          if (actor.tipTimer <= 0) {
+            actor.tipTimer = 16 + Math.random() * 12;
+            showActorTipBubble(key);
+          }
+        });
+
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // ==================== GERÇEK ZAMANLI AY EVRESİ & GÖKYÜZÜ ====================
     function getAstronomicalMoonData(date = new Date()) {
-      // Referans Yeni Ay: 6 Ocak 2000 18:14 UTC
       const knownNewMoonMs = Date.UTC(2000, 0, 6, 18, 14, 0);
       const synodicMonthDays = 29.530588853;
       const synodicMonthMs = synodicMonthDays * 86400000;
-
-      const elapsedMs = date.getTime() - knownNewMoonMs;
-      let phase = (elapsedMs % synodicMonthMs) / synodicMonthMs;
+      let phase = ((date.getTime() - knownNewMoonMs) % synodicMonthMs) / synodicMonthMs;
       if (phase < 0) phase += 1;
-
-      const ageDays = phase * synodicMonthDays;
       const illumination = Math.round(((1 - Math.cos(2 * Math.PI * phase)) / 2) * 100);
 
-      let name = 'Hilal';
-      let icon = '🌒';
-      if (phase < 0.03 || phase >= 0.97) {
-        name = 'Yeni Ay';
-        icon = '🌑';
-      } else if (phase < 0.22) {
-        name = 'Hilal (Büyüyen)';
-        icon = '🌒';
-      } else if (phase < 0.28) {
-        name = 'İlk Dördün';
-        icon = '🌓';
-      } else if (phase < 0.47) {
-        name = 'Şişkin Ay';
-        icon = '🌔';
-      } else if (phase < 0.53) {
-        name = 'Dolunay';
-        icon = '🌕';
-      } else if (phase < 0.72) {
-        name = 'Şişkin Ay';
-        icon = '🌖';
-      } else if (phase < 0.78) {
-        name = 'Son Dördün';
-        icon = '🌗';
-      } else {
-        name = 'Hilal (Küçülen)';
-        icon = '🌘';
-      }
-
-      return { phase, ageDays, illumination, name, icon };
+      let name = 'Hilal', icon = '🌒';
+      if (phase < 0.03 || phase >= 0.97) { name = 'Yeni Ay'; icon = '🌑'; }
+      else if (phase < 0.22) { name = 'Hilal (Büyüyen)'; icon = '🌒'; }
+      else if (phase < 0.28) { name = 'İlk Dördün'; icon = '🌓'; }
+      else if (phase < 0.47) { name = 'Şişkin Ay'; icon = '🌔'; }
+      else if (phase < 0.53) { name = 'Dolunay'; icon = '🌕'; }
+      else if (phase < 0.72) { name = 'Şişkin Ay'; icon = '🌖'; }
+      else if (phase < 0.78) { name = 'Son Dördün'; icon = '🌗'; }
+      else { name = 'Hilal (Küçülen)'; icon = '🌘'; }
+      return { phase, illumination, name, icon };
     }
 
     function renderRealtimeMoonShape() {
       const moon = getAstronomicalMoonData(new Date());
-      const cx = 115;
-      const cy = 92;
-      const r = 38;
-      const p = moon.phase;
-
+      const cx = 115, cy = 92, r = 38, p = moon.phase;
       const litPathEl = document.getElementById('moonLitPath');
       if (litPathEl) {
-        if (p < 0.015 || p > 0.985) {
-          litPathEl.setAttribute('d', '');
-        } else if (p > 0.485 && p < 0.515) {
-          litPathEl.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 1,1 ${cx},${cy + r} A ${r},${r} 0 1,1 ${cx},${cy - r} Z`);
-        } else {
+        if (p < 0.015 || p > 0.985) litPathEl.setAttribute('d', '');
+        else if (p > 0.485 && p < 0.515) litPathEl.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 1,1 ${cx},${cy + r} A ${r},${r} 0 1,1 ${cx},${cy - r} Z`);
+        else {
           const rx = Math.max(0.1, r * Math.abs(Math.cos(2 * Math.PI * p)));
-          let d = '';
-          if (p < 0.5) {
-            // Büyüyen evre (Sağ kenar aydınlık)
-            const termSweep = p < 0.25 ? 0 : 1;
-            d = `M ${cx},${cy - r} A ${r},${r} 0 0,1 ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`;
-          } else {
-            // Küçülen evre (Sol kenar aydınlık)
-            const termSweep = p < 0.75 ? 0 : 1;
-            d = `M ${cx},${cy - r} A ${r},${r} 0 0,0 ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`;
-          }
-          litPathEl.setAttribute('d', d);
+          const termSweep = (p < 0.25 || (p >= 0.5 && p < 0.75)) ? 0 : 1;
+          const arcSweep = p < 0.5 ? 1 : 0;
+          litPathEl.setAttribute('d', `M ${cx},${cy - r} A ${r},${r} 0 0,${arcSweep} ${cx},${cy + r} A ${rx},${r} 0 0,${termSweep} ${cx},${cy - r} Z`);
         }
       }
-
-      // Ay Halesini Aydınlık Oranına Göre Ölçekle
-      const haloEl = document.getElementById('moonHaloCircle');
-      if (haloEl) {
-        haloEl.setAttribute('r', String(75 + moon.illumination * 0.55));
-      }
-
-      // Üst Menüdeki Ay Evresi Göstergesini Güncelle
       const badgeText = `${moon.icon} ${moon.name} (%${moon.illumination})`;
       ['loginMoonBadge', 'appMoonBadge'].forEach(id => {
         const el = document.getElementById(id);
@@ -1297,19 +1598,14 @@
       });
     }
 
-    // ==================== KADEMELİ GÜNEŞ-AY GEÇİŞİ & GÖKYÜZÜ ATMOSFERİ ====================
     const SKY_MODES = ['auto', 'day', 'twilight', 'night'];
     let selectedSkyMode = localStorage.getItem('sakura_sky_mode') || 'auto';
-    let currentNightFactor = 0; // 0 = Tam Gündüz, 0.5 = Alacakaranlık Geçişi, 1 = Tam Gece
 
     function lerpHexColor(hexA, hexB, t) {
-      const a = parseInt(hexA.slice(1), 16);
-      const b = parseInt(hexB.slice(1), 16);
-      const rA = (a >> 16) & 255, gA = (a >> 8) & 255, bA = a & 255;
-      const rB = (b >> 16) & 255, gB = (b >> 8) & 255, bB = b & 255;
-      const r = Math.round(rA + (rB - rA) * t);
-      const g = Math.round(gA + (gB - gA) * t);
-      const bl = Math.round(bA + (bB - bA) * t);
+      const a = parseInt(hexA.slice(1), 16), b = parseInt(hexB.slice(1), 16);
+      const r = Math.round(((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
+      const g = Math.round(((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
+      const bl = Math.round((a & 255) + ((b & 255) - (a & 255)) * t);
       return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
     }
 
@@ -1317,104 +1613,49 @@
       if (selectedSkyMode === 'day') return 0;
       if (selectedSkyMode === 'twilight') return 0.52;
       if (selectedSkyMode === 'night') return 1;
-
-      // Otomatik Cihaz Saati Hesabı
       const now = new Date();
-      const hourFloat = now.getHours() + now.getMinutes() / 60;
-
-      // Gün Batımı Geçişi: 16:30 (16.5) -> 19:30 (19.5) arasında güneş yavaşça kaybolur, ay belirir
-      if (hourFloat >= 16.5 && hourFloat < 19.5) {
-        return (hourFloat - 16.5) / 3.0;
-      }
-      // Tam Gece: 19:30 -> 05:00
-      if (hourFloat >= 19.5 || hourFloat < 5.0) {
-        return 1;
-      }
-      // Gün Doğumu Geçişi: 05:00 -> 07:30 arasında ay yavaşça kaybolur, güneş süzüntüsü doğar
-      if (hourFloat >= 5.0 && hourFloat < 7.5) {
-        return 1 - (hourFloat - 5.0) / 2.5;
-      }
-      // Tam Gündüz: 07:30 -> 16:30
+      const h = now.getHours() + now.getMinutes() / 60;
+      if (h >= 16.5 && h < 19.5) return (h - 16.5) / 3.0;
+      if (h >= 19.5 || h < 5.0) return 1;
+      if (h >= 5.0 && h < 7.5) return 1 - (h - 5.0) / 2.5;
       return 0;
     }
 
     function applySkyTheme() {
       renderRealtimeMoonShape();
       const factor = computeSkyBlendFactor();
-      currentNightFactor = factor;
 
-      // Gökyüzü renk paletini factor değerine göre pürüzsüz enterpole et
-      const dayPalette = {
-        top: '#E3F2FD', mid: '#FCEEF3', bot: '#FFF7F9',
-        far: '#EED5E0', back: '#E6DFEC', front: '#DFEFE2'
-      };
-      const duskPalette = {
-        top: '#FFBE98', mid: '#F7A8C4', bot: '#C5B4E3',
-        far: '#C79EC0', back: '#A68DB8', front: '#7E8D8E'
-      };
-      const nightPalette = {
-        top: '#1B2138', mid: '#2D2746', bot: '#423250',
-        far: '#2B243E', back: '#242038', front: '#1E2636'
-      };
+      const dayP = { top: '#E3F2FD', mid: '#FCEEF3', bot: '#FFF7F9', far: '#EED5E0', back: '#E6DFEC', front: '#DFEFE2' };
+      const duskP = { top: '#FFBE98', mid: '#F7A8C4', bot: '#C5B4E3', far: '#C79EC0', back: '#A68DB8', front: '#7E8D8E' };
+      const nightP = { top: '#1B2138', mid: '#2D2746', bot: '#423250', far: '#2B243E', back: '#242038', front: '#1E2636' };
 
-      let skyTop, skyMid, skyBot, hillFar, hillBack, hillFront;
-      if (factor <= 0.5) {
-        const t = factor * 2;
-        skyTop = lerpHexColor(dayPalette.top, duskPalette.top, t);
-        skyMid = lerpHexColor(dayPalette.mid, duskPalette.mid, t);
-        skyBot = lerpHexColor(dayPalette.bot, duskPalette.bot, t);
-        hillFar = lerpHexColor(dayPalette.far, duskPalette.far, t);
-        hillBack = lerpHexColor(dayPalette.back, duskPalette.back, t);
-        hillFront = lerpHexColor(dayPalette.front, duskPalette.front, t);
-      } else {
-        const t = (factor - 0.5) * 2;
-        skyTop = lerpHexColor(duskPalette.top, nightPalette.top, t);
-        skyMid = lerpHexColor(duskPalette.mid, nightPalette.mid, t);
-        skyBot = lerpHexColor(duskPalette.bot, nightPalette.bot, t);
-        hillFar = lerpHexColor(duskPalette.far, nightPalette.far, t);
-        hillBack = lerpHexColor(duskPalette.back, nightPalette.back, t);
-        hillFront = lerpHexColor(duskPalette.front, nightPalette.front, t);
-      }
+      const fromP = factor <= 0.5 ? dayP : duskP;
+      const toP = factor <= 0.5 ? duskP : nightP;
+      const t = factor <= 0.5 ? factor * 2 : (factor - 0.5) * 2;
 
       const root = document.documentElement;
-      root.style.setProperty('--sky-top', skyTop);
-      root.style.setProperty('--sky-mid', skyMid);
-      root.style.setProperty('--sky-bot', skyBot);
-      root.style.setProperty('--hill-far', hillFar);
-      root.style.setProperty('--hill-back', hillBack);
-      root.style.setProperty('--hill-front', hillFront);
+      root.style.setProperty('--sky-top', lerpHexColor(fromP.top, toP.top, t));
+      root.style.setProperty('--sky-mid', lerpHexColor(fromP.mid, toP.mid, t));
+      root.style.setProperty('--sky-bot', lerpHexColor(fromP.bot, toP.bot, t));
+      root.style.setProperty('--hill-far', lerpHexColor(fromP.far, toP.far, t));
+      root.style.setProperty('--hill-back', lerpHexColor(fromP.back, toP.back, t));
+      root.style.setProperty('--hill-front', lerpHexColor(fromP.front, toP.front, t));
 
-      // Güneş yavaşça kaybolurken Ay eşzamanlı belirir
-      const sunOpacity = Math.max(0, 1 - factor * 1.15);
-      const moonOpacity = Math.min(1, Math.max(0, (factor - 0.12) / 0.88));
-      const starOpacity = Math.min(1, Math.max(0, (factor - 0.45) / 0.55));
+      const sunOp = Math.max(0, 1 - factor * 1.15);
+      const moonOp = Math.min(1, Math.max(0, (factor - 0.12) / 0.88));
+      const starOp = Math.min(1, Math.max(0, (factor - 0.45) / 0.55));
 
-      const sunLayer = document.getElementById('daySunLayer');
-      const moonLayer = document.getElementById('nightMoonLayer');
-      const starsGroup = document.getElementById('nightStarsGroup');
-      const birdsLayer = document.getElementById('birdsLayer');
+      const sunL = document.getElementById('daySunLayer');
+      const moonL = document.getElementById('nightMoonLayer');
+      const starsG = document.getElementById('nightStarsGroup');
+      const birdsL = document.getElementById('birdsLayer');
 
-      if (sunLayer) {
-        sunLayer.style.opacity = sunOpacity.toFixed(2);
-        sunLayer.style.transform = `translateY(${Math.round(factor * 45)}px)`;
-      }
-      if (moonLayer) {
-        moonLayer.style.opacity = moonOpacity.toFixed(2);
-        moonLayer.style.transform = `translateY(${Math.round((1 - moonOpacity) * 28)}px)`;
-      }
-      if (starsGroup) {
-        starsGroup.style.opacity = starOpacity.toFixed(2);
-      }
-      if (birdsLayer) {
-        birdsLayer.style.opacity = (0.45 * sunOpacity).toFixed(2);
-      }
+      if (sunL) { sunL.style.opacity = sunOp.toFixed(2); sunL.style.transform = `translateY(${Math.round(factor * 45)}px)`; }
+      if (moonL) { moonL.style.opacity = moonOp.toFixed(2); moonL.style.transform = `translateY(${Math.round((1 - moonOp) * 28)}px)`; }
+      if (starsG) starsG.style.opacity = starOp.toFixed(2);
+      if (birdsL) birdsL.style.opacity = (0.45 * sunOp).toFixed(2);
 
-      const labels = {
-        auto: '🌤️ Oto',
-        day: '☀️ Gündüz',
-        twilight: '🌅 Geçiş',
-        night: '🌙 Gece'
-      };
+      const labels = { auto: '🌤️ Oto', day: '☀️ Gündüz', twilight: '🌅 Geçiş', night: '🌙 Gece' };
       ['loginSkyBtn', 'appSkyBtn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = labels[selectedSkyMode] || '🌤️ Oto';
@@ -1422,129 +1663,69 @@
     }
 
     function cycleSkyMode() {
-      const nextIdx = (SKY_MODES.indexOf(selectedSkyMode) + 1) % SKY_MODES.length;
-      selectedSkyMode = SKY_MODES[nextIdx];
+      selectedSkyMode = SKY_MODES[(SKY_MODES.indexOf(selectedSkyMode) + 1) % SKY_MODES.length];
       localStorage.setItem('sakura_sky_mode', selectedSkyMode);
       applySkyTheme();
     }
 
-    // ==================== TEKİL 5 YAPRAKLI SAKURA ÇİÇEKLERİNİ AĞAÇLARA YERLEŞTİRME ====================
     function populateTreeBlossoms() {
-      const createFlowerSVG = (x, y, scale, rot, palette) => {
-        const petalColors = [
-          { fill: '#FFF5F8', center: '#E85D84' },
-          { fill: '#FFD6E0', center: '#D6456B' },
-          { fill: '#FFE5EC', center: '#F06C91' }
-        ];
-        const c = petalColors[palette % petalColors.length];
-        let petals = '';
-        for (let i = 0; i < 5; i++) {
-          const deg = i * 72;
-          petals += `<path d="M0,0 C-3,-4 -4,-10 0,-12 C4,-10 3,-4 0,0 Z" fill="${c.fill}" transform="rotate(${deg})" />`;
-        }
-        return `
-          <g transform="translate(${x}, ${y}) scale(${scale}) rotate(${rot})">
-            ${petals}
-            <circle cx="0" cy="0" r="2" fill="${c.center}" />
-          </g>
-        `;
+      const flower = (x, y, s, r, p) => {
+        const cols = [['#FFF5F8', '#E85D84'], ['#FFD6E0', '#D6456B'], ['#FFE5EC', '#F06C91']][p % 3];
+        let pt = '';
+        for (let i = 0; i < 5; i++) pt += `<path d="M0,0 C-3,-4 -4,-10 0,-12 C4,-10 3,-4 0,0 Z" fill="${cols[0]}" transform="rotate(${i * 72})" />`;
+        return `<g transform="translate(${x},${y}) scale(${s}) rotate(${r})">${pt}<circle cx="0" cy="0" r="2" fill="${cols[1]}" /></g>`;
       };
-
-      const leftContainer = document.getElementById('leftTreeBlossoms');
-      if (leftContainer) {
-        const leftCoords = [
-          [125, 62, 0.85, 12, 0], [105, 84, 0.75, 45, 1], [152, 82, 0.8, 22, 2],
-          [72, 98, 0.85, 65, 0], [52, 128, 0.72, 18, 1], [94, 118, 0.78, 34, 2],
-          [178, 112, 0.82, 50, 0], [198, 134, 0.74, 10, 1], [148, 116, 0.75, 70, 2],
-          [128, 96, 0.88, 28, 0], [66, 136, 0.7, 40, 2], [164, 138, 0.72, 15, 1]
-        ];
-        leftContainer.innerHTML = leftCoords.map(c => createFlowerSVG(...c)).join('');
-      }
-
-      const rightContainer = document.getElementById('rightTreeBlossoms');
-      if (rightContainer) {
-        const rightCoords = [
-          [192, 88, 0.95, 15, 0], [165, 104, 0.85, 42, 1], [224, 102, 0.9, 68, 2],
-          [130, 126, 0.88, 20, 0], [104, 148, 0.8, 55, 1], [76, 166, 0.85, 12, 2],
-          [52, 196, 0.75, 38, 0], [156, 142, 0.82, 74, 2], [202, 136, 0.92, 30, 0],
-          [252, 124, 0.88, 48, 1], [284, 144, 0.84, 16, 2], [312, 166, 0.9, 62, 0],
-          [346, 194, 0.76, 25, 1], [272, 174, 0.8, 40, 2], [122, 176, 0.82, 18, 0],
-          [184, 164, 0.78, 52, 1], [234, 162, 0.8, 10, 2], [326, 206, 0.74, 33, 0]
-        ];
-        rightContainer.innerHTML = rightCoords.map(c => createFlowerSVG(...c)).join('');
-      }
+      const lEl = document.getElementById('leftTreeBlossoms');
+      if (lEl) lEl.innerHTML = [[125,62,.85,12,0],[105,84,.75,45,1],[152,82,.8,22,2],[72,98,.85,65,0],[52,128,.72,18,1],[94,118,.78,34,2],[178,112,.82,50,0]].map(c => flower(...c)).join('');
+      const rEl = document.getElementById('rightTreeBlossoms');
+      if (rEl) rEl.innerHTML = [[192,88,.95,15,0],[165,104,.85,42,1],[224,102,.9,68,2],[130,126,.88,20,0],[104,148,.8,55,1],[76,166,.85,12,2],[202,136,.92,30,0],[252,124,.88,48,1],[284,144,.84,16,2],[312,166,.9,62,0]].map(c => flower(...c)).join('');
     }
 
-    // ==================== FİZİKSEL BUTON TIKLAMA SES EFEKTİ ====================
+    // ==================== SES EFEKTLERİ ====================
     function playTactileClick(pitchType = 'normal') {
       if (!soundFxEnabled) return;
       try {
-        if (!sfxCtx) {
-          sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (sfxCtx.state === 'suspended') sfxCtx.resume();
-
         const now = sfxCtx.currentTime;
         const osc = sfxCtx.createOscillator();
         const gain = sfxCtx.createGain();
-
         osc.type = 'sine';
-        if (pitchType === 'confirm') {
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(780, now + 0.065);
-        } else {
-          osc.frequency.setValueAtTime(420, now);
-          osc.frequency.exponentialRampToValueAtTime(260, now + 0.045);
-        }
-
+        osc.frequency.setValueAtTime(pitchType === 'confirm' ? 520 : 420, now);
+        osc.frequency.exponentialRampToValueAtTime(pitchType === 'confirm' ? 780 : 260, now + 0.055);
         gain.gain.setValueAtTime(0.08, now);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
-
-        osc.connect(gain);
-        gain.connect(sfxCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.075);
+        osc.connect(gain); gain.connect(sfxCtx.destination);
+        osc.start(now); osc.stop(now + 0.075);
       } catch (e) {}
     }
 
     function toggleSoundFx() {
       soundFxEnabled = !soundFxEnabled;
       localStorage.setItem('sakura_sfx_enabled', soundFxEnabled ? 'true' : 'false');
-      updateSoundButtonUI();
+      document.getElementById('soundToggleBtn').textContent = soundFxEnabled ? '🔊 Ses' : '🔇 Sessiz';
       if (soundFxEnabled) playTactileClick('confirm');
-    }
-
-    function updateSoundButtonUI() {
-      const btn = document.getElementById('soundToggleBtn');
-      if (!btn) return;
-      btn.textContent = soundFxEnabled ? '🔊 Ses' : '🔇 Sessiz';
     }
 
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('button, a.tactile-btn');
-      if (btn && !btn.disabled) {
-        const isPrimary = btn.classList.contains('bg-mint') || btn.classList.contains('bg-sakura');
-        playTactileClick(isPrimary ? 'confirm' : 'normal');
-      }
+      if (btn && !btn.disabled) playTactileClick((btn.classList.contains('bg-mint') || btn.classList.contains('bg-sakura')) ? 'confirm' : 'normal');
     });
 
-    // ==================== ZAMAN AŞIMLI FETCH YARDIMCISI ====================
     async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { ...options, signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
+      try { return await fetch(url, { ...options, signal: controller.signal }); }
+      finally { clearTimeout(timer); }
     }
 
-    // ==================== BAŞLANGIÇ & BAĞLANTI TESTİ ====================
+    // ==================== BAŞLANGIÇ & OTURUM YÖNETİMİ ====================
     window.addEventListener('DOMContentLoaded', () => {
+      initCharacterStudioControls();
       populateTreeBlossoms();
       applySkyTheme();
       setInterval(applySkyTheme, 30000);
-      updateSoundButtonUI();
+      document.getElementById('soundToggleBtn').textContent = soundFxEnabled ? '🔊 Ses' : '🔇 Sessiz';
       initSakuraAnimation();
       checkCloudHealth();
 
@@ -1554,7 +1735,7 @@
           const parsed = JSON.parse(savedSession);
           if (parsed && parsed.name && parsed.room) {
             currentUser = parsed;
-            enterApp();
+            enterApp(false);
           }
         } catch (e) {}
       }
@@ -1564,38 +1745,24 @@
       setConnectionStatus('connecting');
       try {
         const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/_ping.json?t=${Date.now()}`, {}, 3500);
-        if (res.ok) {
-          setConnectionStatus('online');
-          return true;
-        }
-        if (res.status === 401 || res.status === 403) {
-          setConnectionStatus('denied');
-          return false;
-        }
+        if (res.ok) { setConnectionStatus('online'); return true; }
+        if (res.status === 401 || res.status === 403) { setConnectionStatus('denied'); return false; }
       } catch (err) {}
       setConnectionStatus('offline');
       return false;
     }
 
     function setConnectionStatus(state) {
-      const badges = [
+      [
         { box: 'loginStatusBadge', dot: 'loginStatusDot', text: 'loginStatusText' },
         { box: 'appStatusBadge', dot: 'appStatusDot', text: 'appStatusText' }
-      ];
-      badges.forEach(b => {
-        const boxEl = document.getElementById(b.box);
-        const dotEl = document.getElementById(b.dot);
-        const textEl = document.getElementById(b.text);
+      ].forEach(b => {
+        const boxEl = document.getElementById(b.box), dotEl = document.getElementById(b.dot), textEl = document.getElementById(b.text);
         if (!boxEl) return;
-
         if (state === 'online') {
           boxEl.className = 'tactile-btn bg-mint-light px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5 text-emerald-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-emerald-600 inline-block animate-pulse';
           textEl.textContent = 'Canlı Bulut';
-        } else if (state === 'denied') {
-          boxEl.className = 'tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5 text-rose-950';
-          dotEl.className = 'w-2 h-2 rounded-full bg-rose-600 inline-block';
-          textEl.textContent = 'İzin Hatası';
         } else if (state === 'connecting') {
           boxEl.className = 'tactile-btn bg-amber-100 px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5 text-amber-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-amber-500 inline-block animate-ping';
@@ -1603,12 +1770,11 @@
         } else {
           boxEl.className = 'tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold flex items-center gap-1.5 text-rose-950';
           dotEl.className = 'w-2 h-2 rounded-full bg-rose-600 inline-block';
-          textEl.textContent = 'Yerel Mod';
+          textEl.textContent = state === 'denied' ? 'İzin Hatası' : 'Yerel Mod';
         }
       });
     }
 
-    // ==================== GİRİŞ İŞLEMLERİ ====================
     function selectRole(role) {
       currentUser.role = role;
       const orgBtn = document.getElementById('roleOrganizerBtn');
@@ -1622,20 +1788,18 @@
       }
     }
 
-    document.getElementById('loginForm').addEventListener('submit', (e) => {
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('userNameInput').value.trim();
       if (!name) return;
       const rawRoom = document.getElementById('roomCodeInput').value.trim().toUpperCase();
-      const cleanRoom = rawRoom.replace(/[^A-Z0-9_-]/g, '') || 'SAKURA2026';
-
       currentUser.name = name;
-      currentUser.room = cleanRoom;
+      currentUser.room = rawRoom.replace(/[^A-Z0-9_-]/g, '') || 'SAKURA2026';
       localStorage.setItem('sakura_session_v3', JSON.stringify(currentUser));
-      enterApp();
+      await enterApp(true);
     });
 
-    function enterApp() {
+    async function enterApp(promptCharacterIfMissing = true) {
       document.getElementById('loginScreen').classList.add('hidden');
       document.getElementById('mainApp').classList.remove('hidden');
 
@@ -1643,14 +1807,19 @@
       document.getElementById('headerUserBadge').textContent = `${roleLabel}: ${currentUser.name}`;
       document.getElementById('headerRoomBadge').textContent = `Oda: ${currentUser.room}`;
 
-      const localKey = `sakura_room_${currentUser.room}`;
-      const fallback = localStorage.getItem(localKey);
+      const fallback = localStorage.getItem(`sakura_room_${currentUser.room}`);
       roomState = fallback ? JSON.parse(fallback) : getDefaultState();
+      if (!roomState.characters) roomState.characters = {};
       renderAll();
 
-      loadRoomData();
+      await loadRoomData(false);
       startRealtimePolling();
       startCountdownLoop();
+
+      const userKey = sanitizeUserKey(currentUser.name);
+      if (promptCharacterIfMissing && (!roomState.characters || !roomState.characters[userKey])) {
+        openCharacterModal(true);
+      }
     }
 
     function logout() {
@@ -1664,37 +1833,34 @@
       const tomorrow = new Date(Date.now() + 86400000);
       tomorrow.setHours(20, 0, 0, 0);
       const isoLocal = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-
       return {
-        workshops: [
-          {
-            id: 'ws_welcome_1',
-            title: 'Mum Işığında İtalyan Makarna & Tiramisu Atölyesi',
-            category: '🍝 Mutfak & Tatlı',
-            dateTime: isoLocal,
-            duration: '2.5 Saat',
-            quota: 2,
-            location: 'Bizim Ev Atölyesi 🏠',
-            dressCode: 'Rahat & Şık ✨',
-            materials: 'Taze makarna hamuru, mascarpone, espresso, önlükler',
-            description: 'Birlikte sıfırdan el açması makarna ve özel tiramisu hazırlıyoruz.',
-            surprise: false,
-            createdBy: 'Sistem'
-          }
-        ],
+        workshops: [{
+          id: 'ws_welcome_1',
+          title: 'Mum Işığında İtalyan Makarna & Tiramisu Atölyesi',
+          category: '🍝 Mutfak & Tatlı',
+          dateTime: isoLocal,
+          duration: '2.5 Saat',
+          quota: 2,
+          location: 'Bizim Ev Atölyesi 🏠',
+          dressCode: 'Rahat & Şık ✨',
+          materials: 'Taze makarna hamuru, mascarpone, espresso, önlükler',
+          description: 'Birlikte sıfırdan el açması makarna ve özel tiramisu hazırlıyoruz.',
+          surprise: false,
+          createdBy: 'Sistem'
+        }],
         tickets: [],
         memories: [],
-        song: {
-          title: 'Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)',
-          url: ''
-        },
+        characters: {},
+        song: { title: 'Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)', url: '' },
         updatedAt: Date.now()
       };
     }
 
-    async function loadRoomData() {
+    async function loadRoomData(detectReactions = true) {
       const roomKey = currentUser.room;
       const localKey = `sakura_room_${roomKey}`;
+      const prevWsCount = (roomState.workshops || []).length;
+      const prevDoneCount = (roomState.tickets || []).filter(t => t.checkedIn).length;
 
       try {
         const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/rooms/${roomKey}.json?t=${Date.now()}`, {}, 3500);
@@ -1703,33 +1869,35 @@
           const data = await res.json();
           if (data && typeof data === 'object') {
             roomState = {
-              workshops: Array.isArray(data.workshops) ? data.workshops : [],
-              tickets: Array.isArray(data.tickets) ? data.tickets : [],
-              memories: Array.isArray(data.memories) ? data.memories : [],
+              workshops: normalizeArray(data.workshops),
+              tickets: normalizeArray(data.tickets),
+              memories: normalizeArray(data.memories),
+              characters: (data.characters && typeof data.characters === 'object') ? data.characters : {},
               song: data.song || { title: 'Sakura Lo-Fi Melodi (Dahili Müzik Kutusu)', url: '' },
               updatedAt: data.updatedAt || Date.now()
             };
             localStorage.setItem(localKey, JSON.stringify(roomState));
             renderAll();
+
+            if (detectReactions) {
+              const newDoneCount = roomState.tickets.filter(t => t.checkedIn).length;
+              if (roomState.workshops.length > prevWsCount) triggerCharactersJump("Yeni etkinlik eklendi! Yaşasın! 🎉🌸");
+              else if (newDoneCount > prevDoneCount) triggerCharactersJump("Bir etkinlik tamamlandı! Harika! 🏅✨");
+            }
           } else {
             await saveRoomData();
           }
           return;
         }
-        if (res.status === 401 || res.status === 403) {
-          setConnectionStatus('denied');
-          return;
-        }
+        if (res.status === 401 || res.status === 403) { setConnectionStatus('denied'); return; }
       } catch (e) {}
-
       setConnectionStatus('offline');
     }
 
     async function saveRoomData() {
       const roomKey = currentUser.room;
-      const localKey = `sakura_room_${roomKey}`;
       roomState.updatedAt = Date.now();
-      localStorage.setItem(localKey, JSON.stringify(roomState));
+      localStorage.setItem(`sakura_room_${roomKey}`, JSON.stringify(roomState));
       renderAll();
 
       try {
@@ -1752,23 +1920,23 @@
           if (res.ok) {
             setConnectionStatus('online');
             const remoteUpdated = await res.json();
-            if (remoteUpdated && remoteUpdated > roomState.updatedAt) {
-              await loadRoomData();
-            }
+            if (remoteUpdated && remoteUpdated > roomState.updatedAt) await loadRoomData(true);
           }
         } catch (e) {
           setConnectionStatus('offline');
         }
-      }, 4000);
+      }, 3500);
     }
 
-    // ==================== TÜM ARAYÜZÜ ÇİZME ====================
+    // ==================== ARAYÜZ ÇİZİMİ ====================
     function renderAll() {
       renderWorkshops();
       renderTickets();
       renderPassport();
       renderMemories();
       renderSongBar();
+      syncGrassCharacters();
+      updateCountdown();
     }
 
     function renderSongBar() {
@@ -1787,11 +1955,7 @@
     async function saveCustomSong() {
       const val = document.getElementById('customSongInput').value.trim();
       if (!val) return;
-      if (val.startsWith('http')) {
-        roomState.song = { title: 'Özel Seçilen Şarkı Bağlantısı', url: val };
-      } else {
-        roomState.song = { title: val, url: '' };
-      }
+      roomState.song = val.startsWith('http') ? { title: 'Özel Seçilen Şarkı Bağlantısı', url: val } : { title: val, url: '' };
       document.getElementById('customSongInput').value = '';
       await saveRoomData();
     }
@@ -1848,9 +2012,7 @@
         materials: document.getElementById('wsMaterials').value.trim() || 'Tüm malzemeler hazır',
         description: document.getElementById('wsDescription').value.trim(),
         surprise: document.getElementById('wsSurprise').checked,
-        createdBy: editId
-          ? (roomState.workshops.find(w => w.id === editId)?.createdBy || currentUser.name)
-          : currentUser.name
+        createdBy: editId ? (roomState.workshops.find(w => w.id === editId)?.createdBy || currentUser.name) : currentUser.name
       };
 
       if (editId) {
@@ -1861,6 +2023,7 @@
       }
 
       closeModal('workshopModal');
+      if (!editId) triggerCharactersJump("Yeni etkinlik oluşturuldu! Yaşasın! 🎉🌸");
       await saveRoomData();
     });
 
@@ -1878,13 +2041,10 @@
       }
 
       grid.innerHTML = roomState.workshops.map(ws => {
-        const bookedSeats = roomState.tickets
-          .filter(t => t.workshopId === ws.id)
-          .reduce((sum, t) => sum + (parseInt(t.seats, 10) || 1), 0);
+        const bookedSeats = roomState.tickets.filter(t => t.workshopId === ws.id).reduce((sum, t) => sum + (parseInt(t.seats, 10) || 1), 0);
         const remaining = Math.max(0, ws.quota - bookedSeats);
         const hasTicket = roomState.tickets.some(t => t.workshopId === ws.id);
         const isHiddenSurprise = ws.surprise && !hasTicket && ws.createdBy !== currentUser.name;
-        const formattedDate = formatDateTR(ws.dateTime);
 
         return `
           <div class="soft-card p-6 flex flex-col justify-between relative">
@@ -1894,30 +2054,25 @@
                   ${isHiddenSurprise ? '🎁 Sürpriz Kutu' : escapeHtml(ws.category)}
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <button onclick="openWorkshopModal('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-sakura-light" title="Düzenle">✏️</button>
-                  <button onclick="deleteWorkshop('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-rose-100" title="Sil">🗑️</button>
+                  <button type="button" onclick="openWorkshopModal('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-sakura-light">✏️</button>
+                  <button type="button" onclick="deleteWorkshop('${ws.id}')" class="tactile-btn bg-white px-2.5 py-1 text-xs font-bold hover:bg-rose-100">🗑️</button>
                 </div>
               </div>
-
               <h3 class="font-heading font-extrabold text-base sm:text-lg text-ink mb-3 leading-snug">
                 ${isHiddenSurprise ? '✨ Gizli Sürpriz Workshop ✨' : escapeHtml(ws.title)}
               </h3>
-
               <div class="space-y-2 text-xs font-semibold text-ink/85 bg-cream/90 border border-line/25 rounded-2xl p-4 mb-4">
-                <div>📅 <strong>Tarih:</strong> ${formattedDate}</div>
+                <div>📅 <strong>Tarih:</strong> ${formatDateTR(ws.dateTime)}</div>
                 <div>⏱️ <strong>Süre:</strong> ${escapeHtml(ws.duration)} &nbsp;|&nbsp; 👥 <strong>Kontenjan:</strong> ${remaining}/${ws.quota}</div>
                 <div>📍 <strong>Konum:</strong> ${isHiddenSurprise ? 'Bilet kesince açıklanacak 🔒' : escapeHtml(ws.location)}</div>
                 <div>👗 <strong>Dress Code:</strong> ${isHiddenSurprise ? 'Gizli ✨' : escapeHtml(ws.dressCode)}</div>
                 <div>🧰 <strong>Malzemeler:</strong> ${isHiddenSurprise ? 'Sürpriz hazırlık 🎁' : escapeHtml(ws.materials)}</div>
               </div>
-
               ${ws.description ? `<p class="text-xs font-medium text-ink/80 leading-relaxed mb-4">${isHiddenSurprise ? 'Bu etkinliğin içeriği biletinizi kestiğiniz an sürpriz olarak açılacaktır!' : escapeHtml(ws.description)}</p>` : ''}
             </div>
-
             <div class="pt-3.5 border-t border-dashed border-line/35 flex items-center justify-between gap-2">
               <span class="text-xs font-bold text-ink/65">Planlayan: ${escapeHtml(ws.createdBy)}</span>
-              <button onclick="openBookModal('${ws.id}')" ${remaining === 0 ? 'disabled' : ''}
-                class="tactile-btn ${remaining === 0 ? 'bg-gray-200' : 'bg-mint hover:bg-mint-dark hover:text-white'} px-4 py-2 text-xs font-extrabold">
+              <button type="button" onclick="openBookModal('${ws.id}')" ${remaining === 0 ? 'disabled' : ''} class="tactile-btn ${remaining === 0 ? 'bg-gray-200' : 'bg-mint hover:bg-mint-dark hover:text-white'} px-4 py-2 text-xs font-extrabold">
                 ${remaining === 0 ? 'Kontenjan Dolu' : '🎟️ Bilet Kes'}
               </button>
             </div>
@@ -1930,10 +2085,15 @@
     function openBookModal(wsId) {
       const ws = roomState.workshops.find(w => w.id === wsId);
       if (!ws) return;
+      const bookedSeats = roomState.tickets.filter(t => t.workshopId === ws.id).reduce((sum, t) => sum + (parseInt(t.seats, 10) || 1), 0);
+      const remaining = Math.max(1, ws.quota - bookedSeats);
+
       document.getElementById('bookWorkshopId').value = ws.id;
       document.getElementById('bookWsName').textContent = ws.surprise ? '🎁 Sürpriz Workshop Rezervasyonu' : ws.title;
       document.getElementById('bookWsDate').textContent = `📅 ${formatDateTR(ws.dateTime)} • 📍 ${ws.location}`;
-      document.getElementById('bookSeats').value = Math.min(2, ws.quota);
+      const seatsInput = document.getElementById('bookSeats');
+      seatsInput.max = remaining;
+      seatsInput.value = Math.min(2, remaining);
       document.getElementById('bookModal').classList.remove('hidden');
       document.getElementById('bookModal').classList.add('flex');
     }
@@ -1944,10 +2104,9 @@
       const ws = roomState.workshops.find(w => w.id === wsId);
       if (!ws) return;
 
-      const serial = `VIP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-      const ticket = {
+      roomState.tickets.unshift({
         id: 'tkt_' + Date.now(),
-        serial,
+        serial: `VIP-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
         workshopId: ws.id,
         workshopTitle: ws.title,
         category: ws.category,
@@ -1961,11 +2120,11 @@
         stubTorn: false,
         checkedIn: false,
         createdAt: Date.now()
-      };
+      });
 
-      roomState.tickets.unshift(ticket);
       closeModal('bookModal');
       triggerPetalConfetti();
+      triggerCharactersJump("VIP biletimiz hazır! 🎟️✨");
       await saveRoomData();
       document.getElementById('ticketsSection').scrollIntoView({ behavior: 'smooth' });
     });
@@ -1984,6 +2143,7 @@
       tkt.checkedIn = true;
       tkt.stubTorn = true;
       triggerPetalConfetti();
+      triggerCharactersJump("Etkinlik tamamlandı! Pasaporta damga eklendi! 🏅🎉");
       await saveRoomData();
     }
 
@@ -1993,24 +2153,12 @@
       await saveRoomData();
     }
 
-    function toAsciiSafe(str) {
-      const map = { 'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U' };
-      return String(str || '')
-        .replace(/[çÇğĞıİöÖşŞüÜ]/g, m => map[m] || m)
-        .replace(/[^\x20-\x7E]/g, '');
-    }
-
-    function buildCompactQrPayload(ticket) {
-      const raw = `${ticket.serial}|${toAsciiSafe(ticket.workshopTitle)}|${ticket.dateTime}`;
-      return raw.slice(0, 62);
-    }
-
     function renderSafeQRCode(containerEl, ticket) {
       if (!containerEl || typeof QRCode === 'undefined') return;
       containerEl.innerHTML = '';
       try {
         new QRCode(containerEl, {
-          text: buildCompactQrPayload(ticket),
+          text: `${ticket.serial}|${toAsciiSafe(ticket.workshopTitle)}|${ticket.dateTime}`.slice(0, 62),
           width: 78,
           height: 78,
           colorDark: '#3D2C35',
@@ -2018,18 +2166,7 @@
           correctLevel: QRCode.CorrectLevel.L
         });
       } catch (e) {
-        try {
-          new QRCode(containerEl, {
-            text: ticket.serial || 'VIP-SAKURA',
-            width: 78,
-            height: 78,
-            colorDark: '#3D2C35',
-            colorLight: '#FFFFFF',
-            correctLevel: QRCode.CorrectLevel.L
-          });
-        } catch (err) {
-          containerEl.innerHTML = `<div class="text-xs font-heading font-bold p-2 border border-line/40 rounded-lg">${ticket.serial}</div>`;
-        }
+        containerEl.innerHTML = `<div class="text-xs font-heading font-bold p-2 border border-line/40 rounded-lg">${escapeHtml(ticket.serial)}</div>`;
       }
     }
 
@@ -2048,14 +2185,11 @@
       const el = document.getElementById(`ticket_card_${ticketId}`);
       const tkt = roomState.tickets.find(t => t.id === ticketId);
       if (!el || !tkt || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
-
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDFC' });
-      const imgData = canvas.toDataURL('image/png');
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#FFFDFC' });
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const imgHeight = (canvas.height * (pageWidth - 20)) / canvas.width;
-      pdf.addImage(imgData, 'PNG', 10, 12, pageWidth - 20, imgHeight);
+      const w = pdf.internal.pageSize.getWidth();
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 12, w - 20, (canvas.height * (w - 20)) / canvas.width);
       pdf.save(`${tkt.serial}_VIP_Bilet.pdf`);
     }
 
@@ -2066,116 +2200,75 @@
         return;
       }
 
-      grid.innerHTML = roomState.tickets.map(tkt => {
-        return `
-          <div id="ticket_card_${tkt.id}" class="soft-card overflow-hidden flex flex-col justify-between relative">
-            <div class="bg-sakura/90 px-5 py-3 border-b border-line/30 flex items-center justify-between gap-2">
-              <span class="font-heading text-xs font-extrabold">🌸 Sakura VIP Pass</span>
-              <span class="font-heading text-xs font-extrabold tracking-wider bg-white/85 px-2.5 py-1 rounded-xl border border-line/30">${escapeHtml(tkt.serial)}</span>
-            </div>
-
-            <div class="p-6 flex flex-col sm:flex-row gap-5 items-start justify-between">
-              <div class="space-y-2.5 flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-block bg-lavender-light border border-line/35 rounded-xl px-2.5 py-0.5 font-heading text-[11px] font-extrabold">
-                    ${escapeHtml(tkt.category)}
-                  </span>
-                  ${tkt.stubTorn ? `
-                    <span class="stamp-badge inline-block border-2 ${tkt.checkedIn ? 'border-emerald-700 text-emerald-800 bg-mint-light' : 'border-sakura-rose text-sakura-rose bg-sakura-light'} rounded-xl px-2.5 py-0.5 font-heading text-[11px] font-extrabold">
-                      ${tkt.checkedIn ? '🏅 Tamamlandı' : '✔ Onaylandı'}
-                    </span>
-                  ` : ''}
-                </div>
-
-                <h3 class="font-heading font-extrabold text-base sm:text-lg text-ink leading-snug">
-                  ${escapeHtml(tkt.workshopTitle)}
-                </h3>
-
-                <div class="text-xs font-semibold space-y-1.5 text-ink/85 bg-cream/85 border border-line/25 rounded-2xl p-3.5">
-                  <div>👤 <strong>Misafir:</strong> ${escapeHtml(tkt.holderName)} (${tkt.seats} Kişilik)</div>
-                  <div>📅 <strong>Tarih:</strong> ${formatDateTR(tkt.dateTime)}</div>
-                  <div>📍 <strong>Konum:</strong> ${escapeHtml(tkt.location)}</div>
-                  <div>📝 <strong>Özel İstek:</strong> ${escapeHtml(tkt.note)}</div>
-                </div>
+      grid.innerHTML = roomState.tickets.map(tkt => `
+        <div id="ticket_card_${tkt.id}" class="soft-card overflow-hidden flex flex-col justify-between relative">
+          <div class="bg-sakura/90 px-5 py-3 border-b border-line/30 flex items-center justify-between gap-2">
+            <span class="font-heading text-xs font-extrabold">🌸 Sakura VIP Pass</span>
+            <span class="font-heading text-xs font-extrabold tracking-wider bg-white/85 px-2.5 py-1 rounded-xl border border-line/30">${escapeHtml(tkt.serial)}</span>
+          </div>
+          <div class="p-6 flex flex-col sm:flex-row gap-5 items-start justify-between">
+            <div class="space-y-2.5 flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-block bg-lavender-light border border-line/35 rounded-xl px-2.5 py-0.5 font-heading text-[11px] font-extrabold">${escapeHtml(tkt.category)}</span>
+                ${tkt.stubTorn ? `<span class="stamp-badge inline-block border-2 ${tkt.checkedIn ? 'border-emerald-700 text-emerald-800 bg-mint-light' : 'border-sakura-rose text-sakura-rose bg-sakura-light'} rounded-xl px-2.5 py-0.5 font-heading text-[11px] font-extrabold">${tkt.checkedIn ? '🏅 Tamamlandı' : '✔ Onaylandı'}</span>` : ''}
               </div>
-
-              <div class="flex sm:flex-col items-center justify-center shrink-0 self-center sm:self-start bg-white border border-line/35 rounded-2xl p-2.5 shadow-xs gap-2 sm:gap-1.5">
-                <div onclick="openQrModal('${tkt.id}')" id="qr_box_${tkt.id}"
-                  class="cursor-pointer hover:scale-105 transition" title="QR Mesajını Gör">
-                </div>
-                <span class="font-heading text-[10px] font-extrabold text-sakura-rose">QR Okut</span>
+              <h3 class="font-heading font-extrabold text-base sm:text-lg text-ink leading-snug">${escapeHtml(tkt.workshopTitle)}</h3>
+              <div class="text-xs font-semibold space-y-1.5 text-ink/85 bg-cream/85 border border-line/25 rounded-2xl p-3.5">
+                <div>👤 <strong>Misafir:</strong> ${escapeHtml(tkt.holderName)} (${tkt.seats} Kişilik)</div>
+                <div>📅 <strong>Tarih:</strong> ${formatDateTR(tkt.dateTime)}</div>
+                <div>📍 <strong>Konum:</strong> ${escapeHtml(tkt.location)}</div>
+                <div>📝 <strong>Özel İstek:</strong> ${escapeHtml(tkt.note)}</div>
               </div>
             </div>
-
-            <div class="ticket-perforation bg-cream/90 px-6 py-4">
-              ${!tkt.stubTorn ? `
-                <button onclick="tearTicketStub('${tkt.id}')"
-                  class="tactile-btn w-full py-2.5 bg-sakura-light hover:bg-sakura text-xs font-extrabold text-ink">
-                  ✂️ Koçanı Yırt &amp; Bileti Onayla
-                </button>
-              ` : `
-                <div class="flex flex-wrap items-center justify-between gap-2.5">
-                  <span class="font-heading text-xs font-extrabold text-emerald-800">
-                    ${tkt.checkedIn ? '🏅 Pasaporta İşlendi' : '✅ Katılıma Hazır'}
-                  </span>
-                  <div class="flex items-center gap-2">
-                    ${!tkt.checkedIn ? `
-                      <button onclick="checkInTicket('${tkt.id}')" class="tactile-btn bg-mint px-3 py-1.5 text-[11px] font-extrabold">
-                        Check-In ✔
-                      </button>
-                    ` : ''}
-                    <button onclick="downloadTicketPDF('${tkt.id}')" class="tactile-btn bg-lavender px-3 py-1.5 text-[11px] font-extrabold">
-                      📄 PDF İndir
-                    </button>
-                    <button onclick="deleteTicket('${tkt.id}')" class="tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold" title="İptal Et">
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              `}
+            <div onclick="openQrModal('${tkt.id}')" class="cursor-pointer hover:scale-105 transition flex sm:flex-col items-center justify-center shrink-0 self-center sm:self-start bg-white border border-line/35 rounded-2xl p-2.5 shadow-sm gap-2 sm:gap-1.5">
+              <div id="qr_box_${tkt.id}"></div>
+              <span class="font-heading text-[10px] font-extrabold text-sakura-rose">QR Okut</span>
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="ticket-perforation bg-cream/90 px-6 py-4">
+            ${!tkt.stubTorn ? `
+              <button type="button" onclick="tearTicketStub('${tkt.id}')" class="tactile-btn w-full py-2.5 bg-sakura-light hover:bg-sakura text-xs font-extrabold text-ink">✂️ Koçanı Yırt &amp; Bileti Onayla</button>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <span class="font-heading text-xs font-extrabold text-emerald-800">${tkt.checkedIn ? '🏅 Pasaporta İşlendi' : '✅ Katılıma Hazır'}</span>
+                <div class="flex items-center gap-2">
+                  ${!tkt.checkedIn ? `<button type="button" onclick="checkInTicket('${tkt.id}')" class="tactile-btn bg-mint px-3 py-1.5 text-[11px] font-extrabold">Check-In ✔</button>` : ''}
+                  <button type="button" onclick="downloadTicketPDF('${tkt.id}')" class="tactile-btn bg-lavender px-3 py-1.5 text-[11px] font-extrabold">📄 PDF İndir</button>
+                  <button type="button" onclick="deleteTicket('${tkt.id}')" class="tactile-btn bg-rose-100 px-2.5 py-1.5 text-[11px] font-extrabold">✕</button>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `).join('');
 
-      roomState.tickets.forEach(tkt => {
-        renderSafeQRCode(document.getElementById(`qr_box_${tkt.id}`), tkt);
-      });
+      roomState.tickets.forEach(tkt => renderSafeQRCode(document.getElementById(`qr_box_${tkt.id}`), tkt));
     }
 
-    // ==================== DİJİTAL PASAPORT ====================
+    // ==================== DİJİTAL PASAPORT & ANI DEFTERİ ====================
     function renderPassport() {
-      const completedTickets = roomState.tickets.filter(t => t.checkedIn);
-      document.getElementById('stampCountBadge').textContent = `${completedTickets.length} Damga Toplandı`;
-
-      const slots = Math.max(6, completedTickets.length);
+      const completed = roomState.tickets.filter(t => t.checkedIn);
+      document.getElementById('stampCountBadge').textContent = `${completed.length} Damga Toplandı`;
+      const slots = Math.max(6, completed.length);
       let html = '';
       for (let i = 0; i < slots; i++) {
-        const tkt = completedTickets[i];
-        if (tkt) {
-          const icon = (tkt.category || '🌸').split(' ')[0];
-          html += `
-            <div class="bg-sakura-light soft-card-sm p-3.5 text-center flex flex-col items-center justify-center aspect-square relative">
-              <div class="w-12 h-12 rounded-full border-2 border-dashed border-sakura-rose flex items-center justify-center text-2xl mb-1.5 bg-white shadow-xs">
-                ${icon}
-              </div>
-              <div class="font-heading text-xs font-extrabold line-clamp-1">${escapeHtml(tkt.workshopTitle)}</div>
-              <div class="font-heading text-[11px] text-emerald-800 font-extrabold mt-0.5">Damgalandı ✔</div>
-            </div>
-          `;
-        } else {
-          html += `
-            <div class="bg-white/80 border border-dashed border-line/40 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center aspect-square">
-              <div class="text-xl opacity-35 mb-1">💮</div>
-              <div class="font-heading text-xs font-bold text-ink/45">Boş Damga</div>
-            </div>
-          `;
-        }
+        const tkt = completed[i];
+        html += tkt ? `
+          <div class="bg-sakura-light soft-card-sm p-3.5 text-center flex flex-col items-center justify-center aspect-square relative">
+            <div class="w-12 h-12 rounded-full border-2 border-dashed border-sakura-rose flex items-center justify-center text-2xl mb-1.5 bg-white shadow-sm">${(tkt.category || '🌸').split(' ')[0]}</div>
+            <div class="font-heading text-xs font-extrabold line-clamp-1">${escapeHtml(tkt.workshopTitle)}</div>
+            <div class="font-heading text-[11px] text-emerald-800 font-extrabold mt-0.5">Damgalandı ✔</div>
+          </div>
+        ` : `
+          <div class="bg-white/80 border border-dashed border-line/40 rounded-2xl p-3.5 text-center flex flex-col items-center justify-center aspect-square">
+            <div class="text-xl opacity-35 mb-1">💮</div>
+            <div class="font-heading text-xs font-bold text-ink/45">Boş Damga</div>
+          </div>
+        `;
       }
       document.getElementById('passportGrid').innerHTML = html;
     }
 
-    // ==================== ANI DEFTERİ ====================
     function openMemoryModal() {
       document.getElementById('memoryForm').reset();
       document.getElementById('memoryModal').classList.remove('hidden');
@@ -2190,12 +2283,10 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxW = 640;
-            const scale = Math.min(1, maxW / img.width);
+            const scale = Math.min(1, 640 / img.width);
             canvas.width = img.width * scale;
             canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', 0.68));
           };
           img.src = ev.target.result;
@@ -2206,20 +2297,15 @@
 
     document.getElementById('memoryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const title = document.getElementById('memTitle').value.trim();
-      const note = document.getElementById('memNote').value.trim();
-      const file = document.getElementById('memPhotoInput').files[0];
-      const photoData = await compressImageFile(file);
-
+      const photoData = await compressImageFile(document.getElementById('memPhotoInput').files[0]);
       roomState.memories.unshift({
         id: 'mem_' + Date.now(),
-        title,
-        note,
+        title: document.getElementById('memTitle').value.trim(),
+        note: document.getElementById('memNote').value.trim(),
         photo: photoData,
         date: new Date().toLocaleDateString('tr-TR'),
         author: currentUser.name
       });
-
       closeModal('memoryModal');
       await saveRoomData();
     });
@@ -2232,17 +2318,13 @@
 
     async function exportMemoryPDF(memId) {
       const el = document.getElementById(`memory_card_${memId}`);
-      const mem = roomState.memories.find(m => m.id === memId);
-      if (!el || !mem || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
-
-      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#FFFDFC' });
-      const imgData = canvas.toDataURL('image/png');
+      if (!el || typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined') return;
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#FFFDFC' });
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a5' });
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const imgHeight = (canvas.height * (pageWidth - 24)) / canvas.width;
-      pdf.addImage(imgData, 'PNG', 12, 15, pageWidth - 24, imgHeight);
-      pdf.save(`Sakura_Ani_${mem.id}.pdf`);
+      const w = pdf.internal.pageSize.getWidth();
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 12, 15, w - 24, (canvas.height * (w - 24)) / canvas.width);
+      pdf.save(`Sakura_Ani_${memId}.pdf`);
     }
 
     function renderMemories() {
@@ -2251,19 +2333,10 @@
         grid.innerHTML = `<div class="col-span-full soft-card p-10 text-center font-bold text-sm">Henüz kaydedilmiş bir anı yok. İlk etkinliğinizden sonra fotoğraf ve not ekleyerek PDF albüm oluşturabilirsiniz! 📸</div>`;
         return;
       }
-
       grid.innerHTML = roomState.memories.map(mem => `
         <div id="memory_card_${mem.id}" class="soft-card p-5 flex flex-col justify-between">
           <div>
-            ${mem.photo ? `
-              <div class="border border-line/30 rounded-2xl mb-3.5 overflow-hidden bg-white">
-                <img src="${mem.photo}" alt="Anı Fotoğrafı" class="w-full h-48 object-cover" />
-              </div>
-            ` : `
-              <div class="border border-dashed border-line/40 rounded-2xl mb-3.5 h-32 bg-sakura-light flex items-center justify-center text-3xl">
-                🌸📸
-              </div>
-            `}
+            ${mem.photo ? `<div class="border border-line/30 rounded-2xl mb-3.5 overflow-hidden bg-white"><img src="${mem.photo}" alt="Anı" class="w-full h-48 object-cover" /></div>` : `<div class="border border-dashed border-line/40 rounded-2xl mb-3.5 h-32 bg-sakura-light flex items-center justify-center text-3xl">🌸📸</div>`}
             <div class="flex items-center justify-between text-xs font-bold text-ink/60 mb-1.5">
               <span>📅 ${escapeHtml(mem.date)}</span>
               <span>✍️ ${escapeHtml(mem.author)}</span>
@@ -2272,18 +2345,14 @@
             <p class="text-xs font-medium text-ink/85 leading-relaxed mb-4">${escapeHtml(mem.note)}</p>
           </div>
           <div class="pt-3 border-t border-dashed border-line/35 flex justify-between items-center">
-            <button onclick="exportMemoryPDF('${mem.id}')" class="tactile-btn bg-mint px-3.5 py-1.5 text-[11px] font-extrabold">
-              📄 Anı PDF İndir
-            </button>
-            <button onclick="deleteMemory('${mem.id}')" class="tactile-btn bg-rose-100 px-3 py-1.5 text-[11px] font-extrabold">
-              🗑️
-            </button>
+            <button type="button" onclick="exportMemoryPDF('${mem.id}')" class="tactile-btn bg-mint px-3.5 py-1.5 text-[11px] font-extrabold">📄 Anı PDF İndir</button>
+            <button type="button" onclick="deleteMemory('${mem.id}')" class="tactile-btn bg-rose-100 px-3 py-1.5 text-[11px] font-extrabold">🗑️</button>
           </div>
         </div>
       `).join('');
     }
 
-    // ==================== GERİ SAYIM SAYACI ====================
+    // ==================== GERİ SAYIM & MÜZİK KUTUSU ====================
     function startCountdownLoop() {
       if (countdownInterval) clearInterval(countdownInterval);
       updateCountdown();
@@ -2292,87 +2361,68 @@
 
     function updateCountdown() {
       const now = Date.now();
-      const upcoming = roomState.tickets
+      const upcoming = (roomState.tickets || [])
         .filter(t => !t.checkedIn && new Date(t.dateTime).getTime() > now)
         .sort((a, b) => new Date(a.dateTime) - new Date(b.dateTime))[0];
 
+      const subtextEl = document.getElementById('countdownSubtext');
       if (!upcoming) {
         document.getElementById('countdownEventTitle').textContent = 'Yaklaşan aktif bilet yok';
-        document.getElementById('cdDays').textContent = '00';
-        document.getElementById('cdHours').textContent = '00';
-        document.getElementById('cdMinutes').textContent = '00';
-        document.getElementById('cdSeconds').textContent = '00';
+        ['cdDays', 'cdHours', 'cdMinutes', 'cdSeconds'].forEach(id => document.getElementById(id).textContent = '00');
+        if (subtextEl) subtextEl.textContent = 'Aktif bir VIP bilet kestiğinizde etkinlik saatine kalan süre otomatik burada başlar.';
         return;
       }
 
       document.getElementById('countdownEventTitle').textContent = upcoming.workshopTitle;
-      const diff = Math.max(0, new Date(upcoming.dateTime).getTime() - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
+      if (subtextEl) subtextEl.textContent = `📅 ${formatDateTR(upcoming.dateTime)} • 📍 ${upcoming.location}`;
 
-      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cdMinutes').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cdSeconds').textContent = String(secs).padStart(2, '0');
+      const diff = Math.max(0, new Date(upcoming.dateTime).getTime() - now);
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdMinutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdSeconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+
+      if (diff === 0 && lastCelebratedCountdownId !== upcoming.id) {
+        lastCelebratedCountdownId = upcoming.id;
+        triggerPetalConfetti();
+        triggerCharactersJump("Etkinlik saati geldi! Haydi başlayalım! 🎉🌸");
+      }
     }
 
-    // ==================== MÜZİK KUTUSU ====================
-    let audioCtx = null;
-    let musicPlaying = false;
-    let musicTimer = null;
-
+    let audioCtx = null, musicPlaying = false, musicTimer = null;
     function toggleMusicBox() {
       const btn = document.getElementById('musicToggleBtn');
       if (musicPlaying) {
-        musicPlaying = false;
-        clearInterval(musicTimer);
-        btn.textContent = '▶ Çal';
-        btn.classList.replace('bg-sakura', 'bg-mint');
+        musicPlaying = false; clearInterval(musicTimer);
+        btn.textContent = '▶ Çal'; btn.classList.replace('bg-sakura', 'bg-mint');
         return;
       }
-
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-
       musicPlaying = true;
-      btn.textContent = '⏸ Durdur';
-      btn.classList.replace('bg-mint', 'bg-sakura');
+      btn.textContent = '⏸ Durdur'; btn.classList.replace('bg-mint', 'bg-sakura');
 
       const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 880.00, 659.25];
       let step = 0;
-
       const playNote = () => {
         if (!musicPlaying || !audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        osc.frequency.setValueAtTime(notes[step++ % notes.length], audioCtx.currentTime);
         gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1.15);
-        step++;
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 1.15);
       };
-
       playNote();
       musicTimer = setInterval(playNote, 750);
     }
 
-    // ==================== KAVİSLİ ORGANİK SAKURA YAPRAK & BOKEH ANİMASYONU ====================
+    // ==================== SAKURA YAPRAK & KONFETİ ANİMASYONU ====================
     function drawOrganicPetal(ctx, x, y, size, rotation, scaleX, color, alpha) {
       ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rotation);
-      ctx.scale(scaleX, 1);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-
+      ctx.translate(x, y); ctx.rotate(rotation); ctx.scale(scaleX, 1);
+      ctx.globalAlpha = alpha; ctx.fillStyle = color;
       ctx.beginPath();
       ctx.moveTo(0, -size * 0.6);
       ctx.bezierCurveTo(size * 0.7, -size * 0.6, size * 0.85, size * 0.35, 0, size * 0.85);
@@ -2384,79 +2434,33 @@
     function initSakuraAnimation() {
       const canvas = document.getElementById('sakuraCanvas');
       const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
+      let w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
 
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const layers = [
-        { count: 18, sizeMin: 5, sizeMax: 7, speedYMin: 0.3, speedYMax: 0.55, alpha: 0.45, colors: ['#FFD6E0', '#FFE5EC'] },
-        { count: 18, sizeMin: 8, sizeMax: 11, speedYMin: 0.6, speedYMax: 1.0, alpha: 0.75, colors: ['#FFB3C6', '#FFD6E0'] },
-        { count: 12, sizeMin: 12, sizeMax: 15, speedYMin: 1.05, speedYMax: 1.5, alpha: 0.9, colors: ['#FF8FAB', '#FFB3C6'] }
-      ];
-
-      const petals = [];
-      layers.forEach((layer, layerIdx) => {
-        for (let i = 0; i < layer.count; i++) {
-          petals.push({
-            layer: layerIdx,
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: layer.sizeMin + Math.random() * (layer.sizeMax - layer.sizeMin),
-            speedY: layer.speedYMin + Math.random() * (layer.speedYMax - layer.speedYMin),
-            speedX: -0.3 + Math.random() * 0.65,
-            rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.03,
-            phase: Math.random() * Math.PI * 2,
-            alpha: layer.alpha,
-            color: layer.colors[Math.floor(Math.random() * layer.colors.length)]
-          });
-        }
-      });
-
-      const sparkles = Array.from({ length: 20 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * (height * 0.75),
-        r: 1.8 + Math.random() * 2.5,
+      const petals = Array.from({ length: 45 }, (_, i) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        size: 6 + (i % 3) * 3.5,
+        speedY: 0.4 + (i % 3) * 0.38,
+        speedX: -0.3 + Math.random() * 0.65,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.03,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.02
+        alpha: 0.5 + (i % 3) * 0.18,
+        color: ['#FFD6E0', '#FFB3C6', '#FF8FAB'][i % 3]
       }));
 
       function draw() {
-        ctx.clearRect(0, 0, width, height);
-        const isNightish = currentNightFactor > 0.55;
-
-        sparkles.forEach(s => {
-          s.phase += s.speed;
-          const glow = (Math.sin(s.phase) + 1) * 0.5;
-          ctx.save();
-          ctx.globalAlpha = isNightish ? (0.2 + glow * 0.65) * currentNightFactor : 0.14 + glow * 0.28;
-          ctx.fillStyle = isNightish ? '#FFF3B0' : '#FFFDF2';
-          ctx.beginPath();
-          ctx.arc(s.x, s.y + Math.sin(s.phase) * 8, s.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-
+        ctx.clearRect(0, 0, w, h);
         petals.forEach(p => {
           p.rot += p.rotSpeed;
-          const flutter = 0.65 + Math.abs(Math.sin(p.rot * 1.4)) * 0.35;
-          drawOrganicPetal(ctx, p.x, p.y, p.size, p.rot, flutter, p.color, p.alpha);
-
+          drawOrganicPetal(ctx, p.x, p.y, p.size, p.rot, 0.65 + Math.abs(Math.sin(p.rot * 1.4)) * 0.35, p.color, p.alpha);
           p.y += p.speedY;
-          p.x += p.speedX + Math.sin(p.y * 0.015 + p.phase) * (0.3 + p.layer * 0.15);
-
-          if (p.y > height + 18) {
-            p.y = -18;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width + 18) p.x = -18;
-          if (p.x < -18) p.x = width + 18;
+          p.x += p.speedX + Math.sin(p.y * 0.015 + p.phase) * 0.4;
+          if (p.y > h + 18) { p.y = -18; p.x = Math.random() * w; }
+          if (p.x > w + 18) p.x = -18;
+          if (p.x < -18) p.x = w + 18;
         });
-
         requestAnimationFrame(draw);
       }
       draw();
@@ -2465,19 +2469,12 @@
     function triggerPetalConfetti() {
       const canvas = document.getElementById('confettiCanvas');
       const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
       const pieces = Array.from({ length: 65 }, () => ({
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: (Math.random() - 0.5) * 14,
-        vy: (Math.random() - 0.72) * 14,
-        size: 8 + Math.random() * 6,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.15,
-        color: ['#FF8FAB', '#BCEAD5', '#DCD2FF', '#FFD166', '#E85D84'][Math.floor(Math.random() * 5)],
-        life: 95
+        x: canvas.width / 2, y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.72) * 14,
+        size: 8 + Math.random() * 6, rot: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.15,
+        color: ['#FF8FAB', '#BCEAD5', '#DCD2FF', '#FFD166', '#E85D84'][Math.floor(Math.random() * 5)], life: 95
       }));
 
       function animateConfetti() {
@@ -2485,13 +2482,9 @@
         let alive = false;
         pieces.forEach(p => {
           if (p.life > 0) {
-            alive = true;
-            p.rot += p.rotSpeed;
+            alive = true; p.rot += p.rotSpeed;
             drawOrganicPetal(ctx, p.x, p.y, p.size, p.rot, 0.85, p.color, Math.min(1, p.life / 25));
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += 0.34;
-            p.life--;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.life--;
           }
         });
         if (alive) requestAnimationFrame(animateConfetti);
@@ -2504,18 +2497,11 @@
     function formatDateTR(dtStr) {
       if (!dtStr) return 'Belirtilmedi';
       const d = new Date(dtStr);
-      if (isNaN(d.getTime())) return dtStr;
-      return d.toLocaleString('tr-TR', {
-        day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-      });
+      return isNaN(d.getTime()) ? dtStr : d.toLocaleString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
   </script>
 </body>
