@@ -41,6 +41,13 @@ function client(){
     c.hairColor='" onload="x';c.hairStyle=i;
     const svg=a.buildChibiSVG(c);assert.ok(!/onload|undefined|NaN/.test(svg));
   }
+  const legacy=client();
+  const legacyState={...old,updatedAt:1,memories:[{id:'draft',note:'Bu cihazda'}]};
+  legacy.db.set('sakura_room_LEGACY',JSON.stringify(legacyState));
+  const restored=new legacy.Room('LEGACY',()=>{});
+  await restored.sync();
+  assert.equal(legacy.db.get('sakura_room_LEGACY_legacy_1'),JSON.stringify(legacyState));
+  assert.equal(restored.state.tickets.length,1);
   const t={serial:'VIP-123',secretMsg:'Birlikte 🌸',workshopTitle:'Çömlek',dateTime:'2027-02-14T12:00',location:'İstanbul',seats:2};
   const url=a.passUrl(t);
   const payload=JSON.parse(Buffer.from(url.split('=')[1],'base64url').toString());

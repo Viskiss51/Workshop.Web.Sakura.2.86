@@ -249,3 +249,25 @@ footer{justify-content:center;margin-top:24px;flex-wrap:wrap}
 .cards.memories:has(article:only-child){grid-template-columns:minmax(0,520px)}
 body:not(.inside) .world{pointer-events:none}
 @media(max-width:360px){.foot{flex-wrap:wrap}.field{gap:6px}.portrait{flex-wrap:wrap}}
+#friends{border:0;background:transparent;box-shadow:none;align-items:flex-end;gap:0;padding:0 0 6px;filter:drop-shadow(0 4px 0 #57263d33)}
+#friends svg:first-child{animation:hop 4.3s infinite}
+#friends svg:last-child{animation:hop 5s 1s infinite}
+.fox-tail{transform-origin:44px 58px;animation:wag 2s ease-in-out alternate infinite}
+@keyframes hop{0%,76%,100%{translate:0 0}88%{translate:0 -15px}}
+@keyframes wag{to{transform:rotate(14deg)}}
+@media(max-width:900px){
+ #friends svg:first-child,#friends svg:last-child{display:none}
+ #friends svg{width:54px}
+ #garden{gap:5px}
+}
+@media(max-width:430px){
+ #friends{width:44px;flex-shrink:0}
+ #actors{min-width:65px}
+ #next{max-width:52%}
+ #next>b{font-size:1rem}
+ .actor{flex-shrink:0}
+}
+@media(min-width:691px) and (max-width:1050px){
+ #actors .actor{position:static;animation:none}
+ #actors{display:flex;align-items:end;overflow:auto}
+}

@@ -59,6 +59,7 @@ function sky(){
   document.body.style.setProperty('--shade',({night:'#8877b7',twilight:'#ffc2b3',day:'transparent'})[mode]);
   const moon=getAstronomicalMoonData();
   $('moon').textContent=moon.icon+' '+moon.name+' · %'+moon.illumination;
+  $('sky').title=themes[skyMode]+' · '+$('moon').textContent;
   control('sky','Gökyüzü • '+themes[skyMode],icon(mode==='night'?'moon':'sun')+themes[skyMode]);
 }
 $('sky').onclick=()=>{

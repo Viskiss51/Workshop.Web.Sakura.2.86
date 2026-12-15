@@ -196,6 +196,7 @@ function workshop(w,ideaIndex){
     w?'Değişiklikleri kaydet':'Atölyeyi oluştur',async d=>{
       const data={...d,quota:Number(d.quota),surprise:!!d.surprise,createdBy:w?.createdBy||user.name,location:d.location||'Ev Atölyesi'};
       await room.change({group:'workshops',id:w?.id||'ws_'+uid(),kind:w?'edit':'add',data,rev:revision(w)});
+      if(tab!=='workshops')location.hash='workshopsSection';
       celebrate();toast(w?'Atölye güncellendi.':'Yeni atölyeniz hazır!');
     },true);
   if(!w){
@@ -207,6 +208,14 @@ function workshop(w,ideaIndex){
     if(ideaIndex!==undefined)$('idea').onclick();
   }
 }
+$('friends').onclick=()=>{
+  const index=Math.floor(Math.random()*ideas.length);
+  const [name,materials]=ideas[index];
+  celebrate();
+  openPanel('Ormandan bir fikir',pic(art[index],'banner')+'<h3>'+name+'</h3><p>'+materials+'</p><button id="tryIdea" class="primary">Bu fikri planla</button><button id="anotherIdea">Bir fikir daha</button>');
+  $('tryIdea').onclick=()=>workshop(null,index);
+  $('anotherIdea').onclick=$('friends').onclick;
+};
 function book(w){
   const n=left(room.state,w);
   if(!n)return toast('Kontenjan dolu.');

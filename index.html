@@ -57,7 +57,7 @@
         <label for="name">Görünen adın</label>
         <div class="field"><span data-icon="person"></span><input name="name" id="name" autocomplete="nickname" required maxlength="48" placeholder="Adını yaz"></div>
         <div class="row"><label for="room">Oda kodu</label><button class="link" type="button" id="randomRoom">Yeni kod üret</button></div>
-        <div class="field"><span data-icon="key"></span><input id="room" name="room" required maxlength="100" pattern="[a-zA-Z0-9_\-]+" title="İngilizce harf, rakam, alt çizgi ve kısa çizgi" autocomplete="off" value="SAKURA2026"><button type="button" id="resetRoom" aria-label="Varsayılan oda koduna dön" title="Varsayılan oda koduna dön" hidden data-icon="reset"></button></div>
+        <div class="field"><span data-icon="key"></span><input id="room" name="room" required maxlength="768" pattern="[a-zA-Z0-9_\-]+" title="İngilizce harf, rakam, alt çizgi ve kısa çizgi" autocomplete="off" value="SAKURA2026"><button type="button" id="resetRoom" aria-label="Varsayılan oda koduna dön" title="Varsayılan oda koduna dön" hidden data-icon="reset"></button></div>
         <button class="primary join">Atölyeye gir <span data-icon="arrow"></span></button>
         <div class="foot"><button type="button" class="link status">Bağlanıyor…</button><button class="link" type="button" id="help"><span data-icon="info"></span> Oda nasıl çalışır?</button></div>
       </form>
@@ -73,6 +73,56 @@
     <section id="garden">
       <div id="next"></div>
       <div id="actors"></div>
+      <button id="friends" aria-label="Orman dostlarından sürpriz bir fikir al" title="Orman dostlarından bir fikir al">
+        <svg width="42" height="44" viewBox="0 0 46 48">
+  <ellipse cx="24" cy="12" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(-8 24 12)" />
+  <ellipse cx="24" cy="12" rx="1.6" ry="6.5" fill="#FFB3C6" transform="rotate(-8 24 12)" />
+  <ellipse cx="30" cy="13" rx="3.5" ry="10" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" transform="rotate(10 30 13)" />
+  <ellipse cx="30" cy="13" rx="1.6" ry="6.5" fill="#FFB3C6" transform="rotate(10 30 13)" />
+  <circle cx="11" cy="36" r="4.5" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
+  <ellipse cx="21" cy="35" rx="10" ry="8.5" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" />
+  <circle cx="28" cy="25" r="8" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.3" />
+  <circle cx="31" cy="24" r="1.4" fill="#3D2C35" />
+  <circle cx="29" cy="27" r="2.2" fill="#FFB3C6" opacity="0.7" />
+  <circle cx="35" cy="25.5" r="1.2" fill="#E85D84" />
+  <ellipse cx="27" cy="43" rx="4" ry="2.2" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
+  <ellipse cx="17" cy="43" rx="4.5" ry="2.2" fill="#FFFFFF" stroke="#6E5361" stroke-width="1.2" />
+</svg>
+<svg width="80" height="66" viewBox="0 0 92 76">
+  <ellipse cx="46" cy="70" rx="28" ry="4" fill="#5D4351" opacity="0.22" />
+  <g class="fox-tail">
+    <path d="M44,60 Q16,64 12,46 Q10,32 26,34 Q38,36 46,52 Z" fill="#E0732D" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M12,46 Q10,33 23,34 Q21,43 16,49 Z" fill="#FFF9F2" />
+  </g>
+  <path d="M40,68 L44,38 Q54,34 62,40 L65,68 Z" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+  <path d="M51,38 Q56,48 55,62 Q61,52 61,39 Z" fill="#FFF9F2" />
+  <rect x="47.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
+  <rect x="56.5" y="63" width="5" height="5.5" rx="2" fill="#3D2C35" />
+  <polygon points="46,24 44,9 54,18" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+  <polygon points="57,18 66,9 65,24" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" stroke-linejoin="round" />
+  <path d="M43,26 Q43,16 55,16 Q67,16 68,26 Q68,35 56,37 Q43,35 43,26 Z" fill="#E87D35" stroke="#5D4351" stroke-width="1.3" />
+  <path d="M44,28 Q50,27 56,31 Q62,27 67,28 Q66,36 56,37 Q45,36 44,28 Z" fill="#FFF9F2" />
+  <path d="M49,25 Q51,23.5 53,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M59,25 Q61,23.5 63,25" fill="none" stroke="#3D2C35" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="48.5" cy="28" r="2" fill="#FFB3C6" opacity="0.65" />
+  <circle cx="63.5" cy="28" r="2" fill="#FFB3C6" opacity="0.65" />
+  <circle cx="56" cy="31.5" r="1.8" fill="#3D2C35" />
+</svg>
+<svg width="40" height="42" viewBox="0 0 44 46">
+  <ellipse cx="14" cy="12" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(-10 14 12)" />
+  <ellipse cx="14" cy="12" rx="1.5" ry="6" fill="#FFB3C6" transform="rotate(-10 14 12)" />
+  <ellipse cx="20" cy="11" rx="3.2" ry="9.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" transform="rotate(8 20 11)" />
+  <ellipse cx="20" cy="11" rx="1.5" ry="6" fill="#FFB3C6" transform="rotate(8 20 11)" />
+  <circle cx="33" cy="34" r="4.2" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.2" />
+  <ellipse cx="23" cy="33" rx="9.5" ry="8" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" />
+  <circle cx="16" cy="24" r="7.5" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.3" />
+  <circle cx="13" cy="23" r="1.3" fill="#3D2C35" />
+  <circle cx="15" cy="26" r="2" fill="#FFB3C6" opacity="0.7" />
+  <circle cx="9.5" cy="24.5" r="1.2" fill="#E85D84" />
+  <ellipse cx="16" cy="41" rx="3.8" ry="2" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.2" />
+  <ellipse cx="26" cy="41" rx="4.2" ry="2" fill="#FFF8FA" stroke="#6E5361" stroke-width="1.2" />
+</svg>
+      </button>
     </section>
     <div class="window" id="desk">
       <div class="row heading"><h1 id="title" tabindex="-1"></h1><button id="create" class="primary"></button></div>
