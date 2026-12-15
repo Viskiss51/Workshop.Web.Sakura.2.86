@@ -118,20 +118,27 @@ class Room {
     this.state=this.seed;
     this.restore();
   }
+  preserveLegacy(){
+    if(!this.legacy||!this.source)return;
+    if(!save(this.key+'_legacy_'+this.state.updatedAt,this.source))throw Error('Önce profilinden bir yedek indir ve tarayıcıda yer aç.');
+    this.legacy=false;
+  }
   restore(){
     const source=read(this.key);
     if(source===this.source)return;
     this.pending=[];
     if(source){
-      const {_outbox=[],...data}=JSON.parse(source);
+      const {_outbox=[],_studioVersion,...data}=JSON.parse(source);
+      this.legacy=!_studioVersion;
       this.state=normalize(data);
       this.pending=_outbox;
     }
     this.source=source;
   }
   persist(state,pending){
-    const json=JSON.stringify({...state,...(pending.length?{_outbox:pending}:{})});
+    const json=JSON.stringify({...state,_studioVersion:2,...(pending.length?{_outbox:pending}:{})});
     if(!save(this.key,json))throw Error('Cihazda yer yok veya depolama kapalı. Değişiklik kaydedilmedi.');
+    this.legacy=false;
     this.source=json;
     this.state=state;
     this.pending=pending;
@@ -149,6 +156,7 @@ class Room {
       op.token=uid();
       const next=structuredClone(this.state);
       applyChange(next,op);
+      this.preserveLegacy();
       this.persist(next,[...this.pending,op]);
       this.refresh();
       connection('pending');
@@ -171,7 +179,8 @@ class Room {
           if(read(this.key)!==this.source){this.restore();continue}
           const next=data===null?structuredClone(this.state):normalize(data);
           delete next._outbox;
-          if(this.pending.length){
+          const ownWrite=this.pending.length>0;
+          if(ownWrite){
             if(!tag)throw Error('Sürüm bilgisi yok.');
             if(data!==null){
               try { for(const op of this.pending)applyChange(next,op) }
@@ -185,17 +194,17 @@ class Room {
             next.updatedAt=Math.max(Date.now(),next.updatedAt+1);
             try { await request(this.path,{method:'PUT',headers:{'if-match':tag,'Content-Type':'application/json'},body:JSON.stringify(next)}) }
             catch(e){if(e.status===412)continue;throw e}
-          } else if(data!==null&&!this.loaded&&this.source&&this.state.updatedAt>next.updatedAt){
+          } else if(data!==null&&this.legacy&&JSON.stringify(this.state)!==JSON.stringify(next)){
             // Legacy clients didn't mark offline edits. Preserve the cache before switching.
-            if(!save(this.key+'_legacy_'+this.state.updatedAt,this.source))throw Error('Yedek alınamadı.');
-            toast('Yeni yerel kayıt yedeklendi. Profilinden indirebilirsin.');
+            this.preserveLegacy();
+            toast('Eski yerel kayıt yedeklendi. Profilinden indirebilirsin.');
           }
           if(read(this.key)!==this.source){this.restore();continue}
           const changed=JSON.stringify(this.state)!==JSON.stringify(next);
           this.persist(next,[]);
           this.loaded=true;
           connection('online');
-          if(changed)this.refresh(true);
+          if(changed)this.refresh(!ownWrite && poll);
           return;
         }
         connection('offline');

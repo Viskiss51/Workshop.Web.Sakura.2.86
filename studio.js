@@ -77,7 +77,7 @@ function account(){
   };
   $('downloadRoom').onclick=()=>backup();
   content.querySelectorAll('[data-backup]').forEach(b=>b.onclick=()=>backup(keys[b.dataset.backup]));
-  $('logout').onclick=()=>{localStorage.removeItem(sessionKey);location.replace(location.pathname);};
+  $('logout').onclick=async()=>{await room.chain;localStorage.removeItem(sessionKey);location.replace(location.pathname)};
 }
 $('account').onclick=account;
 $('help').onclick=()=>openPanel('Oda nasıl çalışır?',`${pic('lake','banner')}<p>İkiniz aynı oda kodunu ve farklı adları kullanın. İki rol de atölye planlayabilir ve bilet oluşturabilir.</p><p>SAKURA2026 herkese açık örnek koddur. Kendi odanız için yeni bir kod üretin. Kodu bilen herkes kayıtları okuyabilir ve değiştirebilir. Hassas bilgi veya özel fotoğraf paylaşmayın.</p><p>Yerel modda kayıtlar bu cihazda kalır. Bağlantı kurulunca eşitleme denenir.</p>`);
@@ -180,7 +180,8 @@ function music(){
   });
   $('playSong').onclick=tune;
 }
-function workshop(w){
+const ideas=[['Birbirimizin portresi','İki küçük tuval, guaj boya, fırça'],['İkiz kahve fincanları','Kil, su, sünger'],['Çilekli pasta gecesi','Çilek, pandispanya, krema'],['Kahve tadımı','İki farklı kahve, fincanlar'],['Kokulu soya mumları','Soya mumu, iki kavanoz, fitil'],['Evde açık hava sineması','Battaniye, patlamış mısır'],['Geleceğe mektup','İki zarf, renkli kâğıtlar, kalem']];
+function workshop(w,ideaIndex){
   const s=w||{quota:2,dateTime:tomorrow(),duration:'2 saat',location:'Bizim Ev Atölyesi',dressCode:'Rahat & Şık'};
   const f=form(w?'Atölyeyi düzenle':'Atölye ekle',`
     ${w?'':'<button id="idea" type="button"><img width="21" src="assets/dice.svg" alt="">Bize bir fikir ver</button>'}
@@ -198,12 +199,12 @@ function workshop(w){
       celebrate();toast(w?'Atölye güncellendi.':'Yeni atölyeniz hazır!');
     },true);
   if(!w){
-    const ideas=[['Birbirimizin portresi','İki küçük tuval, guaj boya, fırça'],['İkiz kahve fincanları','Kil, su, sünger'],['Çilekli pasta gecesi','Çilek, pandispanya, krema'],['Kahve tadımı','İki farklı kahve, fincanlar'],['Kokulu soya mumları','Soya mumu, iki kavanoz, fitil'],['Evde açık hava sineması','Battaniye, patlamış mısır'],['Geleceğe mektup','İki zarf, renkli kâğıtlar, kalem']];
-    let i=Math.floor(Math.random()*ideas.length);
+    let i=ideaIndex??Math.floor(Math.random()*ideas.length);
     $('idea').onclick=()=>{
       f.elements.title.value=ideas[i][0];f.elements.materials.value=ideas[i][1];
       f.elements.category.selectedIndex=i;i=(i+1)%ideas.length;
     };
+    if(ideaIndex!==undefined)$('idea').onclick();
   }
 }
 function book(w){
@@ -284,11 +285,14 @@ function actors(){
   for(const b of $('actors').children)b.onclick=()=>toast(USAGE_TIPS[Math.floor(Math.random()*USAGE_TIPS.length)]);
 }
 function countdown(){
+  if(document.hidden)return;
   const now=Date.now();
   if(lastNext&&+new Date(lastNext.dateTime)<=now){celebrate();toast('Atölye saati geldi!')}
   lastNext=room.state.tickets.filter(t=>!t.checkedIn&&+new Date(t.dateTime)>now).sort((a,b)=>new Date(a.dateTime)-new Date(b.dateTime))[0];
   const d=lastNext?Math.floor((new Date(lastNext.dateTime)-now)/1000):0;
   const timer=[Math.floor(d/86400),Math.floor(d/3600)%24,Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0'));
+  if(!lastNext&&$('next').dataset.welcome===user.name)return;
+  $('next').dataset.welcome=lastNext?'':user.name;
   $('next').innerHTML=lastNext?`<small>Sıradaki atölye</small><h2>${esc(lastNext.workshopTitle)}</h2><b>${timer[0]} gün · ${timer.slice(1).join(':')}</b><p>${format(lastNext.dateTime)} · ${esc(lastNext.location)}</p>`:`<small>${esc(user.room)} · ${user.role==='guest'?'Özel misafir':'Organizatör'}</small><h2>Merhaba, ${esc(user.name)}!</h2><p>Birlikte ne yapalım?</p>`;
 }
 function render(remote=false){
@@ -316,6 +320,16 @@ function render(remote=false){
       if(tab==='tickets')drawCode(card.querySelector('canvas'),x);
       for(const b of card.querySelectorAll('[data-do]'))b.onclick=()=>action(b,x).catch(error);
       cards.append(card);
+    }
+    if(tab==='workshops'&&s.workshops.length){
+      const suggestions=[1,0,4,5,6,2,3].filter(i=>!s.workshops.some(w=>w.title===ideas[i][0]));
+      for(const i of suggestions.slice(0,Math.max(0,3-s.workshops.length))){
+        const card=document.createElement('article');
+        card.className='idea';
+        card.innerHTML=pic(art[i],'cover')+'<div class="body"><div class="row"><small>'+esc(categories[i])+'</small><b>Fikir</b></div><h3>'+ideas[i][0]+'</h3><p>'+ideas[i][1]+'</p><div class="actions"><button>'+icon('plus')+'Birlikte planla</button></div></div>';
+        card.querySelector('button').onclick=()=>workshop(null,i);
+        cards.append(card);
+      }
     }
     view.replaceChildren(cards);
     if(!s[tab].length){

@@ -242,3 +242,10 @@ footer{justify-content:center;margin-top:24px;flex-wrap:wrap}
 }
 @media(min-width:901px) and (max-height:680px){.moon{display:none}.brand{top:26%}}
 
+.idea{background:#fff3ec}
+.idea:nth-child(3){background:#f4f0ff}
+.idea .row b{background:var(--paper);padding:2px 9px;border:1px dashed;border-radius:8px}
+.cards:has(article:only-child){grid-template-columns:minmax(0,680px);justify-content:center}
+.cards.memories:has(article:only-child){grid-template-columns:minmax(0,520px)}
+body:not(.inside) .world{pointer-events:none}
+@media(max-width:360px){.foot{flex-wrap:wrap}.field{gap:6px}.portrait{flex-wrap:wrap}}

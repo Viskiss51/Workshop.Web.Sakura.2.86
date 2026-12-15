@@ -15,7 +15,7 @@ async function run(engine,width){
   const p=await context.newPage(),errors=[];
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
   let state=null,rev=0;
-  await context.route('https://**/*',r=>{
+  const mock=r=>{
     const req=r.request();
     if(!req.url().includes('firebasedatabase.app'))return r.abort();
     const headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,PUT,OPTIONS','Access-Control-Allow-Headers':'*','Access-Control-Expose-Headers':'ETag'};
@@ -26,7 +26,8 @@ async function run(engine,width){
     }
     headers.ETag='"'+rev+'"';
     return r.fulfill({headers,contentType:'application/json',body:JSON.stringify(req.url().includes('updatedAt')?state?.updatedAt||0:state)});
-  });
+  };
+  await context.route('https://**/*',mock);
   p.setDefaultTimeout(7000);
   const click=s=>p.locator(s).first().click();
   const check=async name=>{
@@ -46,8 +47,21 @@ async function run(engine,width){
     await click('#sky');await click('#sound');await click('#tune');await click('#tune');
     await click('#randomRoom');await p.fill('#name','Aylin');await click('input[value="guest"]');await click('.join');
     await click('#dice');await click('#male');await click('#female');await check('character');await click('#content .primary');
+    await click('.idea button');assert.equal(await p.inputValue('input[name=title]'),'İkiz kahve fincanları');await click('#close');
     await click('#create');await click('#idea');await p.fill('input[name=title]','İki fincan <3');await click('input[name=surprise]');await click('#content .primary');
     await click('[data-do=edit]');await p.fill('input[name=location]','Bahçe');await click('#content .primary');await check('workshops');
+    await p.locator('footer .status[data-state=online]').waitFor();
+    const visitor=await browser.newContext({viewport:{width,height:844}});
+    await visitor.route('https://**/*',mock);
+    const second=await visitor.newPage();
+    second.setDefaultTimeout(7000);
+    await second.goto(base);
+    await second.fill('#name','Deniz');await second.fill('#room',await p.inputValue('#room'));
+    await second.click('.join');await second.click('#close',{timeout:6000});
+    assert.equal(await second.locator('#view').getByText('İki fincan <3').count(),0);
+    await second.locator('[data-do=book]').first().click();
+    assert.ok(!(await second.innerText('#content')).includes('Bahçe'));
+    await visitor.close();
     await click('[data-do=book]');await p.fill('[name=secretMsg]','Selam 🌸');await click('#content .primary');
     await click('[data-do=qr]');await p.getByText('“Selam 🌸”').waitFor();await click('#close');
     await click('[data-do=tear]');await p.locator('[data-do=check]').waitFor();await check('tickets');
@@ -57,11 +71,17 @@ async function run(engine,width){
     await p.fill('[name=title]','Çiçek');await p.fill('[name=note]','Bugün çok güzeldi.');
     await p.setInputFiles('[name=image]','assets/clay.webp');await click('#content .primary');await p.locator('.photo').waitFor();await check('memory');await download('[data-do=pdf]');
     await click('#jukebox');await p.fill('[name=song]','İlk gün');await click('#content .primary');
+    await p.locator('footer .status[data-state=online]').waitFor();
+    assert.equal(state?.song?.title,'İlk gün');
     await p.reload();await p.locator('.photo').waitFor();await check('reload');
     await click('[data-do=remove]');await click('#content .primary');
     await click('a[href="#ticketsSection"]');await click('[data-do=remove]');await click('#content .primary');
     await click('nav a[href="#workshopsSection"]');await click('[data-do=remove]');await click('#content .primary');
     await click('#account');await click('#logout');await p.locator('#loginForm').waitFor();await check('logout');
+    for(const w of [320,375,768,900,901,1024,1440]){
+      await p.setViewportSize({width:w,height:768});
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Login overflow '+w);
+    }
     console.log('PASS',label);
   }finally{await browser.close()}
 }

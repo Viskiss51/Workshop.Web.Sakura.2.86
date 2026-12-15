@@ -8,6 +8,14 @@ function passUrl(t){
     payload[1]=payload[1].slice(0,60);payload[3]='';payload[5]=payload[5].slice(0,200);
     for(let i=0;i<5;i++)payload[i]=payload[i].slice(0,60);
   }
+  // Leave headroom below the encoder's version 40/M limit for escaped Unicode.
+  if(encode().length>2250){
+    payload[1]='Sakura';payload[3]='';
+    payload[0]=payload[0].slice(0,24);
+    payload[2]=payload[2].slice(0,20);
+    payload[4]=payload[4].slice(0,2);
+    while(encode().length>2250)payload[5]=payload[5].slice(0,-10);
+  }
   return encode();
 }
 function drawCode(c,t){
@@ -117,12 +125,21 @@ async function souvenir(group,x){
   }
   page();
   if(group==='tickets'){
-    write(x.workshopTitle,64);write(x.serial);write(format(x.dateTime));write(x.location);
-    write(x.holderName+' · '+x.seats+' kişilik');write(x.dressCode);write(x.note);
+    const lake=new Image();lake.src='assets/lake.webp';await lake.decode();
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(lake,0,20,200,55,44,188,1172,256);
+    y=532;
+    write(x.workshopTitle,60);write(x.serial+'   /   '+format(x.dateTime),36);write(x.location,38);
+    write(x.holderName+' · '+x.seats+' kişilik');write(x.dressCode,36);write(x.note,38);
     write(x.checkedIn?'Damgalandı':x.stubTorn?'Onaylandı':'Onay bekliyor');
     const code=document.createElement('canvas');drawCode(code,x);
-    space(630);const k=Math.max(1,Math.floor(600/code.width)),n=k*code.width;
-    ctx.imageSmoothingEnabled=false;ctx.drawImage(code,(1260-n)/2,y-30,n,n);
+    const n=Math.min(605,code.width);
+    space(n+62);
+    ctx.save();ctx.setLineDash([14,12]);ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(78,y-20);ctx.lineTo(1182,y-20);ctx.stroke();ctx.restore();
+    y+=53;
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(code,82,y-30,n,n);
+    ctx.font='bold 44px Nunito, sans-serif';ctx.fillText('Sana bir mesaj var',740,y+90);
+    ctx.font='bold 34px Nunito, sans-serif';ctx.fillText('QR kodu okut.',740,y+150);
   }else if(group==='memories'){
     write(x.title,66);write(x.author+' · '+x.date);
     await illustration(validPhoto(x.photo)?x.photo:'assets/couple.webp',680);write(x.note);
@@ -130,5 +147,5 @@ async function souvenir(group,x){
     write(user.name+' · '+x.length+' damga',60);
     for(const t of x){space(350);await illustration('assets/'+imageFor(t)+'.webp',150);write(t.workshopTitle);write(format(t.dateTime),34)}
   }
-  flush();fileSave(pdf(pages),'Sakura-'+(x.serial||group).replace(/[^\w-]/g,'_')+'.pdf');
+  flush();fileSave(pdf(pages),'Sakura-'+String(x.serial||group).replace(/[^\w-]/g,'_')+'.pdf');
 }
