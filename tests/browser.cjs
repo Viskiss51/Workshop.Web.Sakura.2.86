@@ -89,9 +89,11 @@ async function run(engine,width){
       await p.setViewportSize({width:w,height:768});
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Login overflow '+w);
     }
-    const payload=Buffer.from(JSON.stringify(['VIP-123','Kupa','2027-02-14T19:30','Bahçe',2,'Sürpriz 💌'])).toString('base64url');
-    await p.goto(base+'?scan#vip='+payload);
-    await p.getByText('“Sürpriz 💌”').waitFor();
+    for(const seats of [2,'2']){
+      const payload=Buffer.from(JSON.stringify(['VIP-123','Kupa','2027-02-14T19:30','Bahçe',seats,'Sürpriz 💌'])).toString('base64url');
+      await p.goto(base+'?scan='+typeof seats+'#vip='+payload);
+      await p.getByText('“Sürpriz 💌”').waitFor();
+    }
     assert.deepEqual(errors,[]);
     console.log('PASS',label);
   }finally{await browser.close()}

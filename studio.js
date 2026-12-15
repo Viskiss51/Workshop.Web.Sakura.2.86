@@ -98,7 +98,10 @@ function navigate(){
   render();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',()=>{if(room){modal.close();navigate();$('title').focus({preventScroll:true})}});
+window.addEventListener('hashchange',()=>{
+  if(location.hash.startsWith('#vip=')){readPass();return}
+  if(room){modal.close();navigate();$('title').focus({preventScroll:true})}
+});
 async function enter(u){
   if(!validRoom(u.room)||typeof u.name!=='string'||!u.name.trim())throw Error('Adını ve oda kodunu kontrol et.');
   room=new Room(u.room,render);

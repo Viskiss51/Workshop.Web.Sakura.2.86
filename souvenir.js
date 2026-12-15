@@ -41,7 +41,10 @@ function readPass(){
   try{
     if(hash.length>3200)throw Error();
     const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))));
-    if(!Array.isArray(data)||data.length!==6||data.some(x=>typeof x!=='string'))throw Error();
+    if(!Array.isArray(data)||data.length!==6)throw Error();
+    // Older or externally encoded invitations can use a JSON number for seats.
+    if(Number.isInteger(data[4]))data[4]=String(data[4]);
+    if(data.some(x=>typeof x!=='string')||!/^(?:[1-9]|1[0-9]|20)$/.test(data[4]))throw Error();
     const [serial,workshopTitle,dateTime,locationText,seats,secretMsg]=data;
     qrPanel({serial,workshopTitle,dateTime,location:locationText,seats,secretMsg},true);
   }catch{openPanel('Bilet okunamadı','<p>QR kodu tekrar okut.</p>')}
